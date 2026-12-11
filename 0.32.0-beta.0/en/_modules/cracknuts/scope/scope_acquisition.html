@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>cracknuts.scope.scope_acquisition - CrackNuts API Documentation</title><link rel="shortcut icon" href="../../../_static/favicon.ico"/><link rel="index" title="Index" href="../../../genindex.html" /><link rel="search" title="Search" href="../../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="cracknuts.scope.scope_acquisition"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../../index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware_versioning.html">Device firmware checks and upgrades</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../../index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">Module code</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">cracknuts.scope.scope_acquisition</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <h1>Source code for cracknuts.scope.scope_acquisition</h1><div class="highlight"><pre>
+<span></span><span data-line="1"><span class="c1"># Copyright 2024 CrackNuts. All rights reserved.</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="4"><span class="sd">Standalone observation policies using the common acquisition loop.</span>
+</span><span data-line="5"><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span data-line="8"><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+</span><span data-line="9"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.acquisition.acquisition</span><span class="w"> </span><span class="kn">import</span> <span class="n">Acquisition</span>
+</span><span data-line="12"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.acquisition.capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">CapturePolicy</span>
+</span><span data-line="13">
+</span><span data-line="14">
+<div class="viewcode-block" id="ScopeAcquisition">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition">[docs]</a>
+</span><span data-line="15"><span class="k">class</span><span class="w"> </span><span class="nc">ScopeAcquisition</span><span class="p">(</span><span class="n">Acquisition</span><span class="p">):</span>
+</span><span data-line="16"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="17"><span class="sd">    Schedule scope captures without user operations or dataset ownership.</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="sd">    :ivar sample_clocks: Optional host-declared supported sampling clocks in kHz.</span>
+</span><span data-line="20"><span class="sd">        None resolves the built-in model registration; an empty list leaves device</span>
+</span><span data-line="21"><span class="sd">        validation authoritative without inventing selectable UI choices.</span>
+</span><span data-line="22"><span class="sd">    :vartype sample_clocks: list[int] | None</span>
+</span><span data-line="23"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="24">
+<div class="viewcode-block" id="ScopeAcquisition.__init__">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.__init__">[docs]</a>
+</span><span data-line="25">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="26">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="27">        <span class="n">cracker</span><span class="p">,</span>
+</span><span data-line="28">        <span class="n">interval</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+</span><span data-line="29">        <span class="n">repeat_interval</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+</span><span data-line="30">        <span class="n">trace_fetch_interval</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+</span><span data-line="31">        <span class="o">*</span><span class="p">,</span>
+</span><span data-line="32">        <span class="n">refresh_interval</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span data-line="33">        <span class="n">force_timeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span data-line="34">    <span class="p">):</span>
+</span><span data-line="35"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="36"><span class="sd">        Bind a scope task to an existing device connection.</span>
+</span><span data-line="37">
+</span><span data-line="38"><span class="sd">        :param cracker: Device providing public osc_* APIs.</span>
+</span><span data-line="39"><span class="sd">        :type cracker: CaptureDevice</span>
+</span><span data-line="40"><span class="sd">        :param interval: Minimum cycle interval in seconds, combined with</span>
+</span><span data-line="41"><span class="sd">                         trace_fetch_interval when refresh_interval is omitted.</span>
+</span><span data-line="42"><span class="sd">        :type interval: float</span>
+</span><span data-line="43"><span class="sd">        :param repeat_interval: Initial automatic trigger timeout in seconds; ignored by normal and single modes.</span>
+</span><span data-line="44"><span class="sd">        :type repeat_interval: float</span>
+</span><span data-line="45"><span class="sd">        :param trace_fetch_interval: Cycle interval in seconds, combined with interval when refresh_interval is omitted.</span>
+</span><span data-line="46"><span class="sd">        :type trace_fetch_interval: float</span>
+</span><span data-line="47"><span class="sd">        :param refresh_interval: Requested start-to-start capture interval in seconds; device work may exceed it.</span>
+</span><span data-line="48"><span class="sd">        :type refresh_interval: float | None</span>
+</span><span data-line="49"><span class="sd">        :param force_timeout: Maximum wait for completion after force, in seconds.</span>
+</span><span data-line="50"><span class="sd">        :type force_timeout: float</span>
+</span><span data-line="51"><span class="sd">        :return: None.</span>
+</span><span data-line="52"><span class="sd">        :rtype: None</span>
+</span><span data-line="53"><span class="sd">        :raises ValueError: If the refresh interval or automatic trigger timeout is not positive and finite.</span>
+</span><span data-line="54"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="55">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">cracker</span><span class="p">)</span>
+</span><span data-line="56">        <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span> <span class="o">=</span> <span class="n">cracker</span>
+</span><span data-line="57">        <span class="bp">self</span><span class="o">.</span><span class="n">_offset</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span data-line="58">        <span class="bp">self</span><span class="o">.</span><span class="n">auto_trigger_timeout</span> <span class="o">=</span> <span class="n">repeat_interval</span>
+</span><span data-line="59">        <span class="bp">self</span><span class="o">.</span><span class="n">_force_timeout</span> <span class="o">=</span> <span class="n">force_timeout</span>
+</span><span data-line="60">        <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+</span><span data-line="61">        <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">interval</span><span class="p">,</span> <span class="n">trace_fetch_interval</span><span class="p">)</span> <span class="k">if</span> <span class="n">refresh_interval</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">refresh_interval</span>
+</span><span data-line="62">        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span data-line="63">        <span class="bp">self</span><span class="o">.</span><span class="n">sample_clocks</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="64">        <span class="bp">self</span><span class="o">.</span><span class="n">_last_wave</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+</span><span data-line="65">
+</span><span data-line="66">    <span class="nd">@property</span>
+</span><span data-line="67">    <span class="k">def</span><span class="w"> </span><span class="nf">auto_trigger_timeout</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="68"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="69"><span class="sd">        Return the automatic trigger wait limit.</span>
+</span><span data-line="70">
+</span><span data-line="71"><span class="sd">        :return: Positive timeout in seconds, used only by automatic mode.</span>
+</span><span data-line="72"><span class="sd">        :rtype: float</span>
+</span><span data-line="73"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="74">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_auto_trigger_timeout</span>
+</span><span data-line="75">
+</span><span data-line="76">    <span class="nd">@auto_trigger_timeout</span><span class="o">.</span><span class="n">setter</span>
+</span><span data-line="77">    <span class="k">def</span><span class="w"> </span><span class="nf">auto_trigger_timeout</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span data-line="78"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="79"><span class="sd">        Set the automatic timeout for the next capture boundary.</span>
+</span><span data-line="80">
+</span><span data-line="81"><span class="sd">        An in-flight trigger wait retains its original timeout.</span>
+</span><span data-line="82">
+</span><span data-line="83"><span class="sd">        :param value: Positive finite timeout in seconds.</span>
+</span><span data-line="84"><span class="sd">        :type value: float</span>
+</span><span data-line="85"><span class="sd">        :return: None.</span>
+</span><span data-line="86"><span class="sd">        :rtype: None</span>
+</span><span data-line="87"><span class="sd">        :raises ValueError: If the timeout is not positive and finite.</span>
+</span><span data-line="88"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="89">        <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span data-line="90">        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="91">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Automatic trigger timeout must be positive and finite&quot;</span><span class="p">)</span>
+</span><span data-line="92">        <span class="bp">self</span><span class="o">.</span><span class="n">_auto_trigger_timeout</span> <span class="o">=</span> <span class="n">value</span>
+</span><span data-line="93">
+</span><span data-line="94">    <span class="nd">@property</span>
+</span><span data-line="95">    <span class="k">def</span><span class="w"> </span><span class="nf">refresh_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="96"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="97"><span class="sd">        Return the requested capture start-to-start interval.</span>
+</span><span data-line="98">
+</span><span data-line="99"><span class="sd">        :return: Positive interval in seconds; actual rate is bounded by capture/read duration.</span>
+</span><span data-line="100"><span class="sd">        :rtype: float</span>
+</span><span data-line="101"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="102">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refresh_interval</span>
+</span><span data-line="103">
+</span><span data-line="104">    <span class="nd">@refresh_interval</span><span class="o">.</span><span class="n">setter</span>
+</span><span data-line="105">    <span class="k">def</span><span class="w"> </span><span class="nf">refresh_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span data-line="106"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="107"><span class="sd">        Change the capture cadence and interrupt an existing scheduling wait.</span>
+</span><span data-line="108">
+</span><span data-line="109"><span class="sd">        :param value: Positive finite interval in seconds.</span>
+</span><span data-line="110"><span class="sd">        :type value: float</span>
+</span><span data-line="111"><span class="sd">        :return: None.</span>
+</span><span data-line="112"><span class="sd">        :rtype: None</span>
+</span><span data-line="113"><span class="sd">        :raises ValueError: If the value is not a positive finite number.</span>
+</span><span data-line="114"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="115">        <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span data-line="116">        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="117">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Scope refresh interval must be positive and finite&quot;</span><span class="p">)</span>
+</span><span data-line="118">        <span class="bp">self</span><span class="o">.</span><span class="n">_refresh_interval</span> <span class="o">=</span> <span class="n">value</span>
+</span><span data-line="119">        <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</span><span data-line="120">
+</span><span data-line="121">    <span class="nd">@property</span>
+</span><span data-line="122">    <span class="k">def</span><span class="w"> </span><span class="nf">trace_fetch_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="123"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="124"><span class="sd">        Return the requested capture start-to-start interval.</span>
+</span><span data-line="125">
+</span><span data-line="126"><span class="sd">        :return: Requested capture interval in seconds, not a post-read sleep.</span>
+</span><span data-line="127"><span class="sd">        :rtype: float</span>
+</span><span data-line="128"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="129">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span>
+</span><span data-line="130">
+</span><span data-line="131">    <span class="nd">@trace_fetch_interval</span><span class="o">.</span><span class="n">setter</span>
+</span><span data-line="132">    <span class="k">def</span><span class="w"> </span><span class="nf">trace_fetch_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span data-line="133"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="134"><span class="sd">        Set the requested capture start-to-start interval.</span>
+</span><span data-line="135">
+</span><span data-line="136"><span class="sd">        :param value: Positive finite interval in seconds.</span>
+</span><span data-line="137"><span class="sd">        :type value: float</span>
+</span><span data-line="138"><span class="sd">        :return: None.</span>
+</span><span data-line="139"><span class="sd">        :rtype: None</span>
+</span><span data-line="140"><span class="sd">        :raises ValueError: If the interval is not positive and finite.</span>
+</span><span data-line="141"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="142">        <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span> <span class="o">=</span> <span class="n">value</span>
+</span><span data-line="143">
+</span><span data-line="144">    <span class="k">def</span><span class="w"> </span><span class="nf">_state_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+</span><span data-line="145"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="146"><span class="sd">        Convert internal lifecycle state to legacy scope mode values.</span>
+</span><span data-line="147">
+</span><span data-line="148"><span class="sd">        :param state: Task lifecycle state.</span>
+</span><span data-line="149"><span class="sd">        :type state: str</span>
+</span><span data-line="150"><span class="sd">        :return: None.</span>
+</span><span data-line="151"><span class="sd">        :rtype: None</span>
+</span><span data-line="152"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="153">        <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;stopping&quot;</span><span class="p">:</span>
+</span><span data-line="154">            <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+</span><span data-line="155">        <span class="n">status</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;idle&quot;</span> <span class="k">else</span> <span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="s2">&quot;paused&quot;</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span><span class="p">)</span>
+</span><span data-line="156">        <span class="bp">self</span><span class="o">.</span><span class="n">_status_event</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+</span><span data-line="157">
+<div class="viewcode-block" id="ScopeAcquisition.set_offset">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.set_offset">[docs]</a>
+</span><span data-line="158">    <span class="k">def</span><span class="w"> </span><span class="nf">set_offset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="p">):</span>
+</span><span data-line="159"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="160"><span class="sd">        Set the sample read offset used at the next capture boundary.</span>
+</span><span data-line="161">
+</span><span data-line="162"><span class="sd">        :param offset: Nonnegative starting sample.</span>
+</span><span data-line="163"><span class="sd">        :type offset: int</span>
+</span><span data-line="164"><span class="sd">        :return: None.</span>
+</span><span data-line="165"><span class="sd">        :rtype: None</span>
+</span><span data-line="166"><span class="sd">        :raises ValueError: If the offset is negative.</span>
+</span><span data-line="167"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="168">        <span class="k">if</span> <span class="n">offset</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="169">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Offset must be nonnegative&quot;</span><span class="p">)</span>
+</span><span data-line="170">        <span class="bp">self</span><span class="o">.</span><span class="n">_offset</span> <span class="o">=</span> <span class="n">offset</span></div>
+
+</span><span data-line="171">
+<div class="viewcode-block" id="ScopeAcquisition.get_capture_channels">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.get_capture_channels">[docs]</a>
+</span><span data-line="172">    <span class="k">def</span><span class="w"> </span><span class="nf">get_capture_channels</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="173"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="174"><span class="sd">        Read host channel selection without querying hardware configuration.</span>
+</span><span data-line="175">
+</span><span data-line="176"><span class="sd">        :return: Selected device indexes, or None when no host capture preference is exposed.</span>
+</span><span data-line="177"><span class="sd">        :rtype: tuple[int, ...] | None</span>
+</span><span data-line="178"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="179">        <span class="n">capture</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="p">,</span> <span class="s2">&quot;capture_config&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="180">        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">capture</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span> <span class="k">if</span> <span class="n">capture</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+</span><span data-line="181">
+<div class="viewcode-block" id="ScopeAcquisition.set_capture_channels">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.set_capture_channels">[docs]</a>
+</span><span data-line="182">    <span class="k">def</span><span class="w"> </span><span class="nf">set_capture_channels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channels</span><span class="p">):</span>
+</span><span data-line="183"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="184"><span class="sd">        Select scope channels for the next capture boundary, independently from visibility.</span>
+</span><span data-line="185">
+</span><span data-line="186"><span class="sd">        This changes the shared host preference and does not send gain, power or</span>
+</span><span data-line="187"><span class="sd">        other hardware settings. An in-flight attempt keeps its existing plan.</span>
+</span><span data-line="188"><span class="sd">        Selecting no channels preserves the running mode but suspends new captures.</span>
+</span><span data-line="189"><span class="sd">        Re-enabling a channel lets the same task continue automatically. An existing</span>
+</span><span data-line="190"><span class="sd">        capture may finish, but its result is not published while all channels are disabled.</span>
+</span><span data-line="191"><span class="sd">        Callers must exclude changes during formal capture; debugging resolves</span>
+</span><span data-line="192"><span class="sd">        the shared selection again at its next capture boundary.</span>
+</span><span data-line="193">
+</span><span data-line="194"><span class="sd">        :param channels: Distinct indexes 0/A and 1/B, or empty to disable all channels.</span>
+</span><span data-line="195"><span class="sd">        :type channels: Iterable[int]</span>
+</span><span data-line="196"><span class="sd">        :return: None.</span>
+</span><span data-line="197"><span class="sd">        :rtype: None</span>
+</span><span data-line="198"><span class="sd">        :raises NotImplementedError: If the device has no host capture selection.</span>
+</span><span data-line="199"><span class="sd">        :raises ValueError: If the selection is duplicated or invalid.</span>
+</span><span data-line="200"><span class="sd">        :raises Exception: Device channel change failures propagate.</span>
+</span><span data-line="201"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="202">        <span class="n">capture</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="p">,</span> <span class="s2">&quot;capture_config&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="203">        <span class="k">if</span> <span class="n">capture</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="204">            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;This device has no host capture-channel selection&quot;</span><span class="p">)</span>
+</span><span data-line="205">        <span class="n">channels</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span>
+</span><span data-line="206">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">channels</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">channels</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">):</span>
+</span><span data-line="207">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Capture channels must be distinct indexes A/0 or B/1&quot;</span><span class="p">)</span>
+</span><span data-line="208">        <span class="c1"># Enable first so that switching A-only to B-only never selects zero channels.</span>
+</span><span data-line="209">        <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">:</span>
+</span><span data-line="210">            <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">osc_channel_enable</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
+</span><span data-line="211">        <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span data-line="212">            <span class="k">if</span> <span class="n">channel</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">:</span>
+</span><span data-line="213">                <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">osc_channel_disable</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span></div>
+
+</span><span data-line="214">
+<div class="viewcode-block" id="ScopeAcquisition.get_sample_length">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.get_sample_length">[docs]</a>
+</span><span data-line="215">    <span class="k">def</span><span class="w"> </span><span class="nf">get_sample_length</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="216"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="217"><span class="sd">        Read the actual device record length, without substituting a default.</span>
+</span><span data-line="218">
+</span><span data-line="219"><span class="sd">        :return: Device sample count, including unconfigured zero, or None if unavailable.</span>
+</span><span data-line="220"><span class="sd">        :rtype: int | None</span>
+</span><span data-line="221"><span class="sd">        :raises Exception: Device read failures propagate.</span>
+</span><span data-line="222"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="223">        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">get_current_config</span><span class="p">()</span>
+</span><span data-line="224">        <span class="n">osc</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;osc&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="225">        <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">osc</span><span class="p">,</span> <span class="s2">&quot;sample_length&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">osc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;osc_sample_length&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="226">        <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+</span><span data-line="227">
+<div class="viewcode-block" id="ScopeAcquisition.set_sample_length">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.set_sample_length">[docs]</a>
+</span><span data-line="228">    <span class="k">def</span><span class="w"> </span><span class="nf">set_sample_length</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
+</span><span data-line="229"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="230"><span class="sd">        Stop scope work before writing device record length, then resume its mode.</span>
+</span><span data-line="231">
+</span><span data-line="232"><span class="sd">        A failed write leaves scope stopped. Callers must exclude active experiments.</span>
+</span><span data-line="233">
+</span><span data-line="234"><span class="sd">        :param length: Positive sample count accepted by the device&#39;s unsigned register.</span>
+</span><span data-line="235"><span class="sd">        :type length: int</span>
+</span><span data-line="236"><span class="sd">        :return: None.</span>
+</span><span data-line="237"><span class="sd">        :rtype: None</span>
+</span><span data-line="238"><span class="sd">        :raises ValueError: If length is not an integer from 1 through 4294967295.</span>
+</span><span data-line="239"><span class="sd">        :raises Exception: Stop, device write or restart failures propagate.</span>
+</span><span data-line="240"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="241">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">length</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="mh">0xFFFFFFFF</span><span class="p">:</span>
+</span><span data-line="242">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Sample length must be an integer between 1 and 4294967295&quot;</span><span class="p">)</span>
+</span><span data-line="243">        <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+</span><span data-line="244">        <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span data-line="245">        <span class="bp">self</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</span><span data-line="246">        <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">osc_sample_length</span><span class="p">(</span><span class="n">length</span><span class="p">)</span>
+</span><span data-line="247">        <span class="k">if</span> <span class="n">mode</span><span class="p">:</span>
+</span><span data-line="248">            <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span></div>
+
+</span><span data-line="249">
+<div class="viewcode-block" id="ScopeAcquisition.get_sample_clock">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.get_sample_clock">[docs]</a>
+</span><span data-line="250">    <span class="k">def</span><span class="w"> </span><span class="nf">get_sample_clock</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="251"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="252"><span class="sd">        Read device sampling clock in its public API&#39;s kHz units.</span>
+</span><span data-line="253">
+</span><span data-line="254"><span class="sd">        :return: Clock in kHz, or None when unavailable.</span>
+</span><span data-line="255"><span class="sd">        :rtype: int | None</span>
+</span><span data-line="256"><span class="sd">        :raises Exception: Device read failures propagate.</span>
+</span><span data-line="257"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="258">        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">get_current_config</span><span class="p">()</span>
+</span><span data-line="259">        <span class="n">osc</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;osc&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span data-line="260">        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">osc</span><span class="p">,</span> <span class="s2">&quot;sample_clock&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">osc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s2">&quot;osc_sample_clock&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+</span><span data-line="261">
+<div class="viewcode-block" id="ScopeAcquisition.set_sample_clock">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.set_sample_clock">[docs]</a>
+</span><span data-line="262">    <span class="k">def</span><span class="w"> </span><span class="nf">set_sample_clock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clock</span><span class="p">):</span>
+</span><span data-line="263"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="264"><span class="sd">        Stop captures, apply sampling clock through the device API and resume.</span>
+</span><span data-line="265">
+</span><span data-line="266"><span class="sd">        Callers must exclude active experiments. Failed writes leave scope stopped.</span>
+</span><span data-line="267">
+</span><span data-line="268"><span class="sd">        :param clock: Device clock in kHz, not the waveform update rate.</span>
+</span><span data-line="269"><span class="sd">        :type clock: int</span>
+</span><span data-line="270"><span class="sd">        :return: None.</span>
+</span><span data-line="271"><span class="sd">        :rtype: None</span>
+</span><span data-line="272"><span class="sd">        :raises ValueError: If the clock is not positive or is excluded by declared capabilities.</span>
+</span><span data-line="273"><span class="sd">        :raises Exception: Device or lifecycle failures propagate.</span>
+</span><span data-line="274"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="275">        <span class="n">clocks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_clocks</span>
+</span><span data-line="276">        <span class="k">if</span> <span class="n">clocks</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="277">            <span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.ui.workbench.builtins</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_builtin_registry</span>
+</span><span data-line="278">            <span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.ui.workbench.adapter</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnsupportedPanelError</span>
+</span><span data-line="279">
+</span><span data-line="280">            <span class="k">try</span><span class="p">:</span>
+</span><span data-line="281">                <span class="n">clocks</span> <span class="o">=</span> <span class="n">create_builtin_registry</span><span class="p">()</span><span class="o">.</span><span class="n">create_adapter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="p">)</span><span class="o">.</span><span class="n">scope_capabilities</span><span class="p">()[</span><span class="s2">&quot;sampleClocksKhz&quot;</span><span class="p">]</span>
+</span><span data-line="282">            <span class="k">except</span> <span class="n">UnsupportedPanelError</span><span class="p">:</span>
+</span><span data-line="283">                <span class="n">clocks</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span data-line="284">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">clock</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">clock</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">clocks</span> <span class="ow">and</span> <span class="n">clock</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">clocks</span><span class="p">):</span>
+</span><span data-line="285">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unsupported oscilloscope sample clock&quot;</span><span class="p">)</span>
+</span><span data-line="286">        <span class="n">mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+</span><span data-line="287">        <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span data-line="288">        <span class="bp">self</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</span><span data-line="289">        <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">osc_sample_clock</span><span class="p">(</span><span class="n">clock</span><span class="p">)</span>
+</span><span data-line="290">        <span class="k">if</span> <span class="n">mode</span><span class="p">:</span>
+</span><span data-line="291">            <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span></div>
+
+</span><span data-line="292">
+<div class="viewcode-block" id="ScopeAcquisition.run">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.run">[docs]</a>
+</span><span data-line="293">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+</span><span data-line="294"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="295"><span class="sd">        Start or switch scope mode, waiting for a preceding task to finish.</span>
+</span><span data-line="296">
+</span><span data-line="297"><span class="sd">        :param model: 0 stop, 1 no trigger/free run, 2 single, 3 automatic, or 4 normal trigger.</span>
+</span><span data-line="298"><span class="sd">        :type model: int</span>
+</span><span data-line="299"><span class="sd">        :return: None.</span>
+</span><span data-line="300"><span class="sd">        :rtype: None</span>
+</span><span data-line="301"><span class="sd">        :raises ValueError: If the mode is unsupported.</span>
+</span><span data-line="302"><span class="sd">        :raises RuntimeError: If invoked from the current worker during a mode switch.</span>
+</span><span data-line="303"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="304">        <span class="k">if</span> <span class="n">model</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+</span><span data-line="305">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Scope mode must be 0, 1, 2, 3 or 4&quot;</span><span class="p">)</span>
+</span><span data-line="306">        <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="307">            <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span data-line="308">            <span class="k">return</span>
+</span><span data-line="309">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span><span class="p">():</span>
+</span><span data-line="310">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="n">model</span><span class="p">:</span>
+</span><span data-line="311">                <span class="k">return</span>
+</span><span data-line="312">            <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span data-line="313">            <span class="bp">self</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+</span><span data-line="314">        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="n">model</span>
+</span><span data-line="315">        <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
+
+</span><span data-line="316">
+</span><span data-line="317">    <span class="k">def</span><span class="w"> </span><span class="nf">_capture_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="318"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="319"><span class="sd">        Resolve current observation channels and read window at each capture boundary.</span>
+</span><span data-line="320">
+</span><span data-line="321"><span class="sd">        :return: Frozen current settings, or None while all host channels are disabled.</span>
+</span><span data-line="322"><span class="sd">        :rtype: CaptureSettings | None</span>
+</span><span data-line="323"><span class="sd">        :raises Exception: Invalid device settings and readback failures propagate.</span>
+</span><span data-line="324"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="325">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_capture_channels</span><span class="p">()</span> <span class="o">==</span> <span class="p">():</span>
+</span><span data-line="326">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="327">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="328">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">settings</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_offset</span><span class="p">)</span>
+</span><span data-line="329">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span data-line="330">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_capture_channels</span><span class="p">()</span> <span class="o">==</span> <span class="p">():</span>
+</span><span data-line="331">                <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="332">            <span class="k">raise</span>
+</span><span data-line="333">
+</span><span data-line="334">    <span class="k">def</span><span class="w"> </span><span class="nf">_trigger_policy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CapturePolicy</span><span class="p">:</span>
+</span><span data-line="335"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="336"><span class="sd">        Select direct force, automatic fallback or interruptible hardware-trigger wait.</span>
+</span><span data-line="337">
+</span><span data-line="338"><span class="sd">        :return: Keyword capture options; direct force never arms first.</span>
+</span><span data-line="339"><span class="sd">        :rtype: CapturePolicy</span>
+</span><span data-line="340"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="341">        <span class="k">return</span> <span class="p">{</span>
+</span><span data-line="342">            <span class="s2">&quot;force&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span>
+</span><span data-line="343">            <span class="s2">&quot;timeout&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_trigger_timeout</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="344">            <span class="s2">&quot;force_on_timeout&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="mi">3</span><span class="p">,</span>
+</span><span data-line="345">            <span class="s2">&quot;force_timeout&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_force_timeout</span><span class="p">,</span>
+</span><span data-line="346">        <span class="p">}</span>
+</span><span data-line="347">
+</span><span data-line="348">    <span class="k">def</span><span class="w"> </span><span class="nf">_accept_capture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">):</span>
+</span><span data-line="349"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="350"><span class="sd">        Suppress an in-flight observation when all channels have since been disabled.</span>
+</span><span data-line="351">
+</span><span data-line="352"><span class="sd">        :param result: Current validated capture.</span>
+</span><span data-line="353"><span class="sd">        :type result: CaptureResult</span>
+</span><span data-line="354"><span class="sd">        :return: Whether observation remains enabled.</span>
+</span><span data-line="355"><span class="sd">        :rtype: bool</span>
+</span><span data-line="356"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="357">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_capture_channels</span><span class="p">()</span> <span class="o">!=</span> <span class="p">()</span>
+</span><span data-line="358">
+</span><span data-line="359">    <span class="k">def</span><span class="w"> </span><span class="nf">_finished</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="360"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="361"><span class="sd">        End single mode after one valid published waveform.</span>
+</span><span data-line="362">
+</span><span data-line="363"><span class="sd">        :return: Whether single observation has completed.</span>
+</span><span data-line="364"><span class="sd">        :rtype: bool</span>
+</span><span data-line="365"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="366">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">wave_count</span> <span class="o">&gt;=</span> <span class="mi">1</span>
+</span><span data-line="367">
+</span><span data-line="368">    <span class="k">def</span><span class="w"> </span><span class="nf">_wait_next_round</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cycle_start</span><span class="p">):</span>
+</span><span data-line="369"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="370"><span class="sd">        Apply the existing start-to-start observation cadence after a complete capture.</span>
+</span><span data-line="371">
+</span><span data-line="372"><span class="sd">        :param cycle_start: Monotonic start time of the preceding capture round.</span>
+</span><span data-line="373"><span class="sd">        :type cycle_start: float</span>
+</span><span data-line="374"><span class="sd">        :return: None.</span>
+</span><span data-line="375"><span class="sd">        :rtype: None</span>
+</span><span data-line="376"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="377">        <span class="bp">self</span><span class="o">.</span><span class="n">_wait_next_capture</span><span class="p">(</span><span class="n">cycle_start</span><span class="p">)</span>
+</span><span data-line="378">
+</span><span data-line="379">    <span class="k">def</span><span class="w"> </span><span class="nf">_wait_next_capture</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cycle_start</span><span class="p">):</span>
+</span><span data-line="380"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="381"><span class="sd">        Wait for the next cycle without adding capture cost to the configured interval.</span>
+</span><span data-line="382">
+</span><span data-line="383"><span class="sd">        Rate changes recompute the remaining time. Slow captures do not cause</span>
+</span><span data-line="384"><span class="sd">        catch-up bursts, and stop interrupts even a long configured interval.</span>
+</span><span data-line="385">
+</span><span data-line="386"><span class="sd">        :param cycle_start: Monotonic timestamp of the preceding capture start.</span>
+</span><span data-line="387"><span class="sd">        :type cycle_start: float</span>
+</span><span data-line="388"><span class="sd">        :return: None.</span>
+</span><span data-line="389"><span class="sd">        :rtype: None</span>
+</span><span data-line="390"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="391">        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">task</span><span class="o">.</span><span class="n">stopped</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+</span><span data-line="392">            <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span data-line="393">            <span class="n">remaining</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span> <span class="o">-</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">cycle_start</span><span class="p">)</span>
+</span><span data-line="394">            <span class="k">if</span> <span class="n">remaining</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="395">                <span class="k">return</span>
+</span><span data-line="396">            <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="n">remaining</span><span class="p">)</span>
+</span><span data-line="397">
+<div class="viewcode-block" id="ScopeAcquisition.stop">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.stop">[docs]</a>
+</span><span data-line="398">    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="399"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="400"><span class="sd">        Request stopping without claiming that cleanup has already completed.</span>
+</span><span data-line="401">
+</span><span data-line="402"><span class="sd">        :return: None.</span>
+</span><span data-line="403"><span class="sd">        :rtype: None</span>
+</span><span data-line="404"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="405">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span data-line="406">        <span class="bp">self</span><span class="o">.</span><span class="n">_schedule_changed</span><span class="o">.</span><span class="n">set</span><span class="p">()</span></div>
+
+</span><span data-line="407">
+<div class="viewcode-block" id="ScopeAcquisition.start_normal">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.start_normal">[docs]</a>
+</span><span data-line="408">    <span class="k">def</span><span class="w"> </span><span class="nf">start_normal</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="409"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="410"><span class="sd">        Start free-running scope mode.</span>
+</span><span data-line="411">
+</span><span data-line="412"><span class="sd">        :return: None.</span>
+</span><span data-line="413"><span class="sd">        :rtype: None</span>
+</span><span data-line="414"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="415">        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></div>
+
+</span><span data-line="416">
+<div class="viewcode-block" id="ScopeAcquisition.start_single">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.start_single">[docs]</a>
+</span><span data-line="417">    <span class="k">def</span><span class="w"> </span><span class="nf">start_single</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="418"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="419"><span class="sd">        Wait for one hardware-triggered waveform.</span>
+</span><span data-line="420">
+</span><span data-line="421"><span class="sd">        :return: None.</span>
+</span><span data-line="422"><span class="sd">        :rtype: None</span>
+</span><span data-line="423"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="424">        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></div>
+
+</span><span data-line="425">
+<div class="viewcode-block" id="ScopeAcquisition.start_repeat">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.start_repeat">[docs]</a>
+</span><span data-line="426">    <span class="k">def</span><span class="w"> </span><span class="nf">start_repeat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="427"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="428"><span class="sd">        Start automatic triggering, forcing capture after the automatic trigger timeout.</span>
+</span><span data-line="429">
+</span><span data-line="430"><span class="sd">        :return: None.</span>
+</span><span data-line="431"><span class="sd">        :rtype: None</span>
+</span><span data-line="432"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="433">        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></div>
+
+</span><span data-line="434">
+<div class="viewcode-block" id="ScopeAcquisition.start_triggered">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.scope.scope_acquisition.ScopeAcquisition.start_triggered">[docs]</a>
+</span><span data-line="435">    <span class="k">def</span><span class="w"> </span><span class="nf">start_triggered</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="436"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="437"><span class="sd">        Start continuous normal triggering without a forced timeout.</span>
+</span><span data-line="438">
+</span><span data-line="439"><span class="sd">        :return: None.</span>
+</span><span data-line="440"><span class="sd">        :rtype: None</span>
+</span><span data-line="441"><span class="sd">        :raises RuntimeError: If switching modes from the current scope worker.</span>
+</span><span data-line="442"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="443">        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span></div>
+
+</span><span data-line="444">
+</span><span data-line="445">    <span class="k">def</span><span class="w"> </span><span class="nf">_get_waves</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="446"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="447"><span class="sd">        Read a validated snapshot using current scope settings.</span>
+</span><span data-line="448">
+</span><span data-line="449"><span class="sd">        :return: Channel waveforms.</span>
+</span><span data-line="450"><span class="sd">        :rtype: dict[int, numpy.ndarray]</span>
+</span><span data-line="451"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="452">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">settings</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_offset</span><span class="p">))</span>
+</span><span data-line="453">
+</span><span data-line="454">    <span class="k">def</span><span class="w"> </span><span class="nf">_is_triggered</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="455"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="456"><span class="sd">        Read device trigger completion through the public API.</span>
+</span><span data-line="457">
+</span><span data-line="458"><span class="sd">        :return: Trigger completion.</span>
+</span><span data-line="459"><span class="sd">        :rtype: bool</span>
+</span><span data-line="460"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="461">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="o">.</span><span class="n">osc_is_triggered</span><span class="p">()</span></div>
+
+</span></pre></div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="../../../_static/documentation_options.js?v=6601abc7"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/shibuya.js?v=50760d75"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("True" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll(".mermaid svg");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("True" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+      <script src="../../../_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.0"
+     data-language="en" data-root="../../../">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-beta.0</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

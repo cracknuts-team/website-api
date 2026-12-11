@@ -1,0 +1,173 @@
+Device firmware checks and upgrades
+===================================
+
+Use this guide to inspect device firmware, decide whether an update is needed,
+and install firmware with the CrackNuts SDK. The same workflow applies to
+CrackerS1, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
+physical device.
+
+Inspect hardware and installed versions
+---------------------------------------
+
+The device must be powered on and reachable over the network. Firmware
+inspection uses SSH and can run before ``connect()``. Keep the device address
+and hardware identifier when reporting a connection or upgrade problem.
+
+.. code-block:: python
+
+    from cracknuts.cracker import CrackerS1
+
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        print(cracker.get_hardware_model())
+        print(cracker.get_firmware_versions())
+    finally:
+        cracker.disconnect()
+
+``get_firmware_versions()`` returns the installed versions of the components
+supported by your model, such as daemon, server, bitstream and XVC. A ``None``
+value means that the version could not be read; it does not confirm that the
+component is absent. You do not need to query each component separately.
+
+Check whether an upgrade is needed
+-----------------------------------
+
+``connect()`` checks the hardware model and installed firmware before opening
+the device connection. It does not install firmware automatically. If a check
+prevents connection, inspect ``check_upgrade()`` before trying again.
+
+.. code-block:: python
+
+    from cracknuts.cracker import CrackerS1
+
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        check = cracker.check_upgrade()
+        print(check)
+        for component in check.components:
+            print(component.component, component.installed_version,
+                  component.target_version, component.status, component.reason)
+    finally:
+        cracker.disconnect()
+
+The check compares installed firmware with the firmware bundled in your SDK
+for the device's hardware model. Read these results before installing anything:
+
+* ``success=False``: the assessment could not be completed. Read ``error`` and
+  resolve the reported connection, file or inspection problem first.
+* ``host_outdated=True``: at least one installed component is newer than the
+  SDK's selected version. Update the SDK before retrying the connection.
+* ``update_required=True``: at least one component needs an update or repair.
+  This can include an older version, a missing component or damaged managed files.
+* A successful check with neither flag set means that the checked components
+  match the selected firmware and do not require an update.
+
+A successful assessment is not itself an upgrade. Always check
+``get_connection_status()`` after ``connect()``; an unsuccessful connection can
+leave the object disconnected without raising an exception.
+
+Install the SDK's firmware
+--------------------------
+
+Stop acquisitions and other operations using the device before upgrading.
+Keep device power and the network connection stable throughout the operation.
+An upgrade can restart device services and invalidate an existing SDK connection.
+
+.. code-block:: python
+
+    from cracknuts.cracker import CrackerS1
+
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        check = cracker.check_upgrade()
+        if not check.success:
+            raise RuntimeError(check.error or "Firmware check failed")
+        if check.host_outdated:
+            raise RuntimeError("Update the CrackNuts SDK before connecting")
+        if check.update_required:
+            result = cracker.upgrade()
+            if not result.success:
+                raise RuntimeError(result.error or "Firmware upgrade failed")
+        cracker.connect()
+        if not cracker.get_connection_status():
+            raise RuntimeError("Connection failed; inspect the device logs")
+        # The connected device is ready for configuration and acquisition.
+    finally:
+        cracker.disconnect()
+
+``upgrade()`` returns an ``UpgradeResult``. Inspect ``success`` before connecting,
+``changed`` to see whether device files or services changed, and ``before`` and
+``after`` for the component assessments. For a failure, retain ``failed_component``,
+``failed_stage`` and ``error`` for troubleshooting.
+
+Use ``upgrade(force=True)`` only when you deliberately want to reinstall the
+selected firmware even when its versions already match. Components newer than
+the selected targets are protected from replacement unless you explicitly pass
+``allow_downgrade=True``. Confirm hardware compatibility before allowing a downgrade.
+
+Recover after an unsuccessful upgrade
+-------------------------------------
+
+An upgrade is not an all-or-nothing operation. If a later component fails,
+earlier component or service changes can remain applied. Do not assume the
+previous device state has been restored.
+
+Read the returned error, restore network access or replace the problematic
+firmware file as appropriate, then call ``check_upgrade()`` again. Retry
+``upgrade()`` when the reported problem has been resolved. Reconnect only after
+a successful result. If the device remains unreachable, retain the error and
+hardware details when requesting support.
+
+Use a custom firmware file
+---------------------------
+
+Normally, let the SDK select the firmware bundled for your hardware model.
+Supply ``artifacts`` only when you have a compatible custom file and know its
+component and version. A versioned filename can be passed directly; a filename
+without a recognized version must include an explicit version.
+
+.. code-block:: python
+
+    from pathlib import Path
+    from cracknuts.cracker import CrackerS1
+    from cracknuts.cracker.upgrade import FirmwareArtifact
+
+    cracker = CrackerS1("192.168.0.10")
+    bitstream = FirmwareArtifact(
+        component="bitstream",
+        path=Path("custom.bit.bin"),
+        version="0.1.0a18",
+    )
+    try:
+        artifacts = {"bitstream": bitstream}
+        check = cracker.check_upgrade(artifacts=artifacts)
+        print(check)
+        # After reviewing compatibility and the assessment:
+        if check.success and not check.host_outdated:
+            result = cracker.upgrade(artifacts=artifacts)
+            print(result)
+    finally:
+        cracker.disconnect()
+
+A dictionary such as ``{"path": "/path/custom.bit.bin", "version": "0.1.0a18"}``
+can be used instead of ``FirmwareArtifact``. Only specified components are
+overridden; other components still use the SDK's bundled firmware. The version
+must describe the supplied file; encrypted bitstream content is not inspected
+to infer a version.
+
+For raw bitstreams, retain the ``.bit.bin`` suffix so the correct loader is
+selected. A readable version string does not establish hardware compatibility.
+Do not rename an incompatible file to make it appear suitable for another model.
+
+A custom override applies only to the check or upgrade call receiving it.
+A later ``connect()`` still checks against the SDK's bundled firmware; the
+override is not saved as a new connection target. A different custom version
+or file can therefore prevent normal connection.
+
+Packaged firmware is checked against its expected SHA-256 digest before use,
+and uploaded files are checked on the device before activation. A mismatch is
+an error to resolve, not a reason to disable verification. Obtain a fresh copy
+of the SDK package or the correct custom file, then repeat the check.
+
+See your model's API reference for the complete signatures and return types:
+:doc:`cracker_s1`, :doc:`cracker_g1`, :doc:`cracker_o1` and :doc:`cracker_f1`.

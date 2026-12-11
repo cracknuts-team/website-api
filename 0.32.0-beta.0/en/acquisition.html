@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Acquisition API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="Device firmware checks and upgrades" href="firmware_versioning.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Acquisition API"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Device firmware checks and upgrades</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#connection-ownership-and-execution">Connection ownership and execution</a></li>
+<li><a class="reference internal" href="#experiment-hooks-and-capture-order">Experiment hooks and capture order</a></li>
+<li><a class="reference internal" href="#batch-storage-and-saved-record-counts">Batch storage and saved-record counts</a></li>
+<li><a class="reference internal" href="#waveform-read-window-and-output-paths">Waveform read window and output paths</a></li>
+<li><a class="reference internal" href="#public-api">Public API</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Acquisition API</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="acquisition-api">
+<h1>Acquisition API<a class="headerlink" href="#acquisition-api" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">Acquisition</span></code> owns the shared capture loop and task lifecycle.
+<code class="docutils literal notranslate"><span class="pre">ScopeAcquisition</span></code> observes waveforms without experiment callbacks or dataset
+ownership. <code class="docutils literal notranslate"><span class="pre">PowerAcquisition</span></code> adds target operations and Zarr storage;
+<code class="docutils literal notranslate"><span class="pre">GlitchAcquisition</span></code> adds parameter scanning and injection outcomes. Use
+<code class="docutils literal notranslate"><span class="pre">PowerAcquisitionBuilder</span></code> or <code class="docutils literal notranslate"><span class="pre">cracknuts.simple_power_acq()</span></code> to bind ordinary
+power experiment callbacks.</p>
+<section id="connection-ownership-and-execution">
+<h2>Connection ownership and execution<a class="headerlink" href="#connection-ownership-and-execution" title="Link to this heading">#</a></h2>
+<p>The caller connects the device before starting an acquisition and retains
+ownership of that connection. Acquisition construction does not connect.
+Tasks reserve a device while running, including cleanup; wait for the current
+task to finish before handing the device to another acquisition.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run()</span></code> starts a persistent power acquisition in the background; <code class="docutils literal notranslate"><span class="pre">test()</span></code>
+starts debugging without writing a dataset. Debugging can be used without a
+Jupyter UI. <code class="docutils literal notranslate"><span class="pre">run_sync()</span></code> and <code class="docutils literal notranslate"><span class="pre">test_sync()</span></code> execute synchronously. Formal
+runs freeze capture settings after initialization, while debugging resolves
+live settings at capture boundaries. A running formal experiment should not
+be reconfigured through independent device calls.</p>
+<p><code class="docutils literal notranslate"><span class="pre">stop()</span></code> requests cancellation. <code class="docutils literal notranslate"><span class="pre">wait(timeout)</span></code> waits for work, cleanup,
+device release and final state publication, and returns whether completion
+was reached. For background work inspect <code class="docutils literal notranslate"><span class="pre">last_error</span></code> after waiting, or
+subscribe through <code class="docutils literal notranslate"><span class="pre">on_error()</span></code>. Synchronous failures propagate after cleanup.
+Observers execute on the publishing thread and should return promptly; retain
+and call unsubscribe functions when their consumers are disposed.</p>
+</section>
+<section id="experiment-hooks-and-capture-order">
+<h2>Experiment hooks and capture order<a class="headerlink" href="#experiment-hooks-and-capture-order" title="Link to this heading">#</a></h2>
+<p>Implement <code class="docutils literal notranslate"><span class="pre">init()</span></code> for experiment setup, <code class="docutils literal notranslate"><span class="pre">do(count)</span></code> for each target
+operation, and <code class="docutils literal notranslate"><span class="pre">finish()</span></code> for cleanup. Builder callbacks receive the Cracker
+instance, and the operation callback also receives the capture index.
+<code class="docutils literal notranslate"><span class="pre">do()</span></code> returns the metadata dictionary documented by PowerAcquisition;
+waveform fetching is handled by the capture engine.</p>
+<p>Each attempt prepares the experiment, arms the device, runs the target
+operation, waits for triggering and reads the selected waveform channels.
+Scope observation also supports a direct-force branch. Only validated current
+captures update the last-wave snapshot. Attempt count, valid waveform count
+and committed dataset count are distinct; an unsuccessful attempt is not a
+saved trace. Finalization is attempted even after partial initialization or a
+capture failure. Cleanup failure can leave data on disk and must be inspected.</p>
+</section>
+<section id="batch-storage-and-saved-record-counts">
+<h2>Batch storage and saved-record counts<a class="headerlink" href="#batch-storage-and-saved-record-counts" title="Link to this heading">#</a></h2>
+<p>Persistent power acquisition writes Zarr format 3 with bounded buffering and
+sharding. Each curve remains one logical chunk (very long waveforms are split
+at the sample limit). Up to 64 records share one shard, reducing small files
+and amortizing metadata updates. The planned record count preallocates sparse
+array rows; unwritten chunks do not occupy waveform storage.</p>
+<p>The writer chooses a batch size using all channels and fixed-length byte fields,
+targeting at most 8 MiB of input buffers. A larger single record is written as
+its own batch. Waveforms are copied into writer-owned memory, so a producer can
+reuse its input arrays after append returns. Additional compression and
+storage working memory is outside this
+input-buffer budget.</p>
+<p>Valid captured records and committed records have different meanings:
+<code class="docutils literal notranslate"><span class="pre">wave_count</span></code> and progress <code class="docutils literal notranslate"><span class="pre">finished</span></code> count valid captures; <code class="docutils literal notranslate"><span class="pre">committed_count</span></code>
+and progress <code class="docutils literal notranslate"><span class="pre">committed</span></code> count records whose entire batch has been written and
+whose commit boundary has been updated. A buffered record is not yet saved.
+Slow acquisition can retain up to 63 records in memory until a batch fills or
+the run ends. Normal stop flushes the final partial batch before completing the
+dataset and reporting the final saved count. Capture-operation failures also
+attempt cleanup. A storage failure disables the writer and leaves an unfinished
+store; recovery retains only the already committed prefix. A process crash may
+lose the pending batch. These boundaries are application-level guarantees, not
+multi-array transactions or an fsync/power-loss durability guarantee.</p>
+<p>For direct storage use, <code class="docutils literal notranslate"><span class="pre">TraceDataset.create(...,</span> <span class="pre">buffered=True)</span></code> opts into
+this behavior. <code class="docutils literal notranslate"><span class="pre">writer.accepted_count</span></code> includes buffered records,
+<code class="docutils literal notranslate"><span class="pre">writer.pending_count</span></code> counts the unsaved tail, and <code class="docutils literal notranslate"><span class="pre">writer.record_count</span></code>
+counts committed records. Call <code class="docutils literal notranslate"><span class="pre">finish()</span></code> or use a normal context exit before
+reading. Direct creation defaults to <code class="docutils literal notranslate"><span class="pre">buffered=False</span></code> for immediate commits;
+processing-result writers also retain immediate commits. New stores use format
+3; existing format-2 and format-3 stores remain readable without conversion.</p>
+</section>
+<section id="waveform-read-window-and-output-paths">
+<h2>Waveform read window and output paths<a class="headerlink" href="#waveform-read-window-and-output-paths" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sample_length</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_offset</span></code> configure the host read window, not
+hardware sampling. <code class="docutils literal notranslate"><span class="pre">sample_length</span></code> is the number of samples read per channel;
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> resolves the device record length after experiment initialization.
+<code class="docutils literal notranslate"><span class="pre">sample_offset</span></code> is the zero-based read start within the record, not hardware
+sampling delay or trigger timing. Ensure that the requested window fits the
+available record. A nonzero offset does not automatically shorten a <code class="docutils literal notranslate"><span class="pre">-1</span></code> read.
+For a complete record, use <code class="docutils literal notranslate"><span class="pre">sample_length=-1</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_offset=0</span></code>.
+Configure hardware record length separately with <code class="docutils literal notranslate"><span class="pre">osc_sample_length()</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code> selects the output directory. Without <code class="docutils literal notranslate"><span class="pre">data_path</span></code>, each
+persistent run creates a timestamp-named <code class="docutils literal notranslate"><span class="pre">.zarr</span></code> dataset in that directory.
+<code class="docutils literal notranslate"><span class="pre">data_path</span></code> overrides the directory with an explicit dataset path. Existing
+paths are rejected before initialization, and exclusive creation protects
+against paths occupied after that check. Initialization hooks that change the
+output path are still subject to exclusive creation. Cleanup hooks still run
+when execution fails. No automatic overwrite or rename is performed.</p>
+<p>The workbench presents these as a save directory and an optional dataset name,
+with a fixed <code class="docutils literal notranslate"><span class="pre">.zarr</span></code> suffix. An empty name clears <code class="docutils literal notranslate"><span class="pre">data_path</span></code>. The workbench retains a session list of successful captures with their absolute
+paths and completion times. Each completed capture adds one entry regardless of
+its waveform count. A numeric badge opens the list after writing and lifecycle
+cleanup succeed. Paths can be copied in full. Clearing the list removes UI
+metadata only, never dataset files. Views sharing a context share this list; a
+new context starts empty. Debugging, cancellation and failed tasks add no entries.
+Creation alone does not guarantee a completed task; a later failure can leave data.
+Directory browsing refers to the Python host, including remote Notebook kernels.</p>
+</section>
+<section id="public-api">
+<h2>Public API<a class="headerlink" href="#public-api" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.acquisition.</span></span><span class="sig-name descname"><span class="pre">Acquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Run one shared capture loop, delegating scene-specific work to hooks.</p>
+<p>Connections remain caller-owned. Initialization and finalization run once per
+task. Preparation runs before arming; an optional operation runs after arming.
+CaptureEngine retains a separate direct-force branch. Only current validated
+captures can update the last-wave snapshot. Observers run on the publishing
+thread and must return promptly.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bind a device and create idle task and event services without device I/O.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CaptureDevice</em>) – Device implementing the public capture protocol.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_last_wave</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.get_last_wave"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a detached mapping of the latest valid capture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only arrays indexed by device channel, initially None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[int, numpy.ndarray] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">is_running</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.is_running"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Report whether work or task cleanup is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True until the task runner returns to idle.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">last_error</span></span></dt>
+<dd><p>Return the latest task failure, reset when another task starts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Most recent failure, or None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>BaseException | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_error"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to operational and cleanup failures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>BaseException</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Nonblocking observer invoked on the publishing thread.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent unsubscribe function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_status_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_status_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to scene-specific task status notifications.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em>) – Nonblocking status observer.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent unsubscribe function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_wave_loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_wave_loaded"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to the latest validated, read-only waveform arrays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>dict</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Nonblocking waveform observer.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent unsubscribe function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.start"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Reserve the device and run this acquisition including all cleanup.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>background</strong> (<em>bool</em>) – Whether to execute on a worker thread.</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) – Subclass-specific initialization options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – If this task is already active or device handoff is unsafe.</p></li>
+<li><p><strong>Exception</strong> – Synchronous work failures propagate after cleanup.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Request cancellation, leaving completion observable through wait().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.wait"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Wait for work, cleanup, device release and final state publication.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – Maximum wait in seconds, or None for no limit.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the task has finished.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the worker attempts to wait for itself.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.scope.scope_acquisition.</span></span><span class="sig-name descname"><span class="pre">ScopeAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Acquisition</span></code></p>
+<p>Schedule scope captures without user operations or dataset ownership.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sample_clocks</strong> (<em>list</em><em>[</em><em>int</em><em>] </em><em>| </em><em>None</em>) – Optional host-declared supported sampling clocks in kHz.
+None resolves the built-in model registration; an empty list leaves device
+validation authoritative without inventing selectable UI choices.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bind a scope task to an existing device connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CaptureDevice</em>) – Device providing public osc_* APIs.</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) – Minimum cycle interval in seconds, combined with
+trace_fetch_interval when refresh_interval is omitted.</p></li>
+<li><p><strong>repeat_interval</strong> (<em>float</em>) – Initial automatic trigger timeout in seconds; ignored by normal and single modes.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Cycle interval in seconds, combined with interval when refresh_interval is omitted.</p></li>
+<li><p><strong>refresh_interval</strong> (<em>float</em><em> | </em><em>None</em>) – Requested start-to-start capture interval in seconds; device work may exceed it.</p></li>
+<li><p><strong>force_timeout</strong> (<em>float</em>) – Maximum wait for completion after force, in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the refresh interval or automatic trigger timeout is not positive and finite.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">auto_trigger_timeout</span></span></dt>
+<dd><p>Return the automatic trigger wait limit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positive timeout in seconds, used only by automatic mode.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_capture_channels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_capture_channels"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read host channel selection without querying hardware configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selected device indexes, or None when no host capture preference is exposed.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, …] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sample_clock</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_sample_clock"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read device sampling clock in its public API’s kHz units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Clock in kHz, or None when unavailable.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int | None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Exception</strong> – Device read failures propagate.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sample_length</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_sample_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read the actual device record length, without substituting a default.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Device sample count, including unconfigured zero, or None if unavailable.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int | None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Exception</strong> – Device read failures propagate.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">refresh_interval</span></span></dt>
+<dd><p>Return the requested capture start-to-start interval.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positive interval in seconds; actual rate is bounded by capture/read duration.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start or switch scope mode, waiting for a preceding task to finish.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>int</em>) – 0 stop, 1 no trigger/free run, 2 single, 3 automatic, or 4 normal trigger.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the mode is unsupported.</p></li>
+<li><p><strong>RuntimeError</strong> – If invoked from the current worker during a mode switch.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_capture_channels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_capture_channels"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Select scope channels for the next capture boundary, independently from visibility.</p>
+<p>This changes the shared host preference and does not send gain, power or
+other hardware settings. An in-flight attempt keeps its existing plan.
+Selecting no channels preserves the running mode but suspends new captures.
+Re-enabling a channel lets the same task continue automatically. An existing
+capture may finish, but its result is not published while all channels are disabled.
+Callers must exclude changes during formal capture; debugging resolves
+the shared selection again at its next capture boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>) – Distinct indexes 0/A and 1/B, or empty to disable all channels.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>NotImplementedError</strong> – If the device has no host capture selection.</p></li>
+<li><p><strong>ValueError</strong> – If the selection is duplicated or invalid.</p></li>
+<li><p><strong>Exception</strong> – Device channel change failures propagate.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_offset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_offset"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the sample read offset used at the next capture boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>int</em>) – Nonnegative starting sample.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the offset is negative.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_sample_clock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_sample_clock"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Stop captures, apply sampling clock through the device API and resume.</p>
+<p>Callers must exclude active experiments. Failed writes leave scope stopped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>clock</strong> (<em>int</em>) – Device clock in kHz, not the waveform update rate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the clock is not positive or is excluded by declared capabilities.</p></li>
+<li><p><strong>Exception</strong> – Device or lifecycle failures propagate.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_sample_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_sample_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Stop scope work before writing device record length, then resume its mode.</p>
+<p>A failed write leaves scope stopped. Callers must exclude active experiments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>length</strong> (<em>int</em>) – Positive sample count accepted by the device’s unsigned register.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If length is not an integer from 1 through 4294967295.</p></li>
+<li><p><strong>Exception</strong> – Stop, device write or restart failures propagate.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_normal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_normal"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start free-running scope mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_repeat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_repeat"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start automatic triggering, forcing capture after the automatic trigger timeout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_single</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_single"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Wait for one hardware-triggered waveform.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_triggered</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_triggered"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start continuous normal triggering without a forced timeout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – If switching modes from the current scope worker.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Request stopping without claiming that cleanup has already completed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
+<dd><p>Return the requested capture start-to-start interval.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Requested capture interval in seconds, not a post-read sleep.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.power_acquisition.</span></span><span class="sig-name descname"><span class="pre">PowerAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Acquisition</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Experiment callbacks, storage and retry policy on the common acquisition loop.</p>
+<p>Scope and experiment capture use the same base loop. Configuration changes notify observers;
+each experiment freezes its capture window after init. Trigger timeouts raise,
+normal stopping finishes committed records, and partial writes require recovery.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DO_ERROR_HANDLER_STRATEGY_CONTINUE_UNTIL_MAX_ERROR_COUNT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DO_ERROR_HANDLER_STRATEGY_EXIT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">MAX_WAVE_LENGTH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32000000</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_GLITCH_TEST_RUNNING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_RUNNING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_STOPPED</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_TESTING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bind callbacks and host preferences without connecting the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerBasic</em>) – The controlled Cracker object.</p></li>
+<li><p><strong>trace_count</strong> (<em>int</em>) – The number of traces to acquire.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) – Number of samples read per channel from the device record, without changing
+the hardware record length. -1 uses the device record length after init.
+Together with sample_offset, this defines the host read window.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Zero-based read start within the device record, not device sampling delay
+or trigger timing. The requested window must fit the available record.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – The trigger judge timeout in seconds.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – The trigger judge wait time in seconds.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) – The strategy to handle error handling.
+0: Exit immediately, 1: Exit after exceeding the error count.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – The maximum number of error count.
+If <cite>do_error_handler_strategy</cite> is 0, this setting is invalid.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) – The file format of the trace dataset. “zarr” only.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) – Parent directory for timestamp-named .zarr datasets, unless data_path overrides it.
+At construction, “auto” or None selects the default dataset directory.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit dataset path overriding dataset_dir. Existing stores are never overwritten;
+an existing path is rejected before initialization and exclusive creation guards races.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed plaintext byte length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed ciphertext byte length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed key byte length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed extended-data byte length.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Delay between test-mode attempts in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">connect_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Connect to cracker device.
+:return: None.
+:rtype: None</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">data_path</span></span></dt>
+<dd><p>Explicit dataset path overriding dataset_dir, or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Explicit dataset path overriding dataset_dir, or None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dataset_dir</span></span></dt>
+<dd><p>Directory for automatically named Zarr datasets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Directory for automatically named Zarr datasets.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.do"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">do</span></code> logic, which the user should implement in the subclass.</p>
+<p>The returned dictionary may contain <code class="docutils literal notranslate"><span class="pre">plaintext</span></code>, <code class="docutils literal notranslate"><span class="pre">ciphertext</span></code>, <code class="docutils literal notranslate"><span class="pre">key</span></code>,
+<code class="docutils literal notranslate"><span class="pre">extended</span></code>, or other fixed-length byte fields. Declared fields are required;
+an empty dictionary is valid when no fields are declared. The plaintext is the data to be
+encrypted, the ciphertext is the encrypted result, the key is used to encrypt the
+plaintext, and the extended field is for any custom data you want to save.
+Expected structure: <code class="docutils literal notranslate"><span class="pre">{&quot;plaintext&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;ciphertext&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;key&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;extended&quot;:</span> <span class="pre">bytes}</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> (<em>int</em>) – Zero-based attempt index; failed attempts also consume indices.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Data in dictionary format to be saved.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, bytes]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">do_error_max_count</span></span></dt>
+<dd><p>Cumulative operation-error allowance; -1 is unlimited in continue mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cumulative operation-error allowance; -1 is unlimited in continue mode.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.dump_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Dump the current config to a JSON file if a path is specified, or to a JSON string if no path is specified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>None</em>) – The path to the JSON file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The JSON string content, or None if a file path was specified.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file_format</span></span></dt>
+<dd><p>Dataset format; only zarr is supported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dataset format; only zarr is supported.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.finish"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Release user experiment resources; also called after initialization failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.get_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read the current task mode; zero is published after cleanup.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Task mode code; zero means stopped and negative values mean paused.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.init"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The <cite>init</cite> logic, which the user should implement in the subclass.
+:return: None.
+:rtype: None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load config from a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – The path to the JSON file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load config from a JSON object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<em>dict</em>) – The JSON object containing configuration values.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_str"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load config from a JSON string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) – The JSON string.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_config_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.on_config_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to host preference changes; observers cannot fail the task.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Configuration observer receiving field name and value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent cancellation function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_run_progress_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.on_run_progress_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to scene progress with separate attempt and saved-record counts.</p>
+<p>Ordinary progress counts valid waves. Glitch progress counts scan positions
+and includes a separate captured-wave count.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em>) – Nonblocking event observer invoked on the publishing thread.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent cancellation function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pause"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Pause at the next operation boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_do</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_do"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Prepare experiment-specific settings before the engine arms the device.</p>
+<p>The engine owns arming. Overrides may configure hardware here and must
+return before the current user operation is executed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Prepare experiment resources before init; the default performs no action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">resume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.resume"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Resume without clearing a pending stop request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start run mode in the background.
+The parameters configured here will override the settings specified in <cite>__init__</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) – The number of traces to acquire.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) – Host read count per channel, not hardware record length. -1 uses device
+record length after init; None preserves the configured preference.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Zero-based read start within the device record, not sampling delay or trigger
+timing. None preserves the configured preference. The read window must fit the record.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – The trigger judge wait time in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – The trigger judge timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – The maximum number of error count.
+If <cite>do_error_handler_strategy</cite> is 0, this setting is invalid.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) – The strategy to handle error handling.
+0: Exit immediately, 1: Exit after exceeding the error count.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) – The file format of the trace dataset. “zarr” only.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) – Parent directory for timestamp-named .zarr datasets, unless data_path overrides it.
+None preserves the configured directory for run overrides.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit dataset path overriding dataset_dir. Existing stores are never overwritten;
+an existing path is rejected before initialization and exclusive creation guards races.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed plaintext byte length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed ciphertext byte length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed key byte length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed extended-data byte length.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.run_sync"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start run mode in the foreground, which will cause blocking.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) – The number of traces to acquire.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) – Host read count per channel, not hardware record length. -1 uses device
+record length after init; None preserves the configured preference.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Zero-based read start within the device record, not sampling delay or trigger
+timing. None preserves the configured preference. The read window must fit the record.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – The trigger judge wait time in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – The trigger judge timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – The maximum number of error count.
+If <cite>do_error_handler_strategy</cite> is 0, this setting is invalid.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) – The strategy to handle error handling.
+0: Exit immediately, 1: Exit after exceeding the error count.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) – The file format of the trace dataset. “zarr” only.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) – Parent directory for timestamp-named .zarr datasets, unless data_path overrides it.
+None preserves the configured directory for run overrides.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit dataset path overriding dataset_dir. Existing stores are never overwritten;
+an existing path is rejected before initialization and exclusive creation guards races.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_length</span></span></dt>
+<dd><p>Return the host read count without changing hardware record length.</p>
+<p>The read window starts at sample_offset. A value of -1 resolves the full
+device record length at each debug attempt, or once after initialization
+for formal capture. No automatic crop compensates for a nonzero read start.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Requested samples per channel, or -1 to use device record length.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_offset</span></span></dt>
+<dd><p>Return the zero-based host read start within each device record.</p>
+<p>This does not change hardware sampling delay, trigger timing or the plot
+viewport. It combines with sample_length to define the read window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Nonnegative starting sample index for waveform reads.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.set_cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Replace the device only while this acquisition is idle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CaptureDevice</em>) – Real device passed unchanged to user callbacks; must support public osc_* APIs.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If work or cleanup is active.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.test"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start test mode in background.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em>) – Host read count per channel, not hardware record length. -1 uses device
+record length after init; None preserves the configured preference.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Zero-based read start within the device record, not sampling delay or trigger
+timing. None preserves the configured preference. The read window must fit the record.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – The trigger judge wait time in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – The trigger judge timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – The maximum number of error count.
+If <cite>do_error_handler_strategy</cite> is 0, this setting is invalid.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – The strategy to handle error handling.
+0: Exit immediately, 1: Exit after exceeding the error count.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Delay between test-mode attempts in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.test_sync"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start test mode in foreground, which will cause blocking.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) – The number of traces to acquire. normally this value should be -1.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) – Host read count per channel, not hardware record length. -1 uses device
+record length after init; None preserves the configured preference.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Zero-based read start within the device record, not sampling delay or trigger
+timing. None preserves the configured preference. The read window must fit the record.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – The trigger judge wait time in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – The trigger judge timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – The maximum number of error count.
+If <cite>do_error_handler_strategy</cite> is 0, this setting is invalid.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – The strategy to handle error handling.
+0: Exit immediately, 1: Exit after exceeding the error count.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_count</span></span></dt>
+<dd><p>Return the configured formal target interpreted by the acquisition scene.</p>
+<p>Ordinary capture counts valid waves. A glitch scan binds this preference
+to its total parameter-attempt budget at launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Configured formal capture target.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
+<dd><p>Delay in seconds between test-mode attempts; does not throttle normal saving.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Delay in seconds between test-mode attempts; does not throttle normal saving.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trigger_judge_timeout</span></span></dt>
+<dd><p>Positive trigger wait limit in seconds; expiry terminates the task.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positive trigger wait limit in seconds; expiry terminates the task.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trigger_judge_wait_time</span></span></dt>
+<dd><p>Positive seconds between trigger completion queries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positive seconds between trigger completion queries.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.power_acquisition.</span></span><span class="sig-name descname"><span class="pre">PowerAcquisitionBuilder</span></span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The helper class for create a Sub acquisition class.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Initialize the callback/configuration facade without connecting the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Build a callback-backed acquisition without connecting the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) – Keyword constructor arguments forwarded to PowerAcquisition.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured acquisition facade.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisition</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no device was configured.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Specify the cracker for acquisition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CrackerBasic</em>) – the cracker</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This builder for chaining.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">do_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.do"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The do function of acquisition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>do_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>, </em><em>int</em><em>]</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>bytes</em><em>]</em><em>]</em>) – the do function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>‘PowerAcquisitionBuilder’</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finish_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.finish"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The finish function of acquisition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>finish_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>]</em><em>, </em><em>None</em><em>]</em>) – the finish function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This builder for chaining.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.init"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The init function of acquisition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>init_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>]</em><em>, </em><em>None</em><em>]</em>) – the init function</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This builder for chaining.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.glitch_acquisition.</span></span><span class="sig-name descname"><span class="pre">GlitchAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PowerAcquisition</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Extend ordinary experiments with finite matrix scans and per-attempt outcomes.</p>
+<p>Every attempted parameter set consumes one scan position, including a user
+operation failure allowed by the retry policy. Device, trigger and storage
+failures terminate after their result is recorded where possible. Valid-wave,
+attempted and saved counts remain separate. VCC and GND parameter matrices are the
+currently implemented injection backend.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bind the ordinary experiment and initialize idle glitch scan preferences.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerG1</em>) – G1 device shared by target operations and waveform capture.</p></li>
+<li><p><strong>trace_count</strong> (<em>int</em>) – Default ordinary capture target.</p></li>
+<li><p><strong>shadow_trace_count</strong> (<em>int</em>) – Number of complete matrix passes when no run count is supplied.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) – Positive read length, or -1 to follow device configuration.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) – Nonnegative sample read offset.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed plaintext byte length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed ciphertext byte length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed key byte length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Optional fixed extended field byte length.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) – Trigger polling interval in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) – Trigger completion timeout in seconds.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) – Exit immediately or continue within the error budget.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) – Allowed accumulated operation failures; -1 means unlimited.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) – Dataset format, currently zarr.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) – Parent directory for generated datasets and scan result files.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit dataset path overriding dataset_dir for wave storage.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Debug-mode delay in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the ordinary acquisition configuration is invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.do"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Perform the target operation after arming and return its injection verdict.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> (<em>int</em>) – Zero-based attempt identifier, including failed attempts.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Target response and injection status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchDoData</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_glitch_test_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.get_glitch_test_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">glitch_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.glitch_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start a finite voltage-glitch matrix scan using ordinary capture lifecycle services.</p>
+<p>Each pass visits every parameter combination once. Allowed user-operation
+errors consume scan positions and are recorded; device and storage failures
+terminate. Parameter traversal restarts for each new scan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em><em> | </em><em>None</em>) – Number of complete matrix passes; defaults to shadow_trace_count.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) – Positive waveform length, or -1 for device configuration.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) – Nonnegative read offset.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed plaintext field length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed ciphertext field length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed key field length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed extended field length.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger polling interval in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger completion timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) – Allowed user-operation errors; -1 is unlimited.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) – Immediate exit or bounded continuation policy.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) – zarr dataset format.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> | </em><em>None</em>) – Deprecated parent directory; use <code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code> instead.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Debug delay preference in seconds.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) – Parent directory for datasets and scan result files.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit output dataset path.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None; use wait() and last_error to inspect completion.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the pass count or matrix is empty or invalid.</p></li>
+<li><p><strong>RuntimeError</strong> – If a task is already active.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">glitch_test_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.glitch_test_sync"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Run a bounded nonpersistent glitch scan synchronously and store trial outcomes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) – Positive read length or -1 for device configuration.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) – Nonnegative sample read offset.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed plaintext byte length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed ciphertext byte length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed key byte length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed extended byte length.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger polling interval in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) – Allowed operation errors, or -1 for unlimited.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) – Immediate exit or bounded continuation.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) – Dataset format preference, zarr.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> | </em><em>None</em>) – Deprecated parent directory; use <code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code> instead.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Debug interval preference in seconds.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) – Parent directory for datasets and scan result files.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit output dataset path.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None after trace_count parameter attempts; waveforms are not saved.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If no nonempty parameter matrix has been selected.</p></li>
+<li><p><strong>Exception</strong> – Capture, target or result storage errors propagate after cleanup.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_glitch_result_added</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.on_glitch_result_added"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to committed scan outcomes without blocking the acquisition worker.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>GlitchWorkItem</em><em>, </em><em>GlitchDoData</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Observer receiving the scan work item and target result.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idempotent unsubscribe function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Reset a finite voltage-glitch scan and create its result store before user initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – If no nonempty parameter matrix has been selected.</p></li>
+<li><p><strong>FileExistsError</strong> – If the result store path already exists.</p></li>
+<li><p><strong>Exception</strong> – Result directory or database creation failure.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start ordinary persistent capture without traversing glitch parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em><em> | </em><em>None</em>) – Valid-waveform target for this run.</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) – Positive read length or -1 for device configuration.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) – Nonnegative read offset.</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed plaintext byte length.</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed ciphertext byte length.</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed key byte length.</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) – Fixed extended byte length.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger polling interval in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger completion timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) – Allowed operation errors, or -1 for unlimited.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) – Immediate exit or bounded continuation policy.</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) – Dataset format, currently zarr.</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) – Parent directory for generated datasets.</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) – Explicit dataset path overriding dataset_dir.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None. Failures are observable through last_error and on_error().</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the current task cannot start or resume.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_glitch_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_generator</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.set_glitch_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Select the parameter matrix for a later scan while idle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>param_generator</strong> (<em>AbstractGlitchParamGenerator</em>) – Parameter generator reset at each scan start.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the experiment is active.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_glitch_test_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.set_glitch_test_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">shadow_trace_count</span></span></dt>
+<dd><p>Return the default number of complete parameter matrix passes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Configured scan repetition count.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">simple</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finish_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.simple"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Create a callback-backed GlitchAcquisition without connecting or starting it.</p>
+<p>The caller owns the device connection. Initialization runs before the
+capture loop, and finalization is attempted after partial setup or failure.
+Configure scan parameters separately before starting a glitch scan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerG1</em>) – G1 device shared with the experiment callbacks.</p></li>
+<li><p><strong>init_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>]</em><em>, </em><em>None</em><em>]</em>) – One-time setup callback receiving the G1 device.</p></li>
+<li><p><strong>do_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>, </em><em>int</em><em>]</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>bytes</em><em>]</em><em>]</em>) – Per-attempt callback receiving the device and zero-based
+attempt index, returning byte fields such as plaintext or ciphertext.</p></li>
+<li><p><strong>finish_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Cleanup callback receiving the device, including after
+partial initialization or capture failure.</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) – Preferences forwarded to the GlitchAcquisition constructor.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idle experiment with the supplied callbacks bound to its hooks.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchAcquisition</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – Constructor preferences contain unsupported arguments.</p></li>
+<li><p><strong>ValueError</strong> – Constructor preferences are invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.test"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Start ordinary live debugging with target callbacks and no matrix traversal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) – Read length, or -1 to follow current device settings.</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) – Nonnegative read offset.</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger polling interval in seconds.</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) – Trigger completion timeout in seconds.</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) – Allowed accumulated operation errors, or -1 for unlimited.</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) – Immediate exit or bounded continuation policy.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Interruptible delay between debug attempts.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None. Completion and failures are observable through wait() and last_error.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the current task cannot start or resume.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.glitch_acquisition.</span></span><span class="sig-name descname"><span class="pre">GlitchAcquisitionBuilder</span></span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisitionBuilder"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">PowerAcquisitionBuilder</span></code></p>
+<p>Extend power acquisition callback construction with glitch scan support.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisitionBuilder.build"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Build the acquisition object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> (<em>dict</em>) – other keyword arguments of PowerAcquisition.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Glitch acquisition using the configured callbacks.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchAcquisition</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If no device has been configured.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">cracknuts.</span></span><span class="sig-name descname"><span class="pre">simple_power_acq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finish_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition.html#simple_power_acq"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Create a callback-backed PowerAcquisition without connecting or starting the device.</p>
+<p>The initialization callback runs once before resolving capture settings. The
+operation callback runs after osc_arm() and receives a zero-based attempt
+number, including failed attempts. The finish callback is also attempted after
+partial initialization and failures. The device connection remains caller-owned.</p>
+<p><code class="docutils literal notranslate"><span class="pre">simple_acq</span></code> is an alias of this function. No NUT controls are required:
+with the default callbacks, each attempt arms capture and waits for a trigger
+without sending target commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CaptureDevice</em>) – Real device passed to each configured callback.</p></li>
+<li><p><strong>init_func</strong> (<em>Callable</em>) – One-time target initialization callback receiving the device.</p></li>
+<li><p><strong>do_func</strong> (<em>Callable</em>) – Per-attempt callback receiving device and attempt number, returning target data.</p></li>
+<li><p><strong>finish_func</strong> (<em>Callable</em>) – Cleanup callback receiving the device, including after partial setup.</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) – Constructor preferences such as trace_count, sample_length and dataset_dir.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Idle callback-backed experiment sharing the supplied device.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisition</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If constructor preferences are invalid.</p>
+</dd>
+</dl>
+<p>Given target-specific callbacks, create a power experiment in a notebook:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cn</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">acq</span> <span class="o">=</span> <span class="n">cn</span><span class="o">.</span><span class="n">simple_power_acq</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">s1</span><span class="p">,</span> <span class="n">init_func</span><span class="o">=</span><span class="n">init</span><span class="p">,</span> <span class="n">do_func</span><span class="o">=</span><span class="n">do</span><span class="p">,</span> <span class="n">finish_func</span><span class="o">=</span><span class="n">finish</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">trace_count</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">sample_length</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="o">=</span><span class="s2">&quot;./datasets&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">data_plaintext_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">data_ciphertext_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">data_key_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+</span><span data-line="7"><span class="p">)</span>
+</span><span data-line="8"><span class="n">cn</span><span class="o">.</span><span class="n">workbench_power_acquisition</span><span class="p">(</span><span class="n">acq</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">cracknuts.ui.panels.workbench_power_acquisition()</span></code> contains the complete STM32F103
+golden-firmware AES callbacks and one-time device setup. Return an empty
+dictionary from do_func when no associated data fields are needed.</p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="firmware_versioning.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Device firmware checks and upgrades</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="cracker_s1.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">CrackerS1 API</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=6601abc7"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.0"
+     data-language="en" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-beta.0</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>
