@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>IPC Camera RTSP Browser Preview - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="prev" title="CrackerF1 API" href="cracker_f1.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="IPC Camera RTSP Browser Preview"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Firmware Versioning and Hardware Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#install-go2rtc">Install go2rtc</a><ul>
+<li><a class="reference internal" href="#windows">Windows</a></li>
+<li><a class="reference internal" href="#linux">Linux</a></li>
+<li><a class="reference internal" href="#macos">macOS</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#command-line-usage">Command-line usage</a><ul>
+<li><a class="reference internal" href="#vatilon-cameras">Vatilon cameras</a></li>
+<li><a class="reference internal" href="#xiongmai-cameras">Xiongmai cameras</a></li>
+<li><a class="reference internal" href="#common-options">Common options</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#python-and-jupyter-usage">Python and Jupyter usage</a></li>
+<li><a class="reference internal" href="#headless-use-remote-hosts-and-access-boundaries">Headless use, remote hosts, and access boundaries</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
+<li><a class="reference internal" href="#go2rtc-cannot-be-found">go2rtc cannot be found</a></li>
+<li><a class="reference internal" href="#the-page-opens-but-no-video-appears">The page opens but no video appears</a></li>
+<li><a class="reference internal" href="#the-browser-does-not-support-h-265">The browser does not support H.265</a></li>
+<li><a class="reference internal" href="#an-old-player-page-opens">An old player page opens</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">IPC Camera RTSP Browser Preview</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="ipc-camera-rtsp-browser-preview">
+<h1>IPC Camera RTSP Browser Preview<a class="headerlink" href="#ipc-camera-rtsp-browser-preview" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cracknuts.ipc_video</span></code> uses <a class="reference external" href="https://github.com/AlexxIT/go2rtc">go2rtc</a>
+to play IPC camera RTSP streams in a browser. CrackNuts handles:</p>
+<ul class="simple">
+<li><p>Generating vendor-specific RTSP URLs.</p></li>
+<li><p>Creating temporary configuration for each preview session.</p></li>
+<li><p>Starting and stopping go2rtc.</p></li>
+<li><p>Providing the player URL for command-line and Jupyter use.</p></li>
+</ul>
+<p>go2rtc handles media reception, keyframes, timestamps, browser capability
+negotiation, and Media Source Extensions (MSE) playback:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Camera RTSP stream
+</span><span data-line="2">    | H.264/H.265 and audio
+</span><span data-line="3">    v
+</span><span data-line="4">go2rtc
+</span><span data-line="5">    | WebSocket + MSE/fMP4
+</span><span data-line="6">    v
+</span><span data-line="7">Native browser video
+</span></pre></div>
+</div>
+<p>By default, video is remuxed without decoding or re-encoding. This avoids the
+CPU overhead of per-frame JPEG conversion, repeated Notebook image updates,
+or software transcoding. go2rtc handles clients joining a live stream at a
+keyframe and recovering after a disconnection.</p>
+<p>CrackNuts does not maintain a custom FFmpeg/fMP4 browser player or provide a
+hidden FFmpeg fallback backend.</p>
+</section>
+<section id="install-go2rtc">
+<h2>Install go2rtc<a class="headerlink" href="#install-go2rtc" title="Link to this heading">#</a></h2>
+<p>go2rtc is a standalone executable, not a Python or pip package. Download the
+appropriate build for your operating system and CPU architecture from its
+<a class="reference external" href="https://github.com/AlexxIT/go2rtc/releases">official releases</a>.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading">#</a></h3>
+<p>For 64-bit Windows, use <code class="docutils literal notranslate"><span class="pre">go2rtc_win64.zip</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Extract <code class="docutils literal notranslate"><span class="pre">go2rtc.exe</span></code>.</p></li>
+<li><p>Add its directory to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, or pass its full path with <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code>.</p></li>
+<li><p>Verify the installation with the following command.</p></li>
+</ol>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">go2rtc</span> <span class="n">-version</span>
+</span></pre></div>
+</div>
+</section>
+<section id="linux">
+<h3>Linux<a class="headerlink" href="#linux" title="Link to this heading">#</a></h3>
+<p>Download the build for your CPU architecture and make it executable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">chmod<span class="w"> </span>+x<span class="w"> </span>go2rtc_linux_amd64
+</span><span data-line="2">./go2rtc_linux_amd64<span class="w"> </span>-version
+</span></pre></div>
+</div>
+</section>
+<section id="macos">
+<h3>macOS<a class="headerlink" href="#macos" title="Link to this heading">#</a></h3>
+<p>Download the macOS build matching your CPU architecture, make it executable,
+and either add it to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or supply its full path with <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code>.</p>
+<p>If go2rtc cannot be found, the CLI displays platform-specific download,
+executable-permission, and <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code> instructions before exiting with an
+ordinary error message rather than a Python traceback. It also reports a
+missing explicit path, missing executable permission on Linux/macOS, or an
+executable that does not match the operating system or CPU architecture.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>FFmpeg and FFprobe are not dependencies of this preview feature. Npcap and
+<code class="docutils literal notranslate"><span class="pre">wpcap.dll</span></code> are not video preview dependencies either; Npcap is used only
+for the Vatilon layer-2 discovery and network configuration protocol.</p>
+</div>
+</section>
+</section>
+<section id="command-line-usage">
+<h2>Command-line usage<a class="headerlink" href="#command-line-usage" title="Link to this heading">#</a></h2>
+<section id="vatilon-cameras">
+<h3>Vatilon cameras<a class="headerlink" href="#vatilon-cameras" title="Link to this heading">#</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">cracknuts</span> <span class="n">preview-ipc</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">198</span> <span class="p">`</span>
+</span><span data-line="2">  <span class="p">-</span><span class="n">-protocol</span> <span class="n">vatilon-hsnp-sadp-l2</span> <span class="p">`</span>
+</span><span data-line="3">  <span class="p">-</span><span class="n">-stream</span> <span class="n">0</span> <span class="p">`</span>
+</span><span data-line="4">  <span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">tools</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+<p>Vatilon RTSP URL templates:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Main stream: rtsp://IP:554/live/ch00_0
+</span><span data-line="2">Substream:   rtsp://IP:554/live/ch00_1
+</span></pre></div>
+</div>
+</section>
+<section id="xiongmai-cameras">
+<h3>Xiongmai cameras<a class="headerlink" href="#xiongmai-cameras" title="Link to this heading">#</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">$env:CRACKNUTS_IPC_PASSWORD</span> <span class="p">=</span> <span class="s2">&quot;camera-password&quot;</span>
+</span><span data-line="2"><span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">cracknuts</span> <span class="n">preview-ipc</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">199</span> <span class="p">`</span>
+</span><span data-line="3">  <span class="p">-</span><span class="n">-protocol</span> <span class="n">xiongmai-dvrip-udp</span> <span class="p">`</span>
+</span><span data-line="4">  <span class="p">-</span><span class="n">-stream</span> <span class="n">0</span> <span class="p">`</span>
+</span><span data-line="5">  <span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">tools</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+<p>Xiongmai RTSP URL template:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">rtsp://IP:554/user=admin&amp;password=PASSWORD&amp;channel=1&amp;stream=0.sdp?real_stream
+</span></pre></div>
+</div>
+<p>No password environment variable is needed for a camera with an empty password.
+Using an environment variable avoids including the password in the invocation
+of the preview command. CrackNuts writes the complete RTSP URL into a temporary
+go2rtc configuration and removes that directory when the preview closes. The
+go2rtc subprocess command line contains only the configuration file path.</p>
+</section>
+<section id="common-options">
+<h3>Common options<a class="headerlink" href="#common-options" title="Link to this heading">#</a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 18.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--rtsp-port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">554</span></code></p></td>
+<td><p>Camera RTSP port.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>One-based camera channel number.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--stream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> selects the main stream; <code class="docutils literal notranslate"><span class="pre">1</span></code> selects the substream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--username</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">admin</span></code></p></td>
+<td><p>RTSP username.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--password</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>RTSP password; also accepts <code class="docutils literal notranslate"><span class="pre">CRACKNUTS_IPC_PASSWORD</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--host</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code></p></td>
+<td><p>go2rtc HTTP API bind address; only loopback addresses are allowed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8766</span></code></p></td>
+<td><p>Player port; use <code class="docutils literal notranslate"><span class="pre">0</span></code> to select an available port automatically.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--timeout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Seconds to wait for the go2rtc HTTP API to start.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PATH</span></code> lookup</p></td>
+<td><p>Explicit path to the go2rtc executable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-open</span></code></p></td>
+<td><p>Disabled</p></td>
+<td><p>Print the URL without opening a browser automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The command opens the official go2rtc <code class="docutils literal notranslate"><span class="pre">stream.html</span></code> player with <code class="docutils literal notranslate"><span class="pre">mode=mse</span></code>.
+Press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> to stop go2rtc and remove the temporary configuration.</p>
+</section>
+</section>
+<section id="python-and-jupyter-usage">
+<h2>Python and Jupyter usage<a class="headerlink" href="#python-and-jupyter-usage" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">start_ipc_video_server</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">viewer</span> <span class="o">=</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">protocol</span><span class="o">=</span><span class="s2">&quot;vatilon-hsnp-sadp-l2&quot;</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">ip</span><span class="o">=</span><span class="s2">&quot;192.168.0.198&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">stream</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="8"><span class="p">)</span>
+</span><span data-line="9"><span class="n">viewer</span>
+</span></pre></div>
+</div>
+<p>In Jupyter, place <code class="docutils literal notranslate"><span class="pre">viewer</span></code> at the end of a cell to display the official go2rtc
+player in an <code class="docutils literal notranslate"><span class="pre">iframe</span></code>. Video is not converted to individual images, and the
+cell does not need repeated refreshes.</p>
+<p>Release the subprocess and temporary configuration when finished:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">viewer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>A context manager is also supported:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">start_ipc_video_server</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="k">with</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">protocol</span><span class="o">=</span><span class="s2">&quot;vatilon-hsnp-sadp-l2&quot;</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">ip</span><span class="o">=</span><span class="s2">&quot;192.168.0.198&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="7"><span class="p">)</span> <span class="k">as</span> <span class="n">viewer</span><span class="p">:</span>
+</span><span data-line="8">    <span class="nb">print</span><span class="p">(</span><span class="n">viewer</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+</span><span data-line="9">    <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Press Enter to stop the preview&quot;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>If the complete RTSP URL is already known, bypass the vendor-specific template:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">viewer</span> <span class="o">=</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="2">    <span class="n">rtsp_url</span><span class="o">=</span><span class="s2">&quot;rtsp://admin:password@192.168.0.198:554/live/ch00_0&quot;</span><span class="p">,</span>
+</span><span data-line="3">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="4">    <span class="n">port</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="5"><span class="p">)</span>
+</span></pre></div>
+</div>
+</section>
+<section id="headless-use-remote-hosts-and-access-boundaries">
+<h2>Headless use, remote hosts, and access boundaries<a class="headerlink" href="#headless-use-remote-hosts-and-access-boundaries" title="Link to this heading">#</a></h2>
+<p>A terminal-only session starts go2rtc and prints the player URL; it does not
+attempt to render video in the terminal. The service accepts only
+<code class="docutils literal notranslate"><span class="pre">localhost</span></code>, <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>, or <code class="docutils literal notranslate"><span class="pre">::1</span></code> as its bind address so the unauthenticated
+go2rtc management API is not exposed to the local network.</p>
+<p>For a remote Linux or headless host, use SSH port forwarding:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># On the remote host:</span>
+</span><span data-line="2">uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>cracknuts<span class="w"> </span>preview-ipc<span class="w"> </span><span class="m">192</span>.168.0.198<span class="w"> </span><span class="se">\</span>
+</span><span data-line="3"><span class="w">  </span>--protocol<span class="w"> </span>vatilon-hsnp-sadp-l2<span class="w"> </span><span class="se">\</span>
+</span><span data-line="4"><span class="w">  </span>--go2rtc<span class="w"> </span>/opt/go2rtc<span class="w"> </span><span class="se">\</span>
+</span><span data-line="5"><span class="w">  </span>--no-open
+</span><span data-line="6">
+</span><span data-line="7"><span class="c1"># On your local computer:</span>
+</span><span data-line="8">ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8766</span>:127.0.0.1:8766<span class="w"> </span>user@remote-host
+</span></pre></div>
+</div>
+<p>Open the full <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8766/stream.html?...</span></code> URL printed by the remote
+command in your local browser.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not start a second go2rtc instance on the same port. A port conflict
+causes the preview to fail with a go2rtc startup error. Use <code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">0</span></code> to
+select an available port automatically when a fixed port is not required.</p>
+</div>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<section id="go2rtc-cannot-be-found">
+<h3>go2rtc cannot be found<a class="headerlink" href="#go2rtc-cannot-be-found" title="Link to this heading">#</a></h3>
+<p>Confirm that <code class="docutils literal notranslate"><span class="pre">go2rtc</span> <span class="pre">-version</span></code> works, or specify the full path:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">full</span><span class="p">\</span><span class="n">path</span><span class="p">\</span><span class="n">to</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+</section>
+<section id="the-page-opens-but-no-video-appears">
+<h3>The page opens but no video appears<a class="headerlink" href="#the-page-opens-but-no-video-appears" title="Link to this heading">#</a></h3>
+<p>Open the complete URL printed by the command and check that its query includes:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">src=cracknuts-ipc&amp;mode=mse
+</span></pre></div>
+</div>
+<p>Then check that the camera accepts another RTSP client, that its IP address is
+still correct, and that other management software has not exhausted its RTSP
+session capacity.</p>
+</section>
+<section id="the-browser-does-not-support-h-265">
+<h3>The browser does not support H.265<a class="headerlink" href="#the-browser-does-not-support-h-265" title="Link to this heading">#</a></h3>
+<p>go2rtc detects browser codec support, but it cannot make a browser without an
+HEVC decoder play H.265 directly. Prefer an H.264 camera substream when
+available. Otherwise, additional transcoding is required; this feature does not
+transcode by default.</p>
+</section>
+<section id="an-old-player-page-opens">
+<h3>An old player page opens<a class="headerlink" href="#an-old-player-page-opens" title="Link to this heading">#</a></h3>
+<p>Close the old player tab and use the URL printed by the current command. Each
+<code class="docutils literal notranslate"><span class="pre">start_ipc_video_server()</span></code> instance owns a separate temporary configuration and
+go2rtc process. Its old URL stops working when the viewer closes.</p>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="cracker_f1.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">CrackerF1 API</div></div>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=d76ff2d9"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-alpha.1"
+     data-language="en" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

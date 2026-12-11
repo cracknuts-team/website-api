@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Firmware Versioning and Hardware Identification - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Acquisition API" href="acquisition.html" /><link rel="prev" title="Cracker Network Discovery and Configuration" href="cracker_manager.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Firmware Versioning and Hardware Identification"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Firmware Versioning and Hardware Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#firmware-catalog-and-file-hashes">Firmware catalog and file hashes</a></li>
+<li><a class="reference internal" href="#goals">Goals</a></li>
+<li><a class="reference internal" href="#general-filename-rules">General filename rules</a><ul>
+<li><a class="reference internal" href="#software-version-format">Software version format</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#program-artifact-names">Program artifact names</a></li>
+<li><a class="reference internal" href="#bitstream-artifact-names">Bitstream artifact names</a></li>
+<li><a class="reference internal" href="#hardware-identifiers-and-pcb-silkscreen">Hardware identifiers and PCB silkscreen</a></li>
+<li><a class="reference internal" href="#firmware-manifest-rules">Firmware manifest rules</a></li>
+<li><a class="reference internal" href="#service-resource-names">Service resource names</a></li>
+<li><a class="reference internal" href="#release-checklist">Release checklist</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Firmware Versioning and Hardware Identification</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="firmware-versioning-and-hardware-identification">
+<h1>Firmware Versioning and Hardware Identification<a class="headerlink" href="#firmware-versioning-and-hardware-identification" title="Link to this heading">#</a></h1>
+<p>This document defines the canonical naming and versioning rules for firmware
+artifacts, hardware identifiers, and PCB silkscreen text used by CrackNuts.
+The RST file is authoritative. The Markdown counterpart is generated from
+this file and must not be edited independently.</p>
+<section id="firmware-catalog-and-file-hashes">
+<h2>Firmware catalog and file hashes<a class="headerlink" href="#firmware-catalog-and-file-hashes" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">src/cracknuts/firmware/map.toml</span></code> records the SHA-256 digest of every packaged
+firmware binary. The SDK validates the catalog mappings and digest records,
+then checks each selected local artifact against its recorded digest before
+using it. The device also hashes staged uploads before the SDK switches the
+active symlink. A mismatched file is rejected. The catalog itself requires
+no detached signature or signing key. Keep LF line endings.</p>
+<p>After replacing a packaged artifact, update its model mapping if its filename
+changed, then stage the binary and any mapping edits. Install the local hook
+once with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pre-commit</span> <span class="pre">install</span></code>. On commit, the hook refreshes the
+SHA-256 table for complete staged firmware changes. If the catalog changes,
+stage the resulting <code class="docutils literal notranslate"><span class="pre">map.toml</span></code> and retry the commit. The hook leaves the
+Git index untouched and rejects incomplete or unstaged firmware changes.</p>
+<p>Refresh hashes manually with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/firmware_manifest.py<span class="w"> </span>--refresh-hashes
+</span></pre></div>
+</div>
+<p>Commit the binaries and updated catalog together. Hash refresh explicitly
+records the current binaries as the expected contents; normal verification
+never replaces mismatched expected hashes. Empty files and Git LFS pointers
+are rejected when refreshing hashes.</p>
+<p>Verify the catalog and every referenced file without modifying them with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/firmware_manifest.py<span class="w"> </span>--check
+</span></pre></div>
+</div>
+<p>GitHub Actions uses this check for pull requests targeting <code class="docutils literal notranslate"><span class="pre">main</span></code>, pushes
+to <code class="docutils literal notranslate"><span class="pre">main</span></code> and release builds, using the checked-out Git LFS binaries. To
+block direct pushes, configure a repository rule that requires pull requests
+and makes <code class="docutils literal notranslate"><span class="pre">Verify</span> <span class="pre">firmware</span> <span class="pre">manifest</span></code> a required check. Firmware verification
+requires no signing environment or signing secrets.</p>
+</section>
+<section id="goals">
+<h2>Goals<a class="headerlink" href="#goals" title="Link to this heading">#</a></h2>
+<p>The conventions are designed to make every name:</p>
+<ul class="simple">
+<li><p>readable without consulting build-system metadata;</p></li>
+<li><p>stable across packaging and deployment;</p></li>
+<li><p>compatible with Python and PEP 440 version parsing;</p></li>
+<li><p>explicit about its actual hardware compatibility boundary; and</p></li>
+<li><p>free of redundant CPU and architecture information.</p></li>
+</ul>
+<p>The target Cracker CPU and architecture are fixed. Names such as <code class="docutils literal notranslate"><span class="pre">armv7</span></code>,
+<code class="docutils literal notranslate"><span class="pre">unknown-linux</span></code> and <code class="docutils literal notranslate"><span class="pre">musleabihf</span></code> must therefore not appear in packaged
+firmware filenames.</p>
+</section>
+<section id="general-filename-rules">
+<h2>General filename rules<a class="headerlink" href="#general-filename-rules" title="Link to this heading">#</a></h2>
+<p>All packaged firmware artifacts must:</p>
+<ul class="simple">
+<li><p>use lowercase ASCII characters;</p></li>
+<li><p>use underscores to separate semantic fields;</p></li>
+<li><p>retain dots inside version numbers;</p></li>
+<li><p>use a PEP 440-compatible software version;</p></li>
+<li><p>end in <code class="docutils literal notranslate"><span class="pre">.bin</span></code>; and</p></li>
+<li><p>include only compatibility information that changes artifact selection.</p></li>
+</ul>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">all</span></code> or <code class="docutils literal notranslate"><span class="pre">common</span></code> for artifacts shared by every Cracker model.
+Omitting a model field already means that the component applies to the whole
+Cracker platform.</p>
+<section id="software-version-format">
+<h3>Software version format<a class="headerlink" href="#software-version-format" title="Link to this heading">#</a></h3>
+<p>Stable releases use the normal three-part version:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">0.8.0
+</span><span data-line="2">0.9.0
+</span></pre></div>
+</div>
+<p>Pre-releases and development builds use PEP 440 notation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0.5.6-alpha.3</span></code> becomes <code class="docutils literal notranslate"><span class="pre">0.5.6a3</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0.1.0-alpha.12</span></code> becomes <code class="docutils literal notranslate"><span class="pre">0.1.0a12</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0.1.0-alpha.17_tmp5</span></code> becomes <code class="docutils literal notranslate"><span class="pre">0.1.0a17.dev5</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="program-artifact-names">
+<h2>Program artifact names<a class="headerlink" href="#program-artifact-names" title="Link to this heading">#</a></h2>
+<p>Programs that support every Cracker model use:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;component&gt;_&lt;version&gt;.bin
+</span></pre></div>
+</div>
+<p>Examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">daemon_0.8.0.bin
+</span><span data-line="2">server_0.9.0.bin
+</span></pre></div>
+</div>
+<p>A model-specific program inserts its compatibility target before the
+version:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;component&gt;_&lt;model&gt;_&lt;version&gt;.bin
+</span></pre></div>
+</div>
+<p>For example, XVC is currently specific to F1:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">xvc_f1_0.1.0.bin
+</span></pre></div>
+</div>
+<p>If a future server build is genuinely F1-specific, its name would be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">server_f1_1.0.0.bin
+</span></pre></div>
+</div>
+<p>Do not add a model merely for visual consistency. The model field is a
+compatibility constraint.</p>
+</section>
+<section id="bitstream-artifact-names">
+<h2>Bitstream artifact names<a class="headerlink" href="#bitstream-artifact-names" title="Link to this heading">#</a></h2>
+<p>A bitstream is bound to both a product model and a hardware revision. Its
+canonical form is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_&lt;model&gt;_hw_&lt;hardware-version&gt;_fw_&lt;firmware-version&gt;.bin
+</span></pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">hw</span></code> field identifies the PCB hardware revision. The <code class="docutils literal notranslate"><span class="pre">fw</span></code> field is
+the PEP 440 bitstream firmware version. Both labels are mandatory because
+the two version numbers have different meanings.</p>
+<p>Examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_f1_hw_0.1_fw_0.1.0a12.bin
+</span><span data-line="2">bitstream_g1_hw_0.1_fw_0.0.0a9.bin
+</span><span data-line="3">bitstream_o1_hw_0.1_fw_0.1.0a6.bin
+</span><span data-line="4">bitstream_s1_hw_2.0_fw_0.1.0a17.bin
+</span></pre></div>
+</div>
+<p>Raw bitstreams loaded with <code class="docutils literal notranslate"><span class="pre">fpgautil</span></code> must retain the <code class="docutils literal notranslate"><span class="pre">.bit.bin</span></code> suffix.
+For example, the packaged G1D alpha.24 raw artifact is
+<code class="docutils literal notranslate"><span class="pre">bitstream_g1_hw_1.2_fw_0.0.0a24.bit.bin</span></code>. The loader uses this suffix to
+distinguish raw artifacts from the older encrypted <code class="docutils literal notranslate"><span class="pre">.bin</span></code> format.</p>
+</section>
+<section id="hardware-identifiers-and-pcb-silkscreen">
+<h2>Hardware identifiers and PCB silkscreen<a class="headerlink" href="#hardware-identifiers-and-pcb-silkscreen" title="Link to this heading">#</a></h2>
+<p>Hardware revisions must not be represented by an unexplained letter suffix
+such as <code class="docutils literal notranslate"><span class="pre">s1d</span></code>. The canonical identifier is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;family&gt;_hw_&lt;major&gt;.&lt;minor&gt;
+</span></pre></div>
+</div>
+<p>The same identifier should be used consistently in PCB silkscreen text,
+manufacturing records, firmware manifests, diagnostic output, and host-side
+compatibility logic.</p>
+<p>The currently confirmed S1 migration is:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s1d</span></code> becomes <code class="docutils literal notranslate"><span class="pre">s1_hw_2.0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cracker_s1d_v1.0</span></code> becomes <code class="docutils literal notranslate"><span class="pre">s1_hw_2.0</span></code>.</p></li>
+</ul>
+<p>Consequently, an S1 hardware 2.0 bitstream should use a name such as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_s1_hw_2.0_fw_0.1.0a17.bin
+</span></pre></div>
+</div>
+<p>The letter suffix must not be mechanically converted for other families.
+For example, F1D and G1D require an explicit product decision that maps each
+legacy identifier to a concrete hardware revision.</p>
+</section>
+<section id="firmware-manifest-rules">
+<h2>Firmware manifest rules<a class="headerlink" href="#firmware-manifest-rules" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">firmware/map.toml</span></code> is the authoritative compatibility mapping from a
+device-reported hardware identifier to its selected component artifacts.</p>
+<p>The manifest must satisfy all of the following:</p>
+<ul class="simple">
+<li><p>every filename referenced by the manifest exists in <code class="docutils literal notranslate"><span class="pre">firmware/</span></code>;</p></li>
+<li><p>every root-level <code class="docutils literal notranslate"><span class="pre">.bin</span></code> file in <code class="docutils literal notranslate"><span class="pre">firmware/</span></code> is referenced by at least
+one hardware entry;</p></li>
+<li><p>every hardware entry selects the current daemon, server and bitstream;</p></li>
+<li><p>model-specific components such as XVC appear only on supported models;</p></li>
+<li><p>values remain simple filename strings rather than objects containing
+duplicated version fields; and</p></li>
+<li><p>superseded artifacts are removed after all manifest references have moved
+to their replacements.</p></li>
+</ul>
+<p>Packaged target versions must be derived from the artifact names:</p>
+<ul class="simple">
+<li><p>daemon, server and XVC target versions come from their filenames and are
+verified on the device using the corresponding <code class="docutils literal notranslate"><span class="pre">get_xxx_version()</span></code>
+method;</p></li>
+<li><p>the selected bitstream version comes from the target of
+<code class="docutils literal notranslate"><span class="pre">current.bit.bin</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">get_firmware_versions()</span></code> is the single public query entry point. It reads
+all components supported by the device model in one SSH snapshot and returns a
+component-to-version mapping. Callers do not need to query daemon, server,
+bitstream, or XVC separately.</p>
+<p>Custom upgrade artifacts follow these rules:</p>
+<ul class="simple">
+<li><p>a path with a canonical versioned filename is parsed automatically;</p></li>
+<li><p>a non-standard filename must be supplied as an object containing both
+<code class="docutils literal notranslate"><span class="pre">path</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code>;</p></li>
+<li><p>a missing or invalid explicit version is rejected before installation; and</p></li>
+<li><p>encrypted bitstream content is never inspected to infer its version.</p></li>
+</ul>
+</section>
+<section id="service-resource-names">
+<h2>Service resource names<a class="headerlink" href="#service-resource-names" title="Link to this heading">#</a></h2>
+<p>Systemd unit filenames follow systemd conventions and remain:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">daemon.service
+</span><span data-line="2">server.service
+</span><span data-line="3">bitstream.service
+</span><span data-line="4">xvc.service
+</span></pre></div>
+</div>
+<p>Packaged helper scripts use underscores:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_update.sh
+</span></pre></div>
+</div>
+</section>
+<section id="release-checklist">
+<h2>Release checklist<a class="headerlink" href="#release-checklist" title="Link to this heading">#</a></h2>
+<p>Before publishing a firmware package:</p>
+<ul class="simple">
+<li><p>confirm the compatibility target and hardware revision;</p></li>
+<li><p>rename the artifact using the canonical pattern;</p></li>
+<li><p>validate that the embedded or reported version matches the filename;</p></li>
+<li><p>update every applicable <code class="docutils literal notranslate"><span class="pre">map.toml</span></code> entry;</p></li>
+<li><p>confirm that every manifest reference resolves to an existing file;</p></li>
+<li><p>confirm that no unreferenced root-level <code class="docutils literal notranslate"><span class="pre">.bin</span></code> files remain;</p></li>
+<li><p>run the upgrade-component tests and build a clean wheel; and</p></li>
+<li><p>inspect the wheel to ensure that no superseded artifact remains.</p></li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="cracker_manager.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Cracker Network Discovery and Configuration</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="acquisition.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Acquisition API</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=d76ff2d9"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="latest"
+     data-language="en" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

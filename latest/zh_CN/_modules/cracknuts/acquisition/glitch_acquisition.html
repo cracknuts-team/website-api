@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent-color="violet" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>cracknuts.acquisition.glitch_acquisition - CrackNuts API Documentation</title><link rel="shortcut icon" href="../../../_static/favicon.ico"/><link rel="index" title="索引" href="../../../genindex.html" /><link rel="search" title="搜索" href="../../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="cracknuts.acquisition.glitch_acquisition"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../../index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../../search.html" method="get">
+  <input type="text" name="q" placeholder="搜索" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="切换到亮色模式"
+data-aria-light="切换到暗色模式"
+data-aria-dark="切换到自动模式">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker.html">Cracker API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_manager.html">Cracker 网络发现与配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware_versioning.html">固件版本与硬件标识</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acquisition.html">采集 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ipc_video.html">IPC 摄像头 RTSP 浏览器预览</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../../index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">模块代码</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../acquisition.html"><span itemprop="name">cracknuts.acquisition</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="3" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">cracknuts.acquisition.glitch_acquisition</strong>
+        <meta itemprop="position" content="4" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <h1>cracknuts.acquisition.glitch_acquisition 源代码</h1><div class="highlight"><pre>
+<span></span><span data-line="1"><span class="c1"># Copyright 2024 CrackNuts. All rights reserved.</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
+</span><span data-line="4"><span class="kn">import</span><span class="w"> </span><span class="nn">enum</span>
+</span><span data-line="5"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span><span data-line="6"><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+</span><span data-line="7"><span class="kn">import</span><span class="w"> </span><span class="nn">typing</span>
+</span><span data-line="8"><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+</span><span data-line="9"><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span>
+</span><span data-line="10"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.acquisition.power_acquisition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerAcquisition</span>
+</span><span data-line="13"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.acquisition.power_acquisition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PowerAcquisitionBuilder</span>
+</span><span data-line="14"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.acquisition.capture</span><span class="w"> </span><span class="kn">import</span> <span class="n">Event</span>
+</span><span data-line="15"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.devices.g1.cracker_g1</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerG1</span>
+</span><span data-line="16"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.glitch.param_generator</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span data-line="17">    <span class="n">AbstractGlitchParamGenerator</span><span class="p">,</span>
+</span><span data-line="18">    <span class="n">VCCGlitchParam</span><span class="p">,</span>
+</span><span data-line="19">    <span class="n">VCCGlitchParamGenerator</span><span class="p">,</span>
+</span><span data-line="20">    <span class="n">GlitchGenerateParam</span><span class="p">,</span>
+</span><span data-line="21">    <span class="n">GNDGlitchParamGenerator</span><span class="p">,</span>
+</span><span data-line="22"><span class="p">)</span>
+</span><span data-line="23">
+</span><span data-line="24">
+</span><span data-line="25"><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="26"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchWorkItem</span><span class="p">:</span>
+</span><span data-line="27"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="28"><span class="sd">    Identify one matrix position within a glitch scan.</span>
+</span><span data-line="29">
+</span><span data-line="30"><span class="sd">    An attempt consumes one matrix position, including attempts that record a</span>
+</span><span data-line="31"><span class="sd">    failed target operation. ``param_index`` selects the combination in the</span>
+</span><span data-line="32"><span class="sd">    matrix and ``pass_index`` selects the complete matrix traversal.</span>
+</span><span data-line="33">
+</span><span data-line="34"><span class="sd">    :ivar experiment_id: Scan identifier shared by all its attempts.</span>
+</span><span data-line="35"><span class="sd">    :vartype experiment_id: str</span>
+</span><span data-line="36"><span class="sd">    :ivar attempt: Zero-based attempt identifier within the scan.</span>
+</span><span data-line="37"><span class="sd">    :vartype attempt: int</span>
+</span><span data-line="38"><span class="sd">    :ivar param_index: Zero-based matrix combination index.</span>
+</span><span data-line="39"><span class="sd">    :vartype param_index: int</span>
+</span><span data-line="40"><span class="sd">    :ivar pass_index: Zero-based complete matrix traversal index.</span>
+</span><span data-line="41"><span class="sd">    :vartype pass_index: int</span>
+</span><span data-line="42"><span class="sd">    :ivar channel: Injection channel, ``vcc`` or ``gnd``.</span>
+</span><span data-line="43"><span class="sd">    :vartype channel: str</span>
+</span><span data-line="44"><span class="sd">    :ivar param: Concrete parameters applied to this attempt.</span>
+</span><span data-line="45"><span class="sd">    :vartype param: VCCGlitchParam</span>
+</span><span data-line="46"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="47">
+</span><span data-line="48">    <span class="n">experiment_id</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="49">    <span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span>
+</span><span data-line="50">    <span class="n">param_index</span><span class="p">:</span> <span class="nb">int</span>
+</span><span data-line="51">    <span class="n">pass_index</span><span class="p">:</span> <span class="nb">int</span>
+</span><span data-line="52">    <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="53">    <span class="n">param</span><span class="p">:</span> <span class="n">VCCGlitchParam</span>
+</span><span data-line="54">
+</span><span data-line="55">
+</span><span data-line="56"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchTestResult</span><span class="p">(</span><span class="n">abc</span><span class="o">.</span><span class="n">ABC</span><span class="p">):</span>
+</span><span data-line="57"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="58"><span class="sd">    Own a caller-selected SQLite result store for one glitch scan.</span>
+</span><span data-line="59"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="60">
+</span><span data-line="61">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+</span><span data-line="62"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="63"><span class="sd">        Open a result database and optionally create its table.</span>
+</span><span data-line="64">
+</span><span data-line="65"><span class="sd">        :param path: Filesystem path of the scan&#39;s result database.</span>
+</span><span data-line="66"><span class="sd">        :type path: str</span>
+</span><span data-line="67"><span class="sd">        :param create: Whether to create a new result table.</span>
+</span><span data-line="68"><span class="sd">        :type create: bool</span>
+</span><span data-line="69"><span class="sd">        :return: None.</span>
+</span><span data-line="70"><span class="sd">        :rtype: None</span>
+</span><span data-line="71"><span class="sd">        :raises Exception: Database opening or table creation failure.</span>
+</span><span data-line="72"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="73">        <span class="bp">self</span><span class="o">.</span><span class="n">_path</span> <span class="o">=</span> <span class="n">path</span>
+</span><span data-line="74">        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span data-line="75">        <span class="bp">self</span><span class="o">.</span><span class="n">_cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+</span><span data-line="76">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="77">            <span class="k">if</span> <span class="n">create</span><span class="p">:</span>
+</span><span data-line="78">                <span class="bp">self</span><span class="o">.</span><span class="n">_init_table</span><span class="p">()</span>
+</span><span data-line="79">        <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+</span><span data-line="80">            <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span data-line="81">            <span class="k">raise</span>
+</span><span data-line="82">
+</span><span data-line="83">    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+</span><span data-line="84">    <span class="k">def</span><span class="w"> </span><span class="nf">_init_table</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="85"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="86"><span class="sd">        Create the scene-specific result schema.</span>
+</span><span data-line="87">
+</span><span data-line="88"><span class="sd">        :return: None.</span>
+</span><span data-line="89"><span class="sd">        :rtype: None</span>
+</span><span data-line="90"><span class="sd">        :raises Exception: Database schema creation failure.</span>
+</span><span data-line="91"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="92">
+</span><span data-line="93">    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+</span><span data-line="94">    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">work</span><span class="p">:</span> <span class="n">GlitchWorkItem</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">capture</span><span class="p">):</span>
+</span><span data-line="95"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="96"><span class="sd">        Record one matrix work item, its target outcome and capture association.</span>
+</span><span data-line="97">
+</span><span data-line="98"><span class="sd">        :param work: Scan, matrix position and concrete parameters for this attempt.</span>
+</span><span data-line="99"><span class="sd">        :type work: GlitchWorkItem</span>
+</span><span data-line="100"><span class="sd">        :param data: Target response and injection verdict.</span>
+</span><span data-line="101"><span class="sd">        :type data: GlitchDoData</span>
+</span><span data-line="102"><span class="sd">        :param capture: Waveform index, capture status and failure details.</span>
+</span><span data-line="103"><span class="sd">        :type capture: dict[str, object]</span>
+</span><span data-line="104"><span class="sd">        :return: None.</span>
+</span><span data-line="105"><span class="sd">        :rtype: None</span>
+</span><span data-line="106"><span class="sd">        :raises Exception: Result serialization or database write failure.</span>
+</span><span data-line="107"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="108">
+</span><span data-line="109">    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="110"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="111"><span class="sd">        Close the database and cursor, allowing repeated cleanup.</span>
+</span><span data-line="112">
+</span><span data-line="113"><span class="sd">        :return: None.</span>
+</span><span data-line="114"><span class="sd">        :rtype: None</span>
+</span><span data-line="115"><span class="sd">        :raises sqlite3.Error: Database resource cleanup failure.</span>
+</span><span data-line="116"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="117">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="118">            <span class="bp">self</span><span class="o">.</span><span class="n">_cursor</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span data-line="119">            <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span data-line="120">            <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="121">
+</span><span data-line="122">    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="123"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="124"><span class="sd">        Reopen a closed result store on the calling thread.</span>
+</span><span data-line="125">
+</span><span data-line="126"><span class="sd">        :return: None.</span>
+</span><span data-line="127"><span class="sd">        :rtype: None</span>
+</span><span data-line="128"><span class="sd">        :raises sqlite3.Error: Database opening failure.</span>
+</span><span data-line="129"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="130">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="131">            <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_path</span><span class="p">)</span>
+</span><span data-line="132">            <span class="bp">self</span><span class="o">.</span><span class="n">_cursor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+</span><span data-line="133">
+</span><span data-line="134">
+</span><span data-line="135"><span class="k">class</span><span class="w"> </span><span class="nc">VoltageGlitchTestResult</span><span class="p">(</span><span class="n">GlitchTestResult</span><span class="p">):</span>
+</span><span data-line="136"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="137"><span class="sd">    Store voltage-glitch parameters and outcomes linked to optional wave records.</span>
+</span><span data-line="138"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="139">
+</span><span data-line="140">    <span class="k">def</span><span class="w"> </span><span class="nf">_init_table</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="141"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="142"><span class="sd">        Create a scan-indexed table with separate capture and injection status.</span>
+</span><span data-line="143">
+</span><span data-line="144"><span class="sd">        :return: None.</span>
+</span><span data-line="145"><span class="sd">        :rtype: None</span>
+</span><span data-line="146"><span class="sd">        :raises sqlite3.Error: Schema or journal configuration failure.</span>
+</span><span data-line="147"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="148">        <span class="bp">self</span><span class="o">.</span><span class="n">_cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+</span><span data-line="149"><span class="s2">            CREATE TABLE glitch_result (</span>
+</span><span data-line="150"><span class="s2">                experiment_id TEXT,</span>
+</span><span data-line="151"><span class="s2">                no INTEGER PRIMARY KEY,</span>
+</span><span data-line="152"><span class="s2">                param_index INTEGER,</span>
+</span><span data-line="153"><span class="s2">                pass_index INTEGER,</span>
+</span><span data-line="154"><span class="s2">                channel TEXT,</span>
+</span><span data-line="155"><span class="s2">                normal INTEGER, wait INTEGER, glitch INTEGER, count INTEGER,</span>
+</span><span data-line="156"><span class="s2">                repeat INTEGER, interval INTEGER,</span>
+</span><span data-line="157"><span class="s2">                plaintext BLOB, ciphertext BLOB, key BLOB, extended BLOB,</span>
+</span><span data-line="158"><span class="s2">                status INTEGER,</span>
+</span><span data-line="159"><span class="s2">                waveform_index INTEGER,</span>
+</span><span data-line="160"><span class="s2">                capture_status TEXT,</span>
+</span><span data-line="161"><span class="s2">                error TEXT</span>
+</span><span data-line="162"><span class="s2">            )</span>
+</span><span data-line="163"><span class="s2">        &quot;&quot;&quot;</span><span class="p">)</span>
+</span><span data-line="164">        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+</span><span data-line="165">        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;PRAGMA journal_mode=WAL;&quot;</span><span class="p">)</span>
+</span><span data-line="166">
+</span><span data-line="167">    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">work</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">waveform_index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">capture_status</span><span class="o">=</span><span class="s2">&quot;valid&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span data-line="168"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="169"><span class="sd">        Commit one matrix work item without mutating the caller&#39;s response object.</span>
+</span><span data-line="170">
+</span><span data-line="171"><span class="sd">        Database and Zarr updates are separate commits. A later failure may leave</span>
+</span><span data-line="172"><span class="sd">        saved waves without a matching SQLite row; attempt and waveform indexes</span>
+</span><span data-line="173"><span class="sd">        remain distinct and errors are propagated instead of silently retried.</span>
+</span><span data-line="174">
+</span><span data-line="175"><span class="sd">        :param work: Scan, matrix position and concrete parameters for this attempt.</span>
+</span><span data-line="176"><span class="sd">        :type work: GlitchWorkItem</span>
+</span><span data-line="177"><span class="sd">        :param data: Target result, retained unchanged by serialization.</span>
+</span><span data-line="178"><span class="sd">        :type data: GlitchDoData</span>
+</span><span data-line="179"><span class="sd">        :param waveform_index: Saved dataset position, or None when no record was saved.</span>
+</span><span data-line="180"><span class="sd">        :type waveform_index: int | None</span>
+</span><span data-line="181"><span class="sd">        :param capture_status: Capture outcome, independent of the injection verdict.</span>
+</span><span data-line="182"><span class="sd">        :type capture_status: str</span>
+</span><span data-line="183"><span class="sd">        :param error: Failure description associated with this attempt, if any.</span>
+</span><span data-line="184"><span class="sd">        :type error: str | None</span>
+</span><span data-line="185"><span class="sd">        :return: None.</span>
+</span><span data-line="186"><span class="sd">        :rtype: None</span>
+</span><span data-line="187"><span class="sd">        :raises Exception: Field serialization or SQLite write failure.</span>
+</span><span data-line="188"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="189">        <span class="n">status</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">glitch_status</span> <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">glitch_status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">ERROR</span>
+</span><span data-line="190">        <span class="n">fields</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;plaintext&quot;</span><span class="p">,</span> <span class="s2">&quot;ciphertext&quot;</span><span class="p">,</span> <span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="s2">&quot;extended&quot;</span><span class="p">))</span>
+</span><span data-line="191">        <span class="n">param</span> <span class="o">=</span> <span class="n">work</span><span class="o">.</span><span class="n">param</span>
+</span><span data-line="192">        <span class="bp">self</span><span class="o">.</span><span class="n">_cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+</span><span data-line="193"><span class="w">            </span><span class="sd">&quot;&quot;&quot;INSERT INTO glitch_result (</span>
+</span><span data-line="194"><span class="sd">                experiment_id, no, param_index, pass_index, channel,</span>
+</span><span data-line="195"><span class="sd">                normal, wait, glitch, count, repeat, interval,</span>
+</span><span data-line="196"><span class="sd">                plaintext, ciphertext, key, extended, status, waveform_index, capture_status, error</span>
+</span><span data-line="197"><span class="sd">            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)&quot;&quot;&quot;</span><span class="p">,</span>
+</span><span data-line="198">            <span class="p">(</span>
+</span><span data-line="199">                <span class="n">work</span><span class="o">.</span><span class="n">experiment_id</span><span class="p">,</span>
+</span><span data-line="200">                <span class="n">work</span><span class="o">.</span><span class="n">attempt</span><span class="p">,</span>
+</span><span data-line="201">                <span class="n">work</span><span class="o">.</span><span class="n">param_index</span><span class="p">,</span>
+</span><span data-line="202">                <span class="n">work</span><span class="o">.</span><span class="n">pass_index</span><span class="p">,</span>
+</span><span data-line="203">                <span class="n">work</span><span class="o">.</span><span class="n">channel</span><span class="p">,</span>
+</span><span data-line="204">                <span class="n">param</span><span class="o">.</span><span class="n">normal</span><span class="p">,</span>
+</span><span data-line="205">                <span class="n">param</span><span class="o">.</span><span class="n">wait</span><span class="p">,</span>
+</span><span data-line="206">                <span class="n">param</span><span class="o">.</span><span class="n">glitch</span><span class="p">,</span>
+</span><span data-line="207">                <span class="n">param</span><span class="o">.</span><span class="n">count</span><span class="p">,</span>
+</span><span data-line="208">                <span class="n">param</span><span class="o">.</span><span class="n">repeat</span><span class="p">,</span>
+</span><span data-line="209">                <span class="n">param</span><span class="o">.</span><span class="n">interval</span><span class="p">,</span>
+</span><span data-line="210">                <span class="o">*</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">),</span>
+</span><span data-line="211">                <span class="n">status</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+</span><span data-line="212">                <span class="n">waveform_index</span><span class="p">,</span>
+</span><span data-line="213">                <span class="n">capture_status</span><span class="p">,</span>
+</span><span data-line="214">                <span class="n">error</span><span class="p">,</span>
+</span><span data-line="215">            <span class="p">),</span>
+</span><span data-line="216">        <span class="p">)</span>
+</span><span data-line="217">        <span class="bp">self</span><span class="o">.</span><span class="n">_conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+</span><span data-line="218">
+</span><span data-line="219">
+</span><span data-line="220"><span class="n">VCCGlitchTestResult</span> <span class="o">=</span> <span class="n">VoltageGlitchTestResult</span>
+</span><span data-line="221">
+</span><span data-line="222">
+</span><span data-line="223"><span class="nd">@dataclass</span>
+</span><span data-line="224"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchScan</span><span class="p">:</span>
+</span><span data-line="225"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="226"><span class="sd">    Describe one active voltage-glitch scan.</span>
+</span><span data-line="227">
+</span><span data-line="228"><span class="sd">    The scan identity is fixed when the run starts. Every attempt derives its</span>
+</span><span data-line="229"><span class="sd">    matrix index from the attempt number and the frozen matrix size, so result</span>
+</span><span data-line="230"><span class="sd">    rows remain associated even when a target operation fails.</span>
+</span><span data-line="231">
+</span><span data-line="232"><span class="sd">    :ivar experiment_id: Scan identifier shared by all its attempts.</span>
+</span><span data-line="233"><span class="sd">    :vartype experiment_id: str</span>
+</span><span data-line="234"><span class="sd">    :ivar channel: Injection channel, ``vcc`` or ``gnd``.</span>
+</span><span data-line="235"><span class="sd">    :vartype channel: str</span>
+</span><span data-line="236"><span class="sd">    :ivar total: Number of parameter combinations in one matrix pass.</span>
+</span><span data-line="237"><span class="sd">    :vartype total: int</span>
+</span><span data-line="238"><span class="sd">    :ivar generator: Matrix generator reset at the start of this scan.</span>
+</span><span data-line="239"><span class="sd">    :vartype generator: AbstractGlitchParamGenerator</span>
+</span><span data-line="240"><span class="sd">    :ivar result: Session result store receiving each committed attempt.</span>
+</span><span data-line="241"><span class="sd">    :vartype result: GlitchTestResult</span>
+</span><span data-line="242"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="243">
+</span><span data-line="244">    <span class="n">experiment_id</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="245">    <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="246">    <span class="n">total</span><span class="p">:</span> <span class="nb">int</span>
+</span><span data-line="247">    <span class="n">generator</span><span class="p">:</span> <span class="n">AbstractGlitchParamGenerator</span>
+</span><span data-line="248">    <span class="n">result</span><span class="p">:</span> <span class="n">GlitchTestResult</span>
+</span><span data-line="249">
+</span><span data-line="250">
+<div class="viewcode-block" id="GlitchAcquisition">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition">[文档]</a>
+</span><span data-line="251"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchAcquisition</span><span class="p">(</span><span class="n">PowerAcquisition</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
+</span><span data-line="252"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="253"><span class="sd">    Extend ordinary experiments with finite matrix scans and per-attempt outcomes.</span>
+</span><span data-line="254">
+</span><span data-line="255"><span class="sd">    Every attempted parameter set consumes one scan position, including a user</span>
+</span><span data-line="256"><span class="sd">    operation failure allowed by the retry policy. Device, trigger and storage</span>
+</span><span data-line="257"><span class="sd">    failures terminate after their result is recorded where possible. Valid-wave,</span>
+</span><span data-line="258"><span class="sd">    attempted and saved counts remain separate. VCC and GND parameter matrices are the</span>
+</span><span data-line="259"><span class="sd">    currently implemented injection backend.</span>
+</span><span data-line="260"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="261">
+<div class="viewcode-block" id="GlitchAcquisition.__init__">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.__init__">[文档]</a>
+</span><span data-line="262">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="263">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="264">        <span class="n">cracker</span><span class="p">:</span> <span class="n">CrackerG1</span><span class="p">,</span>
+</span><span data-line="265">        <span class="n">trace_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+</span><span data-line="266">        <span class="n">shadow_trace_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+</span><span data-line="267">        <span class="n">sample_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span data-line="268">        <span class="n">sample_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span data-line="269">        <span class="n">data_plaintext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="270">        <span class="n">data_ciphertext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="271">        <span class="n">data_key_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="272">        <span class="n">data_extended_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="273">        <span class="n">trigger_judge_wait_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.001</span><span class="p">,</span>
+</span><span data-line="274">        <span class="n">trigger_judge_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+</span><span data-line="275">        <span class="n">do_error_handler_strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">PowerAcquisition</span><span class="o">.</span><span class="n">DO_ERROR_HANDLER_STRATEGY_EXIT</span><span class="p">,</span>
+</span><span data-line="276">        <span class="n">do_error_max_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span data-line="277">        <span class="n">file_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;zarr&quot;</span><span class="p">,</span>
+</span><span data-line="278">        <span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+</span><span data-line="279">        <span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="280">        <span class="n">trace_fetch_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+</span><span data-line="281">    <span class="p">):</span>
+</span><span data-line="282"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="283"><span class="sd">        Bind the ordinary experiment and initialize idle glitch scan preferences.</span>
+</span><span data-line="284">
+</span><span data-line="285"><span class="sd">        :param cracker: G1 device shared by target operations and waveform capture.</span>
+</span><span data-line="286"><span class="sd">        :type cracker: CrackerG1</span>
+</span><span data-line="287"><span class="sd">        :param trace_count: Default ordinary capture target.</span>
+</span><span data-line="288"><span class="sd">        :type trace_count: int</span>
+</span><span data-line="289"><span class="sd">        :param shadow_trace_count: Number of complete matrix passes when no run count is supplied.</span>
+</span><span data-line="290"><span class="sd">        :type shadow_trace_count: int</span>
+</span><span data-line="291"><span class="sd">        :param sample_length: Positive read length, or -1 to follow device configuration.</span>
+</span><span data-line="292"><span class="sd">        :type sample_length: int</span>
+</span><span data-line="293"><span class="sd">        :param sample_offset: Nonnegative sample read offset.</span>
+</span><span data-line="294"><span class="sd">        :type sample_offset: int</span>
+</span><span data-line="295"><span class="sd">        :param data_plaintext_length: Optional fixed plaintext byte length.</span>
+</span><span data-line="296"><span class="sd">        :type data_plaintext_length: int | None</span>
+</span><span data-line="297"><span class="sd">        :param data_ciphertext_length: Optional fixed ciphertext byte length.</span>
+</span><span data-line="298"><span class="sd">        :type data_ciphertext_length: int | None</span>
+</span><span data-line="299"><span class="sd">        :param data_key_length: Optional fixed key byte length.</span>
+</span><span data-line="300"><span class="sd">        :type data_key_length: int | None</span>
+</span><span data-line="301"><span class="sd">        :param data_extended_length: Optional fixed extended field byte length.</span>
+</span><span data-line="302"><span class="sd">        :type data_extended_length: int | None</span>
+</span><span data-line="303"><span class="sd">        :param trigger_judge_wait_time: Trigger polling interval in seconds.</span>
+</span><span data-line="304"><span class="sd">        :type trigger_judge_wait_time: float</span>
+</span><span data-line="305"><span class="sd">        :param trigger_judge_timeout: Trigger completion timeout in seconds.</span>
+</span><span data-line="306"><span class="sd">        :type trigger_judge_timeout: float</span>
+</span><span data-line="307"><span class="sd">        :param do_error_handler_strategy: Exit immediately or continue within the error budget.</span>
+</span><span data-line="308"><span class="sd">        :type do_error_handler_strategy: int</span>
+</span><span data-line="309"><span class="sd">        :param do_error_max_count: Allowed accumulated operation failures; -1 means unlimited.</span>
+</span><span data-line="310"><span class="sd">        :type do_error_max_count: int</span>
+</span><span data-line="311"><span class="sd">        :param file_format: Dataset format, currently zarr.</span>
+</span><span data-line="312"><span class="sd">        :type file_format: str</span>
+</span><span data-line="313"><span class="sd">        :param dataset_dir: Parent directory for generated datasets and scan result files.</span>
+</span><span data-line="314"><span class="sd">        :type dataset_dir: str</span>
+</span><span data-line="315"><span class="sd">        :param data_path: Explicit dataset path overriding dataset_dir for wave storage.</span>
+</span><span data-line="316"><span class="sd">        :type data_path: str | None</span>
+</span><span data-line="317"><span class="sd">        :param trace_fetch_interval: Debug-mode delay in seconds.</span>
+</span><span data-line="318"><span class="sd">        :type trace_fetch_interval: float</span>
+</span><span data-line="319"><span class="sd">        :return: None.</span>
+</span><span data-line="320"><span class="sd">        :rtype: None</span>
+</span><span data-line="321"><span class="sd">        :raises ValueError: If the ordinary acquisition configuration is invalid.</span>
+</span><span data-line="322"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="323">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="324">            <span class="n">cracker</span><span class="p">,</span>
+</span><span data-line="325">            <span class="n">trace_count</span><span class="p">,</span>
+</span><span data-line="326">            <span class="n">sample_length</span><span class="p">,</span>
+</span><span data-line="327">            <span class="n">sample_offset</span><span class="p">,</span>
+</span><span data-line="328">            <span class="n">data_plaintext_length</span><span class="p">,</span>
+</span><span data-line="329">            <span class="n">data_ciphertext_length</span><span class="p">,</span>
+</span><span data-line="330">            <span class="n">data_key_length</span><span class="p">,</span>
+</span><span data-line="331">            <span class="n">data_extended_length</span><span class="p">,</span>
+</span><span data-line="332">            <span class="n">trigger_judge_wait_time</span><span class="p">,</span>
+</span><span data-line="333">            <span class="n">trigger_judge_timeout</span><span class="p">,</span>
+</span><span data-line="334">            <span class="n">do_error_handler_strategy</span><span class="p">,</span>
+</span><span data-line="335">            <span class="n">do_error_max_count</span><span class="p">,</span>
+</span><span data-line="336">            <span class="n">file_format</span><span class="p">,</span>
+</span><span data-line="337">            <span class="n">dataset_dir</span><span class="p">,</span>
+</span><span data-line="338">            <span class="n">data_path</span><span class="p">,</span>
+</span><span data-line="339">            <span class="n">trace_fetch_interval</span><span class="p">,</span>
+</span><span data-line="340">        <span class="p">)</span>
+</span><span data-line="341">        <span class="bp">self</span><span class="o">.</span><span class="n">_shadow_trace_count</span> <span class="o">=</span> <span class="n">shadow_trace_count</span>
+</span><span data-line="342">        <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="p">:</span> <span class="n">CrackerG1</span> <span class="o">=</span> <span class="n">cracker</span>
+</span><span data-line="343">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span><span class="p">:</span> <span class="n">GlitchScan</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="344">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_requested</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span data-line="345">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span><span class="p">:</span> <span class="n">AbstractGlitchParamGenerator</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="346">        <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="347">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="348">
+</span><span data-line="349">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_event</span> <span class="o">=</span> <span class="n">Event</span><span class="p">()</span>
+</span><span data-line="350">        <span class="bp">self</span><span class="o">.</span><span class="n">glitch_results_path</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+</span><span data-line="351">
+</span><span data-line="352">    <span class="nd">@property</span>
+</span><span data-line="353">    <span class="k">def</span><span class="w"> </span><span class="nf">shadow_trace_count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="354"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="355"><span class="sd">        Return the default number of complete parameter matrix passes.</span>
+</span><span data-line="356">
+</span><span data-line="357"><span class="sd">        :return: Configured scan repetition count.</span>
+</span><span data-line="358"><span class="sd">        :rtype: int</span>
+</span><span data-line="359"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="360">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shadow_trace_count</span>
+</span><span data-line="361">
+</span><span data-line="362">    <span class="nd">@shadow_trace_count</span><span class="o">.</span><span class="n">setter</span>
+</span><span data-line="363">    <span class="k">def</span><span class="w"> </span><span class="nf">shadow_trace_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span><span data-line="364"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="365"><span class="sd">        Set the default matrix pass count for the next scan.</span>
+</span><span data-line="366">
+</span><span data-line="367"><span class="sd">        :param value: Positive number of complete matrix traversals.</span>
+</span><span data-line="368"><span class="sd">        :type value: int</span>
+</span><span data-line="369"><span class="sd">        :return: None.</span>
+</span><span data-line="370"><span class="sd">        :rtype: None</span>
+</span><span data-line="371"><span class="sd">        :raises ValueError: If the count is not a positive integer.</span>
+</span><span data-line="372"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="373">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="374">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Glitch matrix pass count must be a positive integer&quot;</span><span class="p">)</span>
+</span><span data-line="375">        <span class="bp">self</span><span class="o">.</span><span class="n">_shadow_trace_count</span> <span class="o">=</span> <span class="n">value</span>
+</span><span data-line="376">        <span class="bp">self</span><span class="o">.</span><span class="n">_config_event</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">&quot;shadow_trace_count&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span><span data-line="377">
+</span><span data-line="378">    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+</span><span data-line="379"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="380"><span class="sd">        Reset scan resources and run the ordinary initialization with glitch extensions.</span>
+</span><span data-line="381">
+</span><span data-line="382"><span class="sd">        pre_init() prepares results before user init; the parent freezes capture</span>
+</span><span data-line="383"><span class="sd">        settings and opens the dataset after user initialization completes.</span>
+</span><span data-line="384">
+</span><span data-line="385"><span class="sd">        :param options: Public run/test overrides for the parent experiment.</span>
+</span><span data-line="386"><span class="sd">        :type options: dict[str, object]</span>
+</span><span data-line="387"><span class="sd">        :return: None.</span>
+</span><span data-line="388"><span class="sd">        :rtype: None</span>
+</span><span data-line="389"><span class="sd">        :raises Exception: Parameter, user initialization, device or storage failure.</span>
+</span><span data-line="390"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="391">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="392">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_requested</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;is_glitch&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+</span><span data-line="393">        <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="394">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_initialize</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+</span><span data-line="395">
+<div class="viewcode-block" id="GlitchAcquisition.pre_init">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.pre_init">[文档]</a>
+</span><span data-line="396">    <span class="k">def</span><span class="w"> </span><span class="nf">pre_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="397"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="398"><span class="sd">        Reset a finite voltage-glitch scan and create its result store before user initialization.</span>
+</span><span data-line="399">
+</span><span data-line="400"><span class="sd">        :return: None.</span>
+</span><span data-line="401"><span class="sd">        :rtype: None</span>
+</span><span data-line="402"><span class="sd">        :raises ValueError: If no nonempty parameter matrix has been selected.</span>
+</span><span data-line="403"><span class="sd">        :raises FileExistsError: If the result store path already exists.</span>
+</span><span data-line="404"><span class="sd">        :raises Exception: Result directory or database creation failure.</span>
+</span><span data-line="405"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="406">        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_requested</span><span class="p">:</span>
+</span><span data-line="407">            <span class="k">return</span>
+</span><span data-line="408">        <span class="n">generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span>
+</span><span data-line="409">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">VCCGlitchParamGenerator</span><span class="p">):</span>
+</span><span data-line="410">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Select a nonempty glitch parameter matrix before starting&quot;</span><span class="p">)</span>
+</span><span data-line="411">        <span class="k">if</span> <span class="n">generator</span><span class="o">.</span><span class="n">total</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="412">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Glitch parameter matrix must not be empty&quot;</span><span class="p">)</span>
+</span><span data-line="413">        <span class="n">generator</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+</span><span data-line="414">        <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="415">        <span class="n">directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_path</span><span class="p">))</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_path</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset_dir</span>
+</span><span data-line="416">        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="417">        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_timestamp</span> <span class="o">+</span> <span class="s2">&quot;.db&quot;</span><span class="p">)</span>
+</span><span data-line="418">        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span data-line="419">            <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Glitch result store already exists: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="420">        <span class="n">result</span> <span class="o">=</span> <span class="n">VoltageGlitchTestResult</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span data-line="421">        <span class="n">channel</span> <span class="o">=</span> <span class="s2">&quot;gnd&quot;</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">GNDGlitchParamGenerator</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;vcc&quot;</span>
+</span><span data-line="422">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="o">=</span> <span class="n">GlitchScan</span><span class="p">(</span>
+</span><span data-line="423">            <span class="n">experiment_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">current_timestamp</span><span class="p">,</span>
+</span><span data-line="424">            <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span>
+</span><span data-line="425">            <span class="n">total</span><span class="o">=</span><span class="n">generator</span><span class="o">.</span><span class="n">total</span><span class="p">(),</span>
+</span><span data-line="426">            <span class="n">generator</span><span class="o">=</span><span class="n">generator</span><span class="p">,</span>
+</span><span data-line="427">            <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span>
+</span><span data-line="428">        <span class="p">)</span>
+</span><span data-line="429">        <span class="bp">self</span><span class="o">.</span><span class="n">glitch_results_path</span> <span class="o">=</span> <span class="n">path</span></div>
+
+</span><span data-line="430">
+<div class="viewcode-block" id="GlitchAcquisition.do">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.do">[文档]</a>
+</span><span data-line="431">    <span class="k">def</span><span class="w"> </span><span class="nf">do</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;GlitchDoData&quot;</span><span class="p">:</span>
+</span><span data-line="432"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="433"><span class="sd">        Perform the target operation after arming and return its injection verdict.</span>
+</span><span data-line="434">
+</span><span data-line="435"><span class="sd">        :param count: Zero-based attempt identifier, including failed attempts.</span>
+</span><span data-line="436"><span class="sd">        :type count: int</span>
+</span><span data-line="437"><span class="sd">        :return: Target response and injection status.</span>
+</span><span data-line="438"><span class="sd">        :rtype: GlitchDoData</span>
+</span><span data-line="439"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="440">        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+
+</span><span data-line="441">
+</span><span data-line="442">    <span class="k">def</span><span class="w"> </span><span class="nf">_prepare_capture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="443"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="444"><span class="sd">        Apply the current matrix parameters before the engine arms this attempt.</span>
+</span><span data-line="445">
+</span><span data-line="446"><span class="sd">        Device exceptions propagate to the capture engine before it arms.</span>
+</span><span data-line="447">
+</span><span data-line="448"><span class="sd">        :return: None.</span>
+</span><span data-line="449"><span class="sd">        :rtype: None</span>
+</span><span data-line="450"><span class="sd">        :raises Exception: User preparation or glitch configuration failure.</span>
+</span><span data-line="451"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="452">        <span class="n">scan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span>
+</span><span data-line="453">        <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">generator</span><span class="o">.</span><span class="n">current</span><span class="p">()</span> <span class="k">if</span> <span class="n">scan</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="454">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_prepare_capture</span><span class="p">()</span>
+</span><span data-line="455">        <span class="k">if</span> <span class="n">scan</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="456">            <span class="n">param</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span>
+</span><span data-line="457">            <span class="k">if</span> <span class="n">scan</span><span class="o">.</span><span class="n">channel</span> <span class="o">==</span> <span class="s2">&quot;gnd&quot;</span><span class="p">:</span>
+</span><span data-line="458">                <span class="n">normal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="o">.</span><span class="n">glitch_gnd_normal</span>
+</span><span data-line="459">                <span class="n">configure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="o">.</span><span class="n">glitch_gnd_config</span>
+</span><span data-line="460">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="461">                <span class="n">normal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="o">.</span><span class="n">glitch_vcc_normal</span>
+</span><span data-line="462">                <span class="n">configure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="o">.</span><span class="n">glitch_vcc_config</span>
+</span><span data-line="463">            <span class="n">normal</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">normal</span><span class="p">)</span>
+</span><span data-line="464">            <span class="n">configure</span><span class="p">(</span>
+</span><span data-line="465">                <span class="n">wait</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">wait</span><span class="p">,</span>
+</span><span data-line="466">                <span class="n">level</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">glitch</span><span class="p">,</span>
+</span><span data-line="467">                <span class="n">length</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">count</span><span class="p">,</span>
+</span><span data-line="468">                <span class="n">delay</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">interval</span><span class="p">,</span>
+</span><span data-line="469">                <span class="n">repeat</span><span class="o">=</span><span class="n">param</span><span class="o">.</span><span class="n">repeat</span><span class="p">,</span>
+</span><span data-line="470">            <span class="p">)</span>
+</span><span data-line="471">
+</span><span data-line="472">    <span class="k">def</span><span class="w"> </span><span class="nf">_record_glitch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">waveform_index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">capture_status</span><span class="o">=</span><span class="s2">&quot;valid&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span data-line="473"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="474"><span class="sd">        Associate and commit an attempt before advancing the parameter matrix.</span>
+</span><span data-line="475">
+</span><span data-line="476"><span class="sd">        The matrix index and pass index are derived from the attempt number and</span>
+</span><span data-line="477"><span class="sd">        the frozen matrix size. That keeps each result associated with a matrix</span>
+</span><span data-line="478"><span class="sd">        position even when the target operation failed.</span>
+</span><span data-line="479">
+</span><span data-line="480"><span class="sd">        :param attempt: Attempt identifier, independent of saved waveform position.</span>
+</span><span data-line="481"><span class="sd">        :type attempt: int</span>
+</span><span data-line="482"><span class="sd">        :param data: Target response and injection verdict.</span>
+</span><span data-line="483"><span class="sd">        :type data: GlitchDoData</span>
+</span><span data-line="484"><span class="sd">        :param waveform_index: Saved waveform position or None.</span>
+</span><span data-line="485"><span class="sd">        :type waveform_index: int | None</span>
+</span><span data-line="486"><span class="sd">        :param capture_status: Capture or storage outcome.</span>
+</span><span data-line="487"><span class="sd">        :type capture_status: str</span>
+</span><span data-line="488"><span class="sd">        :param error: Failure details, if any.</span>
+</span><span data-line="489"><span class="sd">        :type error: str | None</span>
+</span><span data-line="490"><span class="sd">        :return: None.</span>
+</span><span data-line="491"><span class="sd">        :rtype: None</span>
+</span><span data-line="492"><span class="sd">        :raises Exception: Result storage failure; the matrix is not advanced.</span>
+</span><span data-line="493"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="494">        <span class="n">scan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span>
+</span><span data-line="495">        <span class="k">if</span> <span class="n">scan</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="496">            <span class="k">return</span>
+</span><span data-line="497">        <span class="n">work</span> <span class="o">=</span> <span class="n">GlitchWorkItem</span><span class="p">(</span>
+</span><span data-line="498">            <span class="n">experiment_id</span><span class="o">=</span><span class="n">scan</span><span class="o">.</span><span class="n">experiment_id</span><span class="p">,</span>
+</span><span data-line="499">            <span class="n">attempt</span><span class="o">=</span><span class="n">attempt</span><span class="p">,</span>
+</span><span data-line="500">            <span class="n">param_index</span><span class="o">=</span><span class="n">attempt</span> <span class="o">%</span> <span class="n">scan</span><span class="o">.</span><span class="n">total</span><span class="p">,</span>
+</span><span data-line="501">            <span class="n">pass_index</span><span class="o">=</span><span class="n">attempt</span> <span class="o">//</span> <span class="n">scan</span><span class="o">.</span><span class="n">total</span><span class="p">,</span>
+</span><span data-line="502">            <span class="n">channel</span><span class="o">=</span><span class="n">scan</span><span class="o">.</span><span class="n">channel</span><span class="p">,</span>
+</span><span data-line="503">            <span class="n">param</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_current_glitch_param</span><span class="p">,</span>
+</span><span data-line="504">        <span class="p">)</span>
+</span><span data-line="505">        <span class="n">scan</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+</span><span data-line="506">            <span class="n">work</span><span class="p">,</span>
+</span><span data-line="507">            <span class="n">data</span><span class="p">,</span>
+</span><span data-line="508">            <span class="n">waveform_index</span><span class="o">=</span><span class="n">waveform_index</span><span class="p">,</span>
+</span><span data-line="509">            <span class="n">capture_status</span><span class="o">=</span><span class="n">capture_status</span><span class="p">,</span>
+</span><span data-line="510">            <span class="n">error</span><span class="o">=</span><span class="n">error</span><span class="p">,</span>
+</span><span data-line="511">        <span class="p">)</span>
+</span><span data-line="512">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_event</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">work</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+</span><span data-line="513">        <span class="n">scan</span><span class="o">.</span><span class="n">generator</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+</span><span data-line="514">
+</span><span data-line="515">    <span class="k">def</span><span class="w"> </span><span class="nf">_handle_result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">result</span><span class="p">):</span>
+</span><span data-line="516"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="517"><span class="sd">        Extend ordinary saving with scan outcomes and optional saved-wave associations.</span>
+</span><span data-line="518">
+</span><span data-line="519"><span class="sd">        Known no-return/error outcomes may lack required byte fields. Such trials</span>
+</span><span data-line="520"><span class="sd">        are retained in the result database without fabricating dataset fields.</span>
+</span><span data-line="521"><span class="sd">        Valid waveform publication remains independent of record commitment.</span>
+</span><span data-line="522">
+</span><span data-line="523"><span class="sd">        :param attempt: Current attempt identifier.</span>
+</span><span data-line="524"><span class="sd">        :type attempt: int</span>
+</span><span data-line="525"><span class="sd">        :param result: Current validated waves and target result.</span>
+</span><span data-line="526"><span class="sd">        :type result: CaptureResult</span>
+</span><span data-line="527"><span class="sd">        :return: Saved waveform position, or None when no record was saved.</span>
+</span><span data-line="528"><span class="sd">        :rtype: int | None</span>
+</span><span data-line="529"><span class="sd">        :raises Exception: Dataset or result storage failure; the task terminates.</span>
+</span><span data-line="530"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="531">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="532">            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_handle_result</span><span class="p">(</span><span class="n">attempt</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+</span><span data-line="533">        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="534">            <span class="n">fields</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span data-line="535">            <span class="n">data</span> <span class="o">=</span> <span class="n">GlitchDoData</span><span class="p">(</span><span class="n">glitch_status</span><span class="o">=</span><span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">ERROR</span><span class="p">)</span>
+</span><span data-line="536">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="537">            <span class="n">fields</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="nb">vars</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span data-line="538">            <span class="n">data</span> <span class="o">=</span> <span class="n">GlitchDoData</span><span class="p">(</span><span class="o">**</span><span class="n">fields</span><span class="p">)</span>
+</span><span data-line="539">        <span class="n">missing</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+</span><span data-line="540">            <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;metadata_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_length&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+</span><span data-line="541">            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;plaintext&quot;</span><span class="p">,</span> <span class="s2">&quot;ciphertext&quot;</span><span class="p">,</span> <span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="s2">&quot;extended&quot;</span><span class="p">)</span>
+</span><span data-line="542">        <span class="p">)</span>
+</span><span data-line="543">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="544">            <span class="k">if</span> <span class="n">missing</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">glitch_status</span> <span class="ow">in</span> <span class="p">(</span><span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">NO_RETURN</span><span class="p">,</span> <span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">ERROR</span><span class="p">):</span>
+</span><span data-line="545">                <span class="bp">self</span><span class="o">.</span><span class="n">current_data</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+</span><span data-line="546">                <span class="n">position</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="547">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="548">                <span class="n">position</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_handle_result</span><span class="p">(</span><span class="n">attempt</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+</span><span data-line="549">        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span data-line="550">            <span class="k">try</span><span class="p">:</span>
+</span><span data-line="551">                <span class="bp">self</span><span class="o">.</span><span class="n">_record_glitch</span><span class="p">(</span>
+</span><span data-line="552">                    <span class="n">attempt</span><span class="p">,</span>
+</span><span data-line="553">                    <span class="n">data</span><span class="p">,</span>
+</span><span data-line="554">                    <span class="n">capture_status</span><span class="o">=</span><span class="s2">&quot;storage_error&quot;</span><span class="p">,</span>
+</span><span data-line="555">                    <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+</span><span data-line="556">                <span class="p">)</span>
+</span><span data-line="557">            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">reporting_error</span><span class="p">:</span>
+</span><span data-line="558">                <span class="n">error</span><span class="o">.</span><span class="n">add_note</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Glitch result recording also failed: </span><span class="si">{</span><span class="n">reporting_error</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="559">            <span class="k">raise</span>
+</span><span data-line="560">        <span class="bp">self</span><span class="o">.</span><span class="n">_record_glitch</span><span class="p">(</span><span class="n">attempt</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">waveform_index</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">capture_status</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</span><span data-line="561">        <span class="k">return</span> <span class="n">position</span>
+</span><span data-line="562">
+</span><span data-line="563">    <span class="k">def</span><span class="w"> </span><span class="nf">_handle_error</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">error</span><span class="p">):</span>
+</span><span data-line="564"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="565"><span class="sd">        Record failed trials, then apply the parent&#39;s user-operation retry policy.</span>
+</span><span data-line="566">
+</span><span data-line="567"><span class="sd">        :param attempt: Failed attempt identifier.</span>
+</span><span data-line="568"><span class="sd">        :type attempt: int</span>
+</span><span data-line="569"><span class="sd">        :param error: Preparation, target operation, trigger or readback failure.</span>
+</span><span data-line="570"><span class="sd">        :type error: Exception</span>
+</span><span data-line="571"><span class="sd">        :return: Whether another scan attempt is permitted.</span>
+</span><span data-line="572"><span class="sd">        :rtype: bool</span>
+</span><span data-line="573"><span class="sd">        :raises Exception: Result storage failure, annotated on the original error by the base loop.</span>
+</span><span data-line="574"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="575">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="576">            <span class="n">operation_failed</span> <span class="o">=</span> <span class="n">error</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operation_error</span>
+</span><span data-line="577">            <span class="n">operation_result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operation_result</span>
+</span><span data-line="578">            <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;glitch_status&quot;</span><span class="p">:</span> <span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">ERROR</span><span class="p">}</span>
+</span><span data-line="579">            <span class="k">if</span> <span class="n">operation_result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="580">                <span class="n">fields</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">operation_result</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operation_result</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="nb">vars</span><span class="p">(</span><span class="n">operation_result</span><span class="p">))</span>
+</span><span data-line="581">            <span class="n">data</span> <span class="o">=</span> <span class="n">GlitchDoData</span><span class="p">(</span><span class="o">**</span><span class="n">fields</span><span class="p">)</span>
+</span><span data-line="582">            <span class="bp">self</span><span class="o">.</span><span class="n">_record_glitch</span><span class="p">(</span>
+</span><span data-line="583">                <span class="n">attempt</span><span class="p">,</span>
+</span><span data-line="584">                <span class="n">data</span><span class="p">,</span>
+</span><span data-line="585">                <span class="n">capture_status</span><span class="o">=</span><span class="s2">&quot;operation_error&quot;</span> <span class="k">if</span> <span class="n">operation_failed</span> <span class="k">else</span> <span class="s2">&quot;capture_error&quot;</span><span class="p">,</span>
+</span><span data-line="586">                <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+</span><span data-line="587">            <span class="p">)</span>
+</span><span data-line="588">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_handle_error</span><span class="p">(</span><span class="n">attempt</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</span><span data-line="589">
+</span><span data-line="590">    <span class="k">def</span><span class="w"> </span><span class="nf">_finished</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="591"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="592"><span class="sd">        Finish glitch scans by attempted matrix positions, ordinary capture by valid waves.</span>
+</span><span data-line="593">
+</span><span data-line="594"><span class="sd">        :return: Whether this scene&#39;s frozen target is reached.</span>
+</span><span data-line="595"><span class="sd">        :rtype: bool</span>
+</span><span data-line="596"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="597">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="598">            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">attempt_count</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span>
+</span><span data-line="599">        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_finished</span><span class="p">()</span>
+</span><span data-line="600">
+</span><span data-line="601">    <span class="k">def</span><span class="w"> </span><span class="nf">_progress</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="602"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="603"><span class="sd">        Report scan positions separately from effective waveform and saved counts.</span>
+</span><span data-line="604">
+</span><span data-line="605"><span class="sd">        :return: None.</span>
+</span><span data-line="606"><span class="sd">        :rtype: None</span>
+</span><span data-line="607"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="608">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="609">            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_progress</span><span class="p">()</span>
+</span><span data-line="610">        <span class="bp">self</span><span class="o">.</span><span class="n">_progress_event</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span>
+</span><span data-line="611">            <span class="p">{</span>
+</span><span data-line="612">                <span class="s2">&quot;finished&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">attempt_count</span><span class="p">,</span>
+</span><span data-line="613">                <span class="s2">&quot;total&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="p">,</span>
+</span><span data-line="614">                <span class="s2">&quot;attempted&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">attempt_count</span><span class="p">,</span>
+</span><span data-line="615">                <span class="s2">&quot;captured&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">wave_count</span><span class="p">,</span>
+</span><span data-line="616">                <span class="s2">&quot;committed&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">committed_count</span><span class="p">,</span>
+</span><span data-line="617">            <span class="p">}</span>
+</span><span data-line="618">        <span class="p">)</span>
+</span><span data-line="619">
+</span><span data-line="620">    <span class="k">def</span><span class="w"> </span><span class="nf">_finish</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="621"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="622"><span class="sd">        Attempt ordinary experiment cleanup and close scan results even after failure.</span>
+</span><span data-line="623">
+</span><span data-line="624"><span class="sd">        :return: None.</span>
+</span><span data-line="625"><span class="sd">        :rtype: None</span>
+</span><span data-line="626"><span class="sd">        :raises BaseException: First cleanup failure, with additional failures attached.</span>
+</span><span data-line="627"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="628">        <span class="n">callbacks</span> <span class="o">=</span> <span class="p">[</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_finish</span><span class="p">]</span>
+</span><span data-line="629">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="630">            <span class="n">callbacks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_glitch_scan</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">close</span><span class="p">)</span>
+</span><span data-line="631">        <span class="bp">self</span><span class="o">.</span><span class="n">_cleanup</span><span class="p">(</span><span class="n">callbacks</span><span class="p">)</span>
+</span><span data-line="632">
+<div class="viewcode-block" id="GlitchAcquisition.set_glitch_params">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.set_glitch_params">[文档]</a>
+</span><span data-line="633">    <span class="k">def</span><span class="w"> </span><span class="nf">set_glitch_params</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">param_generator</span><span class="p">:</span> <span class="n">AbstractGlitchParamGenerator</span><span class="p">):</span>
+</span><span data-line="634"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="635"><span class="sd">        Select the parameter matrix for a later scan while idle.</span>
+</span><span data-line="636">
+</span><span data-line="637"><span class="sd">        :param param_generator: Parameter generator reset at each scan start.</span>
+</span><span data-line="638"><span class="sd">        :type param_generator: AbstractGlitchParamGenerator</span>
+</span><span data-line="639"><span class="sd">        :return: None.</span>
+</span><span data-line="640"><span class="sd">        :rtype: None</span>
+</span><span data-line="641"><span class="sd">        :raises RuntimeError: If the experiment is active.</span>
+</span><span data-line="642"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="643">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span><span class="p">():</span>
+</span><span data-line="644">            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Cannot replace glitch parameters during a task&quot;</span><span class="p">)</span>
+</span><span data-line="645">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span> <span class="o">=</span> <span class="n">param_generator</span></div>
+
+</span><span data-line="646">
+<div class="viewcode-block" id="GlitchAcquisition.test">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.test">[文档]</a>
+</span><span data-line="647">    <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span>
+</span><span data-line="648">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="649">        <span class="c1"># count=-1,</span>
+</span><span data-line="650">        <span class="n">sample_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="651">        <span class="n">sample_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="652">        <span class="n">trigger_judge_wait_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="653">        <span class="n">trigger_judge_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="654">        <span class="n">do_error_max_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="655">        <span class="n">do_error_handler_strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="656">        <span class="n">trace_fetch_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+</span><span data-line="657">    <span class="p">):</span>
+</span><span data-line="658"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="659"><span class="sd">        Start ordinary live debugging with target callbacks and no matrix traversal.</span>
+</span><span data-line="660">
+</span><span data-line="661"><span class="sd">        :param sample_length: Read length, or -1 to follow current device settings.</span>
+</span><span data-line="662"><span class="sd">        :type sample_length: int | None</span>
+</span><span data-line="663"><span class="sd">        :param sample_offset: Nonnegative read offset.</span>
+</span><span data-line="664"><span class="sd">        :type sample_offset: int | None</span>
+</span><span data-line="665"><span class="sd">        :param trigger_judge_wait_time: Trigger polling interval in seconds.</span>
+</span><span data-line="666"><span class="sd">        :type trigger_judge_wait_time: float | None</span>
+</span><span data-line="667"><span class="sd">        :param trigger_judge_timeout: Trigger completion timeout in seconds.</span>
+</span><span data-line="668"><span class="sd">        :type trigger_judge_timeout: float | None</span>
+</span><span data-line="669"><span class="sd">        :param do_error_max_count: Allowed accumulated operation errors, or -1 for unlimited.</span>
+</span><span data-line="670"><span class="sd">        :type do_error_max_count: int | None</span>
+</span><span data-line="671"><span class="sd">        :param do_error_handler_strategy: Immediate exit or bounded continuation policy.</span>
+</span><span data-line="672"><span class="sd">        :type do_error_handler_strategy: int | None</span>
+</span><span data-line="673"><span class="sd">        :param trace_fetch_interval: Interruptible delay between debug attempts.</span>
+</span><span data-line="674"><span class="sd">        :type trace_fetch_interval: float</span>
+</span><span data-line="675"><span class="sd">        :return: None. Completion and failures are observable through wait() and last_error.</span>
+</span><span data-line="676"><span class="sd">        :rtype: None</span>
+</span><span data-line="677"><span class="sd">        :raises RuntimeError: If the current task cannot start or resume.</span>
+</span><span data-line="678"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="679">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">test</span><span class="p">(</span>
+</span><span data-line="680">            <span class="c1"># count=count,</span>
+</span><span data-line="681">            <span class="n">sample_length</span><span class="o">=</span><span class="n">sample_length</span><span class="p">,</span>
+</span><span data-line="682">            <span class="n">sample_offset</span><span class="o">=</span><span class="n">sample_offset</span><span class="p">,</span>
+</span><span data-line="683">            <span class="n">trigger_judge_wait_time</span><span class="o">=</span><span class="n">trigger_judge_wait_time</span><span class="p">,</span>
+</span><span data-line="684">            <span class="n">trigger_judge_timeout</span><span class="o">=</span><span class="n">trigger_judge_timeout</span><span class="p">,</span>
+</span><span data-line="685">            <span class="n">do_error_max_count</span><span class="o">=</span><span class="n">do_error_max_count</span><span class="p">,</span>
+</span><span data-line="686">            <span class="n">do_error_handler_strategy</span><span class="o">=</span><span class="n">do_error_handler_strategy</span><span class="p">,</span>
+</span><span data-line="687">            <span class="n">trace_fetch_interval</span><span class="o">=</span><span class="n">trace_fetch_interval</span><span class="p">,</span>
+</span><span data-line="688">        <span class="p">)</span></div>
+
+</span><span data-line="689">
+<div class="viewcode-block" id="GlitchAcquisition.run">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.run">[文档]</a>
+</span><span data-line="690">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+</span><span data-line="691">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="692">        <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="693">        <span class="n">sample_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="694">        <span class="n">sample_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="695">        <span class="n">data_plaintext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="696">        <span class="n">data_ciphertext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="697">        <span class="n">data_key_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="698">        <span class="n">data_extended_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="699">        <span class="n">trigger_judge_wait_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="700">        <span class="n">trigger_judge_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="701">        <span class="n">do_error_max_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="702">        <span class="n">do_error_handler_strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="703">        <span class="n">file_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="704">        <span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="705">        <span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="706">    <span class="p">):</span>
+</span><span data-line="707"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="708"><span class="sd">        Start ordinary persistent capture without traversing glitch parameters.</span>
+</span><span data-line="709">
+</span><span data-line="710"><span class="sd">        :param count: Valid-waveform target for this run.</span>
+</span><span data-line="711"><span class="sd">        :type count: int | None</span>
+</span><span data-line="712"><span class="sd">        :param sample_length: Positive read length or -1 for device configuration.</span>
+</span><span data-line="713"><span class="sd">        :type sample_length: int | None</span>
+</span><span data-line="714"><span class="sd">        :param sample_offset: Nonnegative read offset.</span>
+</span><span data-line="715"><span class="sd">        :type sample_offset: int | None</span>
+</span><span data-line="716"><span class="sd">        :param data_plaintext_length: Fixed plaintext byte length.</span>
+</span><span data-line="717"><span class="sd">        :type data_plaintext_length: int | None</span>
+</span><span data-line="718"><span class="sd">        :param data_ciphertext_length: Fixed ciphertext byte length.</span>
+</span><span data-line="719"><span class="sd">        :type data_ciphertext_length: int | None</span>
+</span><span data-line="720"><span class="sd">        :param data_key_length: Fixed key byte length.</span>
+</span><span data-line="721"><span class="sd">        :type data_key_length: int | None</span>
+</span><span data-line="722"><span class="sd">        :param data_extended_length: Fixed extended byte length.</span>
+</span><span data-line="723"><span class="sd">        :type data_extended_length: int | None</span>
+</span><span data-line="724"><span class="sd">        :param trigger_judge_wait_time: Trigger polling interval in seconds.</span>
+</span><span data-line="725"><span class="sd">        :type trigger_judge_wait_time: float | None</span>
+</span><span data-line="726"><span class="sd">        :param trigger_judge_timeout: Trigger completion timeout in seconds.</span>
+</span><span data-line="727"><span class="sd">        :type trigger_judge_timeout: float | None</span>
+</span><span data-line="728"><span class="sd">        :param do_error_max_count: Allowed operation errors, or -1 for unlimited.</span>
+</span><span data-line="729"><span class="sd">        :type do_error_max_count: int | None</span>
+</span><span data-line="730"><span class="sd">        :param do_error_handler_strategy: Immediate exit or bounded continuation policy.</span>
+</span><span data-line="731"><span class="sd">        :type do_error_handler_strategy: int | None</span>
+</span><span data-line="732"><span class="sd">        :param file_format: Dataset format, currently zarr.</span>
+</span><span data-line="733"><span class="sd">        :type file_format: str | None</span>
+</span><span data-line="734"><span class="sd">        :param dataset_dir: Parent directory for generated datasets.</span>
+</span><span data-line="735"><span class="sd">        :type dataset_dir: str | None</span>
+</span><span data-line="736"><span class="sd">        :param data_path: Explicit dataset path overriding dataset_dir.</span>
+</span><span data-line="737"><span class="sd">        :type data_path: str | None</span>
+</span><span data-line="738"><span class="sd">        :return: None. Failures are observable through last_error and on_error().</span>
+</span><span data-line="739"><span class="sd">        :rtype: None</span>
+</span><span data-line="740"><span class="sd">        :raises RuntimeError: If the current task cannot start or resume.</span>
+</span><span data-line="741"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="742">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+</span><span data-line="743">            <span class="n">count</span><span class="o">=</span><span class="n">count</span><span class="p">,</span>
+</span><span data-line="744">            <span class="n">sample_length</span><span class="o">=</span><span class="n">sample_length</span><span class="p">,</span>
+</span><span data-line="745">            <span class="n">sample_offset</span><span class="o">=</span><span class="n">sample_offset</span><span class="p">,</span>
+</span><span data-line="746">            <span class="n">data_plaintext_length</span><span class="o">=</span><span class="n">data_plaintext_length</span><span class="p">,</span>
+</span><span data-line="747">            <span class="n">data_ciphertext_length</span><span class="o">=</span><span class="n">data_ciphertext_length</span><span class="p">,</span>
+</span><span data-line="748">            <span class="n">data_key_length</span><span class="o">=</span><span class="n">data_key_length</span><span class="p">,</span>
+</span><span data-line="749">            <span class="n">data_extended_length</span><span class="o">=</span><span class="n">data_extended_length</span><span class="p">,</span>
+</span><span data-line="750">            <span class="n">trigger_judge_wait_time</span><span class="o">=</span><span class="n">trigger_judge_wait_time</span><span class="p">,</span>
+</span><span data-line="751">            <span class="n">trigger_judge_timeout</span><span class="o">=</span><span class="n">trigger_judge_timeout</span><span class="p">,</span>
+</span><span data-line="752">            <span class="n">do_error_max_count</span><span class="o">=</span><span class="n">do_error_max_count</span><span class="p">,</span>
+</span><span data-line="753">            <span class="n">do_error_handler_strategy</span><span class="o">=</span><span class="n">do_error_handler_strategy</span><span class="p">,</span>
+</span><span data-line="754">            <span class="n">file_format</span><span class="o">=</span><span class="n">file_format</span><span class="p">,</span>
+</span><span data-line="755">            <span class="n">dataset_dir</span><span class="o">=</span><span class="n">dataset_dir</span><span class="p">,</span>
+</span><span data-line="756">            <span class="n">data_path</span><span class="o">=</span><span class="n">data_path</span><span class="p">,</span>
+</span><span data-line="757">        <span class="p">)</span></div>
+
+</span><span data-line="758">
+<div class="viewcode-block" id="GlitchAcquisition.glitch_run">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.glitch_run">[文档]</a>
+</span><span data-line="759">    <span class="k">def</span><span class="w"> </span><span class="nf">glitch_run</span><span class="p">(</span>
+</span><span data-line="760">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="761">        <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="762">        <span class="n">sample_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="763">        <span class="n">sample_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="764">        <span class="n">data_plaintext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="765">        <span class="n">data_ciphertext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="766">        <span class="n">data_key_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="767">        <span class="n">data_extended_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="768">        <span class="n">trigger_judge_wait_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="769">        <span class="n">trigger_judge_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="770">        <span class="n">do_error_max_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="771">        <span class="n">do_error_handler_strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="772">        <span class="n">file_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">&quot;zarr&quot;</span><span class="p">,</span>
+</span><span data-line="773">        <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="774">        <span class="n">trace_fetch_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span data-line="775">        <span class="o">*</span><span class="p">,</span>
+</span><span data-line="776">        <span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="777">        <span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="778">    <span class="p">):</span>
+</span><span data-line="779"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="780"><span class="sd">        Start a finite voltage-glitch matrix scan using ordinary capture lifecycle services.</span>
+</span><span data-line="781">
+</span><span data-line="782"><span class="sd">        Each pass visits every parameter combination once. Allowed user-operation</span>
+</span><span data-line="783"><span class="sd">        errors consume scan positions and are recorded; device and storage failures</span>
+</span><span data-line="784"><span class="sd">        terminate. Parameter traversal restarts for each new scan.</span>
+</span><span data-line="785">
+</span><span data-line="786"><span class="sd">        :param count: Number of complete matrix passes; defaults to shadow_trace_count.</span>
+</span><span data-line="787"><span class="sd">        :type count: int | None</span>
+</span><span data-line="788"><span class="sd">        :param sample_length: Positive waveform length, or -1 for device configuration.</span>
+</span><span data-line="789"><span class="sd">        :type sample_length: int | None</span>
+</span><span data-line="790"><span class="sd">        :param sample_offset: Nonnegative read offset.</span>
+</span><span data-line="791"><span class="sd">        :type sample_offset: int | None</span>
+</span><span data-line="792"><span class="sd">        :param data_plaintext_length: Fixed plaintext field length.</span>
+</span><span data-line="793"><span class="sd">        :type data_plaintext_length: int | None</span>
+</span><span data-line="794"><span class="sd">        :param data_ciphertext_length: Fixed ciphertext field length.</span>
+</span><span data-line="795"><span class="sd">        :type data_ciphertext_length: int | None</span>
+</span><span data-line="796"><span class="sd">        :param data_key_length: Fixed key field length.</span>
+</span><span data-line="797"><span class="sd">        :type data_key_length: int | None</span>
+</span><span data-line="798"><span class="sd">        :param data_extended_length: Fixed extended field length.</span>
+</span><span data-line="799"><span class="sd">        :type data_extended_length: int | None</span>
+</span><span data-line="800"><span class="sd">        :param trigger_judge_wait_time: Trigger polling interval in seconds.</span>
+</span><span data-line="801"><span class="sd">        :type trigger_judge_wait_time: float | None</span>
+</span><span data-line="802"><span class="sd">        :param trigger_judge_timeout: Trigger completion timeout in seconds.</span>
+</span><span data-line="803"><span class="sd">        :type trigger_judge_timeout: float | None</span>
+</span><span data-line="804"><span class="sd">        :param do_error_max_count: Allowed user-operation errors; -1 is unlimited.</span>
+</span><span data-line="805"><span class="sd">        :type do_error_max_count: int | None</span>
+</span><span data-line="806"><span class="sd">        :param do_error_handler_strategy: Immediate exit or bounded continuation policy.</span>
+</span><span data-line="807"><span class="sd">        :type do_error_handler_strategy: int | None</span>
+</span><span data-line="808"><span class="sd">        :param file_format: zarr dataset format.</span>
+</span><span data-line="809"><span class="sd">        :type file_format: str | None</span>
+</span><span data-line="810"><span class="sd">        :param file_path: Deprecated parent directory; use ``dataset_dir`` instead.</span>
+</span><span data-line="811"><span class="sd">        :type file_path: str | None</span>
+</span><span data-line="812"><span class="sd">        :param trace_fetch_interval: Debug delay preference in seconds.</span>
+</span><span data-line="813"><span class="sd">        :type trace_fetch_interval: float</span>
+</span><span data-line="814"><span class="sd">        :param dataset_dir: Parent directory for datasets and scan result files.</span>
+</span><span data-line="815"><span class="sd">        :type dataset_dir: str | None</span>
+</span><span data-line="816"><span class="sd">        :param data_path: Explicit output dataset path.</span>
+</span><span data-line="817"><span class="sd">        :type data_path: str | None</span>
+</span><span data-line="818"><span class="sd">        :return: None; use wait() and last_error to inspect completion.</span>
+</span><span data-line="819"><span class="sd">        :rtype: None</span>
+</span><span data-line="820"><span class="sd">        :raises ValueError: If the pass count or matrix is empty or invalid.</span>
+</span><span data-line="821"><span class="sd">        :raises RuntimeError: If a task is already active.</span>
+</span><span data-line="822"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="823">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_running</span><span class="p">():</span>
+</span><span data-line="824">            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Cannot start a scan while an experiment is active&quot;</span><span class="p">)</span>
+</span><span data-line="825">        <span class="k">if</span> <span class="n">file_path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">):</span>
+</span><span data-line="826">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+</span><span data-line="827">                <span class="s2">&quot;glitch_run(file_path=...) is deprecated; use dataset_dir instead&quot;</span><span class="p">,</span>
+</span><span data-line="828">                <span class="ne">DeprecationWarning</span><span class="p">,</span>
+</span><span data-line="829">                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span data-line="830">            <span class="p">)</span>
+</span><span data-line="831">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="832">            <span class="bp">self</span><span class="o">.</span><span class="n">set_glitch_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_build_glitch_param_generator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span><span class="p">))</span>
+</span><span data-line="833">        <span class="n">generator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span>
+</span><span data-line="834">        <span class="k">if</span> <span class="n">generator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">generator</span><span class="o">.</span><span class="n">total</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="835">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Select a nonempty glitch parameter matrix before starting&quot;</span><span class="p">)</span>
+</span><span data-line="836">        <span class="n">passes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow_trace_count</span> <span class="k">if</span> <span class="n">count</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">count</span>
+</span><span data-line="837">        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">passes</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">passes</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="838">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Glitch matrix pass count must be a positive integer&quot;</span><span class="p">)</span>
+</span><span data-line="839">        <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span>
+</span><span data-line="840">            <span class="n">test</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span data-line="841">            <span class="n">persistent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="842">            <span class="n">count</span><span class="o">=</span><span class="n">passes</span> <span class="o">*</span> <span class="n">generator</span><span class="o">.</span><span class="n">total</span><span class="p">(),</span>
+</span><span data-line="843">            <span class="n">sample_length</span><span class="o">=</span><span class="n">sample_length</span><span class="p">,</span>
+</span><span data-line="844">            <span class="n">sample_offset</span><span class="o">=</span><span class="n">sample_offset</span><span class="p">,</span>
+</span><span data-line="845">            <span class="n">data_plaintext_length</span><span class="o">=</span><span class="n">data_plaintext_length</span><span class="p">,</span>
+</span><span data-line="846">            <span class="n">data_ciphertext_length</span><span class="o">=</span><span class="n">data_ciphertext_length</span><span class="p">,</span>
+</span><span data-line="847">            <span class="n">data_key_length</span><span class="o">=</span><span class="n">data_key_length</span><span class="p">,</span>
+</span><span data-line="848">            <span class="n">data_extended_length</span><span class="o">=</span><span class="n">data_extended_length</span><span class="p">,</span>
+</span><span data-line="849">            <span class="n">trigger_judge_wait_time</span><span class="o">=</span><span class="n">trigger_judge_wait_time</span><span class="p">,</span>
+</span><span data-line="850">            <span class="n">trigger_judge_timeout</span><span class="o">=</span><span class="n">trigger_judge_timeout</span><span class="p">,</span>
+</span><span data-line="851">            <span class="n">do_error_max_count</span><span class="o">=</span><span class="n">do_error_max_count</span><span class="p">,</span>
+</span><span data-line="852">            <span class="n">do_error_handler_strategy</span><span class="o">=</span><span class="n">do_error_handler_strategy</span><span class="p">,</span>
+</span><span data-line="853">            <span class="n">file_format</span><span class="o">=</span><span class="n">file_format</span><span class="p">,</span>
+</span><span data-line="854">            <span class="n">dataset_dir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_resolve_dataset_dir</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">file_path</span><span class="p">),</span>
+</span><span data-line="855">            <span class="n">data_path</span><span class="o">=</span><span class="n">data_path</span><span class="p">,</span>
+</span><span data-line="856">            <span class="n">trace_fetch_interval</span><span class="o">=</span><span class="n">trace_fetch_interval</span><span class="p">,</span>
+</span><span data-line="857">            <span class="n">is_glitch</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="858">        <span class="p">)</span></div>
+
+</span><span data-line="859">
+</span><span data-line="860">    <span class="nd">@staticmethod</span>
+</span><span data-line="861">    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_dataset_dir</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="862"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="863"><span class="sd">        Resolve the modern dataset directory with the legacy path fallback.</span>
+</span><span data-line="864">
+</span><span data-line="865"><span class="sd">        :param dataset_dir: Explicit parent directory, which takes precedence.</span>
+</span><span data-line="866"><span class="sd">        :type dataset_dir: str | None</span>
+</span><span data-line="867"><span class="sd">        :param file_path: Deprecated parent directory.</span>
+</span><span data-line="868"><span class="sd">        :type file_path: str | None</span>
+</span><span data-line="869"><span class="sd">        :return: Selected parent directory, or ``None`` to use the default.</span>
+</span><span data-line="870"><span class="sd">        :rtype: str | None</span>
+</span><span data-line="871"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="872">        <span class="k">if</span> <span class="n">dataset_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="873">            <span class="k">return</span> <span class="n">dataset_dir</span>
+</span><span data-line="874">        <span class="k">return</span> <span class="n">file_path</span> <span class="k">if</span> <span class="n">file_path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="875">
+</span><span data-line="876">    <span class="nd">@staticmethod</span>
+</span><span data-line="877">    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_generate_param</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GlitchGenerateParam</span><span class="p">:</span>
+</span><span data-line="878"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="879"><span class="sd">        Decode one matrix dimension from UI JSON.</span>
+</span><span data-line="880">
+</span><span data-line="881"><span class="sd">        :param spec: Dimension definition with start, end, count, step and mode.</span>
+</span><span data-line="882"><span class="sd">        :type spec: dict</span>
+</span><span data-line="883"><span class="sd">        :return: Generated parameter range used by the matrix generator.</span>
+</span><span data-line="884"><span class="sd">        :rtype: GlitchGenerateParam</span>
+</span><span data-line="885"><span class="sd">        :raises KeyError: A required field is missing.</span>
+</span><span data-line="886"><span class="sd">        :raises ValueError: The generation mode is unknown.</span>
+</span><span data-line="887"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="888">        <span class="k">return</span> <span class="n">GlitchGenerateParam</span><span class="p">(</span>
+</span><span data-line="889">            <span class="n">start</span><span class="o">=</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">],</span>
+</span><span data-line="890">            <span class="n">end</span><span class="o">=</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;end&quot;</span><span class="p">],</span>
+</span><span data-line="891">            <span class="n">count</span><span class="o">=</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">],</span>
+</span><span data-line="892">            <span class="n">step</span><span class="o">=</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;step&quot;</span><span class="p">],</span>
+</span><span data-line="893">            <span class="n">mode</span><span class="o">=</span><span class="n">GlitchGenerateParam</span><span class="o">.</span><span class="n">Mode</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;mode&quot;</span><span class="p">]),</span>
+</span><span data-line="894">        <span class="p">)</span>
+</span><span data-line="895">
+</span><span data-line="896">    <span class="nd">@classmethod</span>
+</span><span data-line="897">    <span class="k">def</span><span class="w"> </span><span class="nf">_build_glitch_param_generator</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">glitch_params</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">VCCGlitchParamGenerator</span> <span class="o">|</span> <span class="n">GNDGlitchParamGenerator</span><span class="p">:</span>
+</span><span data-line="898"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="899"><span class="sd">        Build the configured voltage-glitch matrix without accessing a device.</span>
+</span><span data-line="900">
+</span><span data-line="901"><span class="sd">        Both the legacy ``data`` and current ``params`` entry names are accepted.</span>
+</span><span data-line="902"><span class="sd">        Missing dimensions stay ``None`` and produce an empty matrix, which the</span>
+</span><span data-line="903"><span class="sd">        scan-start validation rejects before any device operation.</span>
+</span><span data-line="904">
+</span><span data-line="905"><span class="sd">        :param glitch_params: UI matrix definition, or None when no definition is supplied.</span>
+</span><span data-line="906"><span class="sd">        :type glitch_params: dict | None</span>
+</span><span data-line="907"><span class="sd">        :return: VCC or GND parameter generator, or None.</span>
+</span><span data-line="908"><span class="sd">        :rtype: VCCGlitchParamGenerator | GNDGlitchParamGenerator | None</span>
+</span><span data-line="909"><span class="sd">        :raises ValueError: If the backend name is unknown.</span>
+</span><span data-line="910"><span class="sd">        :raises NotImplementedError: If clock glitch scanning is requested.</span>
+</span><span data-line="911"><span class="sd">        :raises KeyError: If required matrix definition fields are missing.</span>
+</span><span data-line="912"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="913">        <span class="k">if</span> <span class="n">glitch_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="914">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="915">        <span class="n">glitch_type</span> <span class="o">=</span> <span class="n">glitch_params</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span>
+</span><span data-line="916">        <span class="k">if</span> <span class="n">glitch_type</span> <span class="o">==</span> <span class="s2">&quot;clock&quot;</span><span class="p">:</span>
+</span><span data-line="917">            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Clock glitch parameter scanning is not implemented&quot;</span><span class="p">)</span>
+</span><span data-line="918">        <span class="k">if</span> <span class="n">glitch_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;vcc&quot;</span><span class="p">,</span> <span class="s2">&quot;gnd&quot;</span><span class="p">):</span>
+</span><span data-line="919">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unknown glitch param type&quot;</span><span class="p">)</span>
+</span><span data-line="920">        <span class="n">values</span> <span class="o">=</span> <span class="p">{</span>
+</span><span data-line="921">            <span class="s2">&quot;normal&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="922">            <span class="s2">&quot;wait&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="923">            <span class="s2">&quot;glitch&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="924">            <span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="925">            <span class="s2">&quot;repeat&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="926">            <span class="s2">&quot;interval&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="927">        <span class="p">}</span>
+</span><span data-line="928">        <span class="n">entries</span> <span class="o">=</span> <span class="n">glitch_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="n">glitch_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;params&quot;</span><span class="p">,</span> <span class="p">()))</span>
+</span><span data-line="929">        <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+</span><span data-line="930">            <span class="n">prop</span> <span class="o">=</span> <span class="n">param</span><span class="p">[</span><span class="s2">&quot;prop&quot;</span><span class="p">]</span>
+</span><span data-line="931">            <span class="k">if</span> <span class="n">prop</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+</span><span data-line="932">                <span class="n">values</span><span class="p">[</span><span class="n">prop</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_parse_generate_param</span><span class="p">(</span><span class="n">param</span><span class="p">[</span><span class="s2">&quot;param&quot;</span><span class="p">])</span>
+</span><span data-line="933">        <span class="n">generator</span> <span class="o">=</span> <span class="n">GNDGlitchParamGenerator</span> <span class="k">if</span> <span class="n">glitch_type</span> <span class="o">==</span> <span class="s2">&quot;gnd&quot;</span> <span class="k">else</span> <span class="n">VCCGlitchParamGenerator</span>
+</span><span data-line="934">        <span class="k">return</span> <span class="n">generator</span><span class="p">(</span><span class="o">**</span><span class="n">values</span><span class="p">)</span>
+</span><span data-line="935">
+<div class="viewcode-block" id="GlitchAcquisition.glitch_test_sync">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.glitch_test_sync">[文档]</a>
+</span><span data-line="936">    <span class="k">def</span><span class="w"> </span><span class="nf">glitch_test_sync</span><span class="p">(</span>
+</span><span data-line="937">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="938">        <span class="n">sample_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="939">        <span class="n">sample_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="940">        <span class="n">data_plaintext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="941">        <span class="n">data_ciphertext_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="942">        <span class="n">data_key_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="943">        <span class="n">data_extended_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="944">        <span class="n">trigger_judge_wait_time</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="945">        <span class="n">trigger_judge_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="946">        <span class="n">do_error_max_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="947">        <span class="n">do_error_handler_strategy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="948">        <span class="n">file_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">&quot;zarr&quot;</span><span class="p">,</span>
+</span><span data-line="949">        <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="950">        <span class="n">trace_fetch_interval</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span data-line="951">        <span class="o">*</span><span class="p">,</span>
+</span><span data-line="952">        <span class="n">dataset_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="953">        <span class="n">data_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="954">    <span class="p">):</span>
+</span><span data-line="955"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="956"><span class="sd">        Run a bounded nonpersistent glitch scan synchronously and store trial outcomes.</span>
+</span><span data-line="957">
+</span><span data-line="958"><span class="sd">        :param sample_length: Positive read length or -1 for device configuration.</span>
+</span><span data-line="959"><span class="sd">        :type sample_length: int | None</span>
+</span><span data-line="960"><span class="sd">        :param sample_offset: Nonnegative sample read offset.</span>
+</span><span data-line="961"><span class="sd">        :type sample_offset: int | None</span>
+</span><span data-line="962"><span class="sd">        :param data_plaintext_length: Fixed plaintext byte length.</span>
+</span><span data-line="963"><span class="sd">        :type data_plaintext_length: int | None</span>
+</span><span data-line="964"><span class="sd">        :param data_ciphertext_length: Fixed ciphertext byte length.</span>
+</span><span data-line="965"><span class="sd">        :type data_ciphertext_length: int | None</span>
+</span><span data-line="966"><span class="sd">        :param data_key_length: Fixed key byte length.</span>
+</span><span data-line="967"><span class="sd">        :type data_key_length: int | None</span>
+</span><span data-line="968"><span class="sd">        :param data_extended_length: Fixed extended byte length.</span>
+</span><span data-line="969"><span class="sd">        :type data_extended_length: int | None</span>
+</span><span data-line="970"><span class="sd">        :param trigger_judge_wait_time: Trigger polling interval in seconds.</span>
+</span><span data-line="971"><span class="sd">        :type trigger_judge_wait_time: float | None</span>
+</span><span data-line="972"><span class="sd">        :param trigger_judge_timeout: Trigger timeout in seconds.</span>
+</span><span data-line="973"><span class="sd">        :type trigger_judge_timeout: float | None</span>
+</span><span data-line="974"><span class="sd">        :param do_error_max_count: Allowed operation errors, or -1 for unlimited.</span>
+</span><span data-line="975"><span class="sd">        :type do_error_max_count: int | None</span>
+</span><span data-line="976"><span class="sd">        :param do_error_handler_strategy: Immediate exit or bounded continuation.</span>
+</span><span data-line="977"><span class="sd">        :type do_error_handler_strategy: int | None</span>
+</span><span data-line="978"><span class="sd">        :param file_format: Dataset format preference, zarr.</span>
+</span><span data-line="979"><span class="sd">        :type file_format: str | None</span>
+</span><span data-line="980"><span class="sd">        :param file_path: Deprecated parent directory; use ``dataset_dir`` instead.</span>
+</span><span data-line="981"><span class="sd">        :type file_path: str | None</span>
+</span><span data-line="982"><span class="sd">        :param trace_fetch_interval: Debug interval preference in seconds.</span>
+</span><span data-line="983"><span class="sd">        :type trace_fetch_interval: float</span>
+</span><span data-line="984"><span class="sd">        :param dataset_dir: Parent directory for datasets and scan result files.</span>
+</span><span data-line="985"><span class="sd">        :type dataset_dir: str | None</span>
+</span><span data-line="986"><span class="sd">        :param data_path: Explicit output dataset path.</span>
+</span><span data-line="987"><span class="sd">        :type data_path: str | None</span>
+</span><span data-line="988"><span class="sd">        :return: None after trace_count parameter attempts; waveforms are not saved.</span>
+</span><span data-line="989"><span class="sd">        :rtype: None</span>
+</span><span data-line="990"><span class="sd">        :raises ValueError: If no nonempty parameter matrix has been selected.</span>
+</span><span data-line="991"><span class="sd">        :raises Exception: Capture, target or result storage errors propagate after cleanup.</span>
+</span><span data-line="992"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="993">        <span class="k">if</span> <span class="n">file_path</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">):</span>
+</span><span data-line="994">            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+</span><span data-line="995">                <span class="s2">&quot;glitch_test_sync(file_path=...) is deprecated; use dataset_dir instead&quot;</span><span class="p">,</span>
+</span><span data-line="996">                <span class="ne">DeprecationWarning</span><span class="p">,</span>
+</span><span data-line="997">                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span data-line="998">            <span class="p">)</span>
+</span><span data-line="999">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="1000">            <span class="bp">self</span><span class="o">.</span><span class="n">set_glitch_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_build_glitch_param_generator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span><span class="p">))</span>
+</span><span data-line="1001">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_param_generator</span><span class="o">.</span><span class="n">total</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="1002">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Select a nonempty glitch parameter matrix before starting&quot;</span><span class="p">)</span>
+</span><span data-line="1003">        <span class="bp">self</span><span class="o">.</span><span class="n">_do_run</span><span class="p">(</span>
+</span><span data-line="1004">            <span class="n">test</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span data-line="1005">            <span class="n">persistent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span data-line="1006">            <span class="n">count</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trace_count</span><span class="p">,</span>
+</span><span data-line="1007">            <span class="n">sample_length</span><span class="o">=</span><span class="n">sample_length</span><span class="p">,</span>
+</span><span data-line="1008">            <span class="n">sample_offset</span><span class="o">=</span><span class="n">sample_offset</span><span class="p">,</span>
+</span><span data-line="1009">            <span class="n">data_plaintext_length</span><span class="o">=</span><span class="n">data_plaintext_length</span><span class="p">,</span>
+</span><span data-line="1010">            <span class="n">data_ciphertext_length</span><span class="o">=</span><span class="n">data_ciphertext_length</span><span class="p">,</span>
+</span><span data-line="1011">            <span class="n">data_key_length</span><span class="o">=</span><span class="n">data_key_length</span><span class="p">,</span>
+</span><span data-line="1012">            <span class="n">data_extended_length</span><span class="o">=</span><span class="n">data_extended_length</span><span class="p">,</span>
+</span><span data-line="1013">            <span class="n">trigger_judge_wait_time</span><span class="o">=</span><span class="n">trigger_judge_wait_time</span><span class="p">,</span>
+</span><span data-line="1014">            <span class="n">trigger_judge_timeout</span><span class="o">=</span><span class="n">trigger_judge_timeout</span><span class="p">,</span>
+</span><span data-line="1015">            <span class="n">do_error_max_count</span><span class="o">=</span><span class="n">do_error_max_count</span><span class="p">,</span>
+</span><span data-line="1016">            <span class="n">do_error_handler_strategy</span><span class="o">=</span><span class="n">do_error_handler_strategy</span><span class="p">,</span>
+</span><span data-line="1017">            <span class="n">file_format</span><span class="o">=</span><span class="n">file_format</span><span class="p">,</span>
+</span><span data-line="1018">            <span class="n">dataset_dir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_resolve_dataset_dir</span><span class="p">(</span><span class="n">dataset_dir</span><span class="p">,</span> <span class="n">file_path</span><span class="p">),</span>
+</span><span data-line="1019">            <span class="n">data_path</span><span class="o">=</span><span class="n">data_path</span><span class="p">,</span>
+</span><span data-line="1020">            <span class="n">trace_fetch_interval</span><span class="o">=</span><span class="n">trace_fetch_interval</span><span class="p">,</span>
+</span><span data-line="1021">            <span class="n">is_glitch</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="1022">        <span class="p">)</span></div>
+
+</span><span data-line="1023">
+<div class="viewcode-block" id="GlitchAcquisition.set_glitch_test_params">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.set_glitch_test_params">[文档]</a>
+</span><span data-line="1024">    <span class="k">def</span><span class="w"> </span><span class="nf">set_glitch_test_params</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">param</span><span class="p">):</span>
+</span><span data-line="1025">        <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span> <span class="o">=</span> <span class="n">param</span></div>
+
+</span><span data-line="1026">
+<div class="viewcode-block" id="GlitchAcquisition.get_glitch_test_params">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.get_glitch_test_params">[文档]</a>
+</span><span data-line="1027">    <span class="k">def</span><span class="w"> </span><span class="nf">get_glitch_test_params</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="1028">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_test_params</span></div>
+
+</span><span data-line="1029">
+<div class="viewcode-block" id="GlitchAcquisition.on_glitch_result_added">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.on_glitch_result_added">[文档]</a>
+</span><span data-line="1030">    <span class="k">def</span><span class="w"> </span><span class="nf">on_glitch_result_added</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">callback</span><span class="p">):</span>
+</span><span data-line="1031"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="1032"><span class="sd">        Subscribe to committed scan outcomes without blocking the acquisition worker.</span>
+</span><span data-line="1033">
+</span><span data-line="1034"><span class="sd">        :param callback: Observer receiving the scan work item and target result.</span>
+</span><span data-line="1035"><span class="sd">        :type callback: Callable[[GlitchWorkItem, GlitchDoData], None]</span>
+</span><span data-line="1036"><span class="sd">        :return: Idempotent unsubscribe function.</span>
+</span><span data-line="1037"><span class="sd">        :rtype: Callable[[], None]</span>
+</span><span data-line="1038"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="1039">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glitch_event</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="n">callback</span><span class="p">)</span></div>
+
+</span><span data-line="1040">
+<div class="viewcode-block" id="GlitchAcquisition.simple">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisition.simple">[文档]</a>
+</span><span data-line="1041">    <span class="nd">@staticmethod</span>
+</span><span data-line="1042">    <span class="k">def</span><span class="w"> </span><span class="nf">simple</span><span class="p">(</span>
+</span><span data-line="1043">        <span class="n">cracker</span><span class="p">:</span> <span class="n">CrackerG1</span><span class="p">,</span>
+</span><span data-line="1044">        <span class="n">init_func</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[</span><span class="n">CrackerG1</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">cracker</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1045">        <span class="n">do_func</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[</span><span class="n">CrackerG1</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">cracker</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="p">{},</span>
+</span><span data-line="1046">        <span class="n">finish_func</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Callable</span><span class="p">[[</span><span class="n">CrackerG1</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">cracker</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1047">        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+</span><span data-line="1048">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;GlitchAcquisition&quot;</span><span class="p">:</span>
+</span><span data-line="1049"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="1050"><span class="sd">        Create a callback-backed GlitchAcquisition without connecting or starting it.</span>
+</span><span data-line="1051">
+</span><span data-line="1052"><span class="sd">        The caller owns the device connection. Initialization runs before the</span>
+</span><span data-line="1053"><span class="sd">        capture loop, and finalization is attempted after partial setup or failure.</span>
+</span><span data-line="1054"><span class="sd">        Configure scan parameters separately before starting a glitch scan.</span>
+</span><span data-line="1055">
+</span><span data-line="1056"><span class="sd">        :param cracker: G1 device shared with the experiment callbacks.</span>
+</span><span data-line="1057"><span class="sd">        :type cracker: CrackerG1</span>
+</span><span data-line="1058"><span class="sd">        :param init_func: One-time setup callback receiving the G1 device.</span>
+</span><span data-line="1059"><span class="sd">        :type init_func: typing.Callable[[CrackerG1], None]</span>
+</span><span data-line="1060"><span class="sd">        :param do_func: Per-attempt callback receiving the device and zero-based</span>
+</span><span data-line="1061"><span class="sd">            attempt index, returning byte fields such as plaintext or ciphertext.</span>
+</span><span data-line="1062"><span class="sd">        :type do_func: typing.Callable[[CrackerG1, int], dict[str, bytes]]</span>
+</span><span data-line="1063"><span class="sd">        :param finish_func: Cleanup callback receiving the device, including after</span>
+</span><span data-line="1064"><span class="sd">            partial initialization or capture failure.</span>
+</span><span data-line="1065"><span class="sd">        :type finish_func: typing.Callable[[CrackerG1], None]</span>
+</span><span data-line="1066"><span class="sd">        :param kwargs: Preferences forwarded to the GlitchAcquisition constructor.</span>
+</span><span data-line="1067"><span class="sd">        :type kwargs: dict[str, object]</span>
+</span><span data-line="1068"><span class="sd">        :return: Idle experiment with the supplied callbacks bound to its hooks.</span>
+</span><span data-line="1069"><span class="sd">        :rtype: GlitchAcquisition</span>
+</span><span data-line="1070"><span class="sd">        :raises TypeError: Constructor preferences contain unsupported arguments.</span>
+</span><span data-line="1071"><span class="sd">        :raises ValueError: Constructor preferences are invalid.</span>
+</span><span data-line="1072"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="1073">
+</span><span data-line="1074">        <span class="k">class</span><span class="w"> </span><span class="nc">AnonymousAcquisition</span><span class="p">(</span><span class="n">GlitchAcquisition</span><span class="p">):</span>
+</span><span data-line="1075">            <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">_kwargs</span><span class="p">):</span>
+</span><span data-line="1076">                <span class="n">_kwargs</span><span class="p">[</span><span class="s2">&quot;cracker&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cracker</span>
+</span><span data-line="1077">                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">_kwargs</span><span class="p">)</span>
+</span><span data-line="1078">
+</span><span data-line="1079">            <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="1080">                <span class="n">init_func</span><span class="p">(</span><span class="n">cracker</span><span class="p">)</span>
+</span><span data-line="1081">
+</span><span data-line="1082">            <span class="k">def</span><span class="w"> </span><span class="nf">do</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span><span data-line="1083">                <span class="k">return</span> <span class="n">do_func</span><span class="p">(</span><span class="n">cracker</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+</span><span data-line="1084">
+</span><span data-line="1085">            <span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="1086">                <span class="n">finish_func</span><span class="p">(</span><span class="n">cracker</span><span class="p">)</span>
+</span><span data-line="1087">
+</span><span data-line="1088">        <span class="k">return</span> <span class="n">AnonymousAcquisition</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</div>
+
+</span><span data-line="1089">
+</span><span data-line="1090">
+</span><span data-line="1091"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchDoStatus</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
+</span><span data-line="1092">    <span class="n">GLITCHED</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span data-line="1093">    <span class="n">NOT_GLITCHED</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span data-line="1094">    <span class="n">NO_RETURN</span> <span class="o">=</span> <span class="mi">2</span>
+</span><span data-line="1095">    <span class="n">ERROR</span> <span class="o">=</span> <span class="mi">3</span>
+</span><span data-line="1096">
+</span><span data-line="1097">
+</span><span data-line="1098"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchDoData</span><span class="p">:</span>
+</span><span data-line="1099">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="1100">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="1101">        <span class="n">plaintext</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1102">        <span class="n">ciphertext</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1103">        <span class="n">key</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1104">        <span class="n">extended</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="1105">        <span class="n">glitch_status</span><span class="p">:</span> <span class="n">GlitchDoStatus</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">GlitchDoStatus</span><span class="o">.</span><span class="n">NOT_GLITCHED</span><span class="p">,</span>
+</span><span data-line="1106">    <span class="p">):</span>
+</span><span data-line="1107">        <span class="bp">self</span><span class="o">.</span><span class="n">plaintext</span> <span class="o">=</span> <span class="n">plaintext</span>
+</span><span data-line="1108">        <span class="bp">self</span><span class="o">.</span><span class="n">ciphertext</span> <span class="o">=</span> <span class="n">ciphertext</span>
+</span><span data-line="1109">        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">key</span>
+</span><span data-line="1110">        <span class="bp">self</span><span class="o">.</span><span class="n">extended</span> <span class="o">=</span> <span class="n">extended</span>
+</span><span data-line="1111">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">glitch_status</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+</span><span data-line="1112">            <span class="n">glitch_status</span> <span class="o">=</span> <span class="n">GlitchDoStatus</span><span class="p">(</span><span class="n">glitch_status</span><span class="p">)</span>
+</span><span data-line="1113">        <span class="bp">self</span><span class="o">.</span><span class="n">glitch_status</span> <span class="o">=</span> <span class="n">glitch_status</span>
+</span><span data-line="1114">
+</span><span data-line="1115">
+<div class="viewcode-block" id="GlitchAcquisitionBuilder">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisitionBuilder">[文档]</a>
+</span><span data-line="1116"><span class="k">class</span><span class="w"> </span><span class="nc">GlitchAcquisitionBuilder</span><span class="p">(</span><span class="n">PowerAcquisitionBuilder</span><span class="p">):</span>
+</span><span data-line="1117"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="1118"><span class="sd">    Extend power acquisition callback construction with glitch scan support.</span>
+</span><span data-line="1119"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="1120">
+<div class="viewcode-block" id="GlitchAcquisitionBuilder.build">
+<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.glitch_acquisition.GlitchAcquisitionBuilder.build">[文档]</a>
+</span><span data-line="1121">    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span data-line="1122"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="1123"><span class="sd">        Build the acquisition object.</span>
+</span><span data-line="1124">
+</span><span data-line="1125"><span class="sd">        :param kwargs: other keyword arguments of PowerAcquisition.</span>
+</span><span data-line="1126"><span class="sd">        :type kwargs: dict</span>
+</span><span data-line="1127"><span class="sd">        :return: Glitch acquisition using the configured callbacks.</span>
+</span><span data-line="1128"><span class="sd">        :rtype: GlitchAcquisition</span>
+</span><span data-line="1129"><span class="sd">        :raises ValueError: If no device has been configured.</span>
+</span><span data-line="1130"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="1131">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="1132">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No cracker&quot;</span><span class="p">)</span>
+</span><span data-line="1133">
+</span><span data-line="1134">        <span class="n">builder_self</span> <span class="o">=</span> <span class="bp">self</span>
+</span><span data-line="1135">
+</span><span data-line="1136">        <span class="k">class</span><span class="w"> </span><span class="nc">AnonymousAcquisition</span><span class="p">(</span><span class="n">GlitchAcquisition</span><span class="p">):</span>
+</span><span data-line="1137">            <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">ana_args</span><span class="p">,</span> <span class="o">**</span><span class="n">ana_kwargs</span><span class="p">):</span>
+</span><span data-line="1138">                <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">ana_args</span><span class="p">,</span> <span class="o">**</span><span class="n">ana_kwargs</span><span class="p">)</span>
+</span><span data-line="1139">
+</span><span data-line="1140">            <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="1141">                <span class="n">builder_self</span><span class="o">.</span><span class="n">_init_function</span><span class="p">()</span>
+</span><span data-line="1142">
+</span><span data-line="1143">            <span class="k">def</span><span class="w"> </span><span class="nf">do</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span><span data-line="1144">                <span class="k">return</span> <span class="n">builder_self</span><span class="o">.</span><span class="n">_do_function</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span><span data-line="1145">
+</span><span data-line="1146">            <span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="1147">                <span class="n">builder_self</span><span class="o">.</span><span class="n">_finish_function</span><span class="p">()</span>
+</span><span data-line="1148">
+</span><span data-line="1149">        <span class="k">return</span> <span class="n">AnonymousAcquisition</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cracker</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</div>
+
+</span></pre></div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>回到顶部</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="../../../_static/documentation_options.js?v=75a09487"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/shibuya.js?v=50760d75"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("True" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll(".mermaid svg");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("True" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+      <script src="../../../_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="latest"
+     data-language="zh_CN" data-root="../../../">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="语言">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">简体中文</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">语言</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="版本">
+      
+      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">版本</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

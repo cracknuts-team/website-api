@@ -1,0 +1,59 @@
+/* Floating controls share the active Shibuya palette. */
+.docs-switcher {
+  position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); right: 18px; z-index: 1100;
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px;
+  max-width: calc(100vw - 24px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--sy-c-text); font-size: 11px; line-height: 1.5;
+}
+.docs-picker { position: relative; }
+.docs-switcher .docs-badge {
+  display: flex; align-items: center; gap: 5px; margin: 0; padding: 5px 9px;
+  border: 1px solid var(--sy-c-border); border-radius: 999px;
+  background: var(--sy-c-background); color: var(--sy-c-text); font: inherit; font-weight: 500;
+  box-shadow: 0 2px 8px #0f172a0d; cursor: pointer;
+  transition: box-shadow .16s ease, border-color .16s ease, color .16s ease;
+}
+.docs-switcher .docs-badge:hover,
+.docs-switcher .docs-badge[aria-expanded="true"] {
+  border-color: #94b8cc; color: var(--sy-c-link); box-shadow: 0 4px 16px #0f172a18;
+}
+.docs-switcher .docs-badge:focus-visible,
+.docs-switcher .docs-option:focus-visible { outline: 2px solid #2980b9; outline-offset: 3px; }
+.docs-badge-version { font-variant-numeric: tabular-nums; }
+.docs-globe, .docs-chevron { flex-shrink: 0; }
+.docs-chevron { transform: rotate(180deg); transition: transform .16s ease; }
+.docs-badge[aria-expanded="true"] .docs-chevron { transform: rotate(0); }
+.docs-popover {
+  position: absolute; right: 0; bottom: calc(100% + 7px); width: 216px;
+  max-width: calc(100vw - 24px);
+  background: var(--sy-c-background); border: 1px solid var(--sy-c-border); border-radius: 9px;
+  box-shadow: 0 12px 36px #0f172a24, 0 2px 6px #0f172a0a; padding: 5px;
+}
+.docs-language-popover { width: 156px; }
+.docs-popover[hidden] { display: none; }
+.docs-options-heading { padding: 6px 8px; color: var(--sy-c-light); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.docs-switcher .docs-options { list-style: none; padding: 0; margin: 0; }
+/* Six 32px rows; only the list scrolls, keeping the heading visible. */
+.docs-switcher #docs-versions {
+  max-height: min(192px, calc(100dvh - 170px)); overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+.docs-switcher .docs-options li { list-style: none; padding: 0; margin: 0; }
+.docs-switcher .docs-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  box-sizing: border-box; min-height: 32px; padding: 6px 8px;
+  border-radius: 5px; color: var(--sy-c-text); text-decoration: none; font-size: 12px; line-height: 20px;
+}
+.docs-option > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs-switcher .docs-option:hover { color: var(--sy-c-link); background: var(--gray-a3); }
+.docs-switcher .docs-option[aria-current="true"] { color: var(--sy-c-link); background: var(--sy-c-surface); font-weight: 600; }
+.docs-option-check { flex-shrink: 0; font-size: 12px; }
+.docs-switcher-status { margin: 6px 8px; color: var(--sy-c-light); font-size: 11px; }
+.docs-switcher-status:empty { display: none; }
+@media (max-width: 768px) {
+  .docs-switcher { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-switcher .docs-badge, .docs-chevron { transition: none; }
+}

@@ -1,0 +1,260 @@
+Firmware Versioning and Hardware Identification
+===============================================
+
+This document defines the canonical naming and versioning rules for firmware
+artifacts, hardware identifiers, and PCB silkscreen text used by CrackNuts.
+The RST file is authoritative. The Markdown counterpart is generated from
+this file and must not be edited independently.
+
+Firmware catalog and file hashes
+--------------------------------
+
+``src/cracknuts/firmware/map.toml`` records the SHA-256 digest of every packaged
+firmware binary. The SDK validates the catalog mappings and digest records,
+then checks each selected local artifact against its recorded digest before
+using it. The device also hashes staged uploads before the SDK switches the
+active symlink. A mismatched file is rejected. The catalog itself requires
+no detached signature or signing key. Keep LF line endings.
+
+After replacing a packaged artifact, update its model mapping if its filename
+changed, then stage the binary and any mapping edits. Install the local hook
+once with ``uv run pre-commit install``. On commit, the hook refreshes the
+SHA-256 table for complete staged firmware changes. If the catalog changes,
+stage the resulting ``map.toml`` and retry the commit. The hook leaves the
+Git index untouched and rejects incomplete or unstaged firmware changes.
+
+Refresh hashes manually with:
+
+.. code-block:: bash
+
+    uv run python scripts/firmware_manifest.py --refresh-hashes
+
+Commit the binaries and updated catalog together. Hash refresh explicitly
+records the current binaries as the expected contents; normal verification
+never replaces mismatched expected hashes. Empty files and Git LFS pointers
+are rejected when refreshing hashes.
+
+Verify the catalog and every referenced file without modifying them with:
+
+.. code-block:: bash
+
+    uv run python scripts/firmware_manifest.py --check
+
+GitHub Actions uses this check for pull requests targeting ``main``, pushes
+to ``main`` and release builds, using the checked-out Git LFS binaries. To
+block direct pushes, configure a repository rule that requires pull requests
+and makes ``Verify firmware manifest`` a required check. Firmware verification
+requires no signing environment or signing secrets.
+
+Goals
+-----
+
+The conventions are designed to make every name:
+
+* readable without consulting build-system metadata;
+* stable across packaging and deployment;
+* compatible with Python and PEP 440 version parsing;
+* explicit about its actual hardware compatibility boundary; and
+* free of redundant CPU and architecture information.
+
+The target Cracker CPU and architecture are fixed. Names such as ``armv7``,
+``unknown-linux`` and ``musleabihf`` must therefore not appear in packaged
+firmware filenames.
+
+General filename rules
+----------------------
+
+All packaged firmware artifacts must:
+
+* use lowercase ASCII characters;
+* use underscores to separate semantic fields;
+* retain dots inside version numbers;
+* use a PEP 440-compatible software version;
+* end in ``.bin``; and
+* include only compatibility information that changes artifact selection.
+
+Do not use ``all`` or ``common`` for artifacts shared by every Cracker model.
+Omitting a model field already means that the component applies to the whole
+Cracker platform.
+
+Software version format
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Stable releases use the normal three-part version:
+
+.. code-block:: text
+
+    0.8.0
+    0.9.0
+
+Pre-releases and development builds use PEP 440 notation:
+
+* ``0.5.6-alpha.3`` becomes ``0.5.6a3``.
+* ``0.1.0-alpha.12`` becomes ``0.1.0a12``.
+* ``0.1.0-alpha.17_tmp5`` becomes ``0.1.0a17.dev5``.
+
+Program artifact names
+----------------------
+
+Programs that support every Cracker model use:
+
+.. code-block:: text
+
+    <component>_<version>.bin
+
+Examples:
+
+.. code-block:: text
+
+    daemon_0.8.0.bin
+    server_0.9.0.bin
+
+A model-specific program inserts its compatibility target before the
+version:
+
+.. code-block:: text
+
+    <component>_<model>_<version>.bin
+
+For example, XVC is currently specific to F1:
+
+.. code-block:: text
+
+    xvc_f1_0.1.0.bin
+
+If a future server build is genuinely F1-specific, its name would be:
+
+.. code-block:: text
+
+    server_f1_1.0.0.bin
+
+Do not add a model merely for visual consistency. The model field is a
+compatibility constraint.
+
+Bitstream artifact names
+------------------------
+
+A bitstream is bound to both a product model and a hardware revision. Its
+canonical form is:
+
+.. code-block:: text
+
+    bitstream_<model>_hw_<hardware-version>_fw_<firmware-version>.bin
+
+The ``hw`` field identifies the PCB hardware revision. The ``fw`` field is
+the PEP 440 bitstream firmware version. Both labels are mandatory because
+the two version numbers have different meanings.
+
+Examples:
+
+.. code-block:: text
+
+    bitstream_f1_hw_0.1_fw_0.1.0a12.bin
+    bitstream_g1_hw_0.1_fw_0.0.0a9.bin
+    bitstream_o1_hw_0.1_fw_0.1.0a6.bin
+    bitstream_s1_hw_2.0_fw_0.1.0a17.bin
+
+Raw bitstreams loaded with ``fpgautil`` must retain the ``.bit.bin`` suffix.
+For example, the packaged G1D alpha.24 raw artifact is
+``bitstream_g1_hw_1.2_fw_0.0.0a24.bit.bin``. The loader uses this suffix to
+distinguish raw artifacts from the older encrypted ``.bin`` format.
+
+Hardware identifiers and PCB silkscreen
+---------------------------------------
+
+Hardware revisions must not be represented by an unexplained letter suffix
+such as ``s1d``. The canonical identifier is:
+
+.. code-block:: text
+
+    <family>_hw_<major>.<minor>
+
+The same identifier should be used consistently in PCB silkscreen text,
+manufacturing records, firmware manifests, diagnostic output, and host-side
+compatibility logic.
+
+The currently confirmed S1 migration is:
+
+* ``s1d`` becomes ``s1_hw_2.0``.
+* ``cracker_s1d_v1.0`` becomes ``s1_hw_2.0``.
+
+Consequently, an S1 hardware 2.0 bitstream should use a name such as:
+
+.. code-block:: text
+
+    bitstream_s1_hw_2.0_fw_0.1.0a17.bin
+
+The letter suffix must not be mechanically converted for other families.
+For example, F1D and G1D require an explicit product decision that maps each
+legacy identifier to a concrete hardware revision.
+
+Firmware manifest rules
+-----------------------
+
+``firmware/map.toml`` is the authoritative compatibility mapping from a
+device-reported hardware identifier to its selected component artifacts.
+
+The manifest must satisfy all of the following:
+
+* every filename referenced by the manifest exists in ``firmware/``;
+* every root-level ``.bin`` file in ``firmware/`` is referenced by at least
+  one hardware entry;
+* every hardware entry selects the current daemon, server and bitstream;
+* model-specific components such as XVC appear only on supported models;
+* values remain simple filename strings rather than objects containing
+  duplicated version fields; and
+* superseded artifacts are removed after all manifest references have moved
+  to their replacements.
+
+Packaged target versions must be derived from the artifact names:
+
+* daemon, server and XVC target versions come from their filenames and are
+  verified on the device using the corresponding ``get_xxx_version()``
+  method;
+* the selected bitstream version comes from the target of
+  ``current.bit.bin``.
+
+``get_firmware_versions()`` is the single public query entry point. It reads
+all components supported by the device model in one SSH snapshot and returns a
+component-to-version mapping. Callers do not need to query daemon, server,
+bitstream, or XVC separately.
+
+Custom upgrade artifacts follow these rules:
+
+* a path with a canonical versioned filename is parsed automatically;
+* a non-standard filename must be supplied as an object containing both
+  ``path`` and ``version``;
+* a missing or invalid explicit version is rejected before installation; and
+* encrypted bitstream content is never inspected to infer its version.
+
+Service resource names
+----------------------
+
+Systemd unit filenames follow systemd conventions and remain:
+
+.. code-block:: text
+
+    daemon.service
+    server.service
+    bitstream.service
+    xvc.service
+
+Packaged helper scripts use underscores:
+
+.. code-block:: text
+
+    bitstream_update.sh
+
+Release checklist
+-----------------
+
+Before publishing a firmware package:
+
+* confirm the compatibility target and hardware revision;
+* rename the artifact using the canonical pattern;
+* validate that the embedded or reported version matches the filename;
+* update every applicable ``map.toml`` entry;
+* confirm that every manifest reference resolves to an existing file;
+* confirm that no unreferenced root-level ``.bin`` files remain;
+* run the upgrade-component tests and build a clean wheel; and
+* inspect the wheel to ensure that no superseded artifact remains.

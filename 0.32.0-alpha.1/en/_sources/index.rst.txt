@@ -1,0 +1,25 @@
+CrackNuts API Documentation
+===========================
+
+CrackNuts provides Python APIs for Cracker device control, waveform capture,
+power acquisition and fault injection. Applications can use the SDK directly,
+in Jupyter, or through the desktop workbench.
+
+Start with the Cracker API guide for connection, errors and configuration
+ownership, then choose the model matching your hardware. Use the acquisition
+reference for task lifecycle, host read windows and dataset storage. Method
+signatures and detailed contracts below are resolved from this SDK's source
+by Sphinx autodoc.
+
+.. toctree::
+   :maxdepth: 2
+
+   cracker
+   cracker_manager
+   firmware_versioning
+   acquisition
+   cracker_s1
+   cracker_g1
+   cracker_o1
+   cracker_f1
+   ipc_video

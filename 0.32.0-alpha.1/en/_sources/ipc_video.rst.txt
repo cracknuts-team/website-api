@@ -1,0 +1,288 @@
+IPC Camera RTSP Browser Preview
+===============================
+
+Overview
+--------
+
+``cracknuts.ipc_video`` uses `go2rtc <https://github.com/AlexxIT/go2rtc>`_
+to play IPC camera RTSP streams in a browser. CrackNuts handles:
+
+* Generating vendor-specific RTSP URLs.
+* Creating temporary configuration for each preview session.
+* Starting and stopping go2rtc.
+* Providing the player URL for command-line and Jupyter use.
+
+go2rtc handles media reception, keyframes, timestamps, browser capability
+negotiation, and Media Source Extensions (MSE) playback:
+
+.. code-block:: text
+
+   Camera RTSP stream
+       | H.264/H.265 and audio
+       v
+   go2rtc
+       | WebSocket + MSE/fMP4
+       v
+   Native browser video
+
+By default, video is remuxed without decoding or re-encoding. This avoids the
+CPU overhead of per-frame JPEG conversion, repeated Notebook image updates,
+or software transcoding. go2rtc handles clients joining a live stream at a
+keyframe and recovering after a disconnection.
+
+CrackNuts does not maintain a custom FFmpeg/fMP4 browser player or provide a
+hidden FFmpeg fallback backend.
+
+Install go2rtc
+--------------
+
+go2rtc is a standalone executable, not a Python or pip package. Download the
+appropriate build for your operating system and CPU architecture from its
+`official releases <https://github.com/AlexxIT/go2rtc/releases>`_.
+
+Windows
+~~~~~~~
+
+For 64-bit Windows, use ``go2rtc_win64.zip``:
+
+#. Extract ``go2rtc.exe``.
+#. Add its directory to ``PATH``, or pass its full path with ``--go2rtc``.
+#. Verify the installation with the following command.
+
+.. code-block:: powershell
+
+   go2rtc -version
+
+Linux
+~~~~~
+
+Download the build for your CPU architecture and make it executable:
+
+.. code-block:: bash
+
+   chmod +x go2rtc_linux_amd64
+   ./go2rtc_linux_amd64 -version
+
+macOS
+~~~~~
+
+Download the macOS build matching your CPU architecture, make it executable,
+and either add it to ``PATH`` or supply its full path with ``--go2rtc``.
+
+If go2rtc cannot be found, the CLI displays platform-specific download,
+executable-permission, and ``--go2rtc`` instructions before exiting with an
+ordinary error message rather than a Python traceback. It also reports a
+missing explicit path, missing executable permission on Linux/macOS, or an
+executable that does not match the operating system or CPU architecture.
+
+.. note::
+
+   FFmpeg and FFprobe are not dependencies of this preview feature. Npcap and
+   ``wpcap.dll`` are not video preview dependencies either; Npcap is used only
+   for the Vatilon layer-2 discovery and network configuration protocol.
+
+Command-line usage
+------------------
+
+Vatilon cameras
+~~~~~~~~~~~~~~~
+
+.. code-block:: powershell
+
+   uv run python -m cracknuts preview-ipc 192.168.0.198 `
+     --protocol vatilon-hsnp-sadp-l2 `
+     --stream 0 `
+     --go2rtc D:\tools\go2rtc.exe
+
+Vatilon RTSP URL templates:
+
+.. code-block:: text
+
+   Main stream: rtsp://IP:554/live/ch00_0
+   Substream:   rtsp://IP:554/live/ch00_1
+
+Xiongmai cameras
+~~~~~~~~~~~~~~~~
+
+.. code-block:: powershell
+
+   $env:CRACKNUTS_IPC_PASSWORD = "camera-password"
+   uv run python -m cracknuts preview-ipc 192.168.0.199 `
+     --protocol xiongmai-dvrip-udp `
+     --stream 0 `
+     --go2rtc D:\tools\go2rtc.exe
+
+Xiongmai RTSP URL template:
+
+.. code-block:: text
+
+   rtsp://IP:554/user=admin&password=PASSWORD&channel=1&stream=0.sdp?real_stream
+
+No password environment variable is needed for a camera with an empty password.
+Using an environment variable avoids including the password in the invocation
+of the preview command. CrackNuts writes the complete RTSP URL into a temporary
+go2rtc configuration and removes that directory when the preview closes. The
+go2rtc subprocess command line contains only the configuration file path.
+
+Common options
+~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 18 58
+
+   * - Option
+     - Default
+     - Description
+   * - ``--rtsp-port``
+     - ``554``
+     - Camera RTSP port.
+   * - ``--channel``
+     - ``1``
+     - One-based camera channel number.
+   * - ``--stream``
+     - ``0``
+     - ``0`` selects the main stream; ``1`` selects the substream.
+   * - ``--username``
+     - ``admin``
+     - RTSP username.
+   * - ``--password``
+     - Empty
+     - RTSP password; also accepts ``CRACKNUTS_IPC_PASSWORD``.
+   * - ``--host``
+     - ``127.0.0.1``
+     - go2rtc HTTP API bind address; only loopback addresses are allowed.
+   * - ``--port``
+     - ``8766``
+     - Player port; use ``0`` to select an available port automatically.
+   * - ``--timeout``
+     - ``8``
+     - Seconds to wait for the go2rtc HTTP API to start.
+   * - ``--go2rtc``
+     - ``PATH`` lookup
+     - Explicit path to the go2rtc executable.
+   * - ``--no-open``
+     - Disabled
+     - Print the URL without opening a browser automatically.
+
+The command opens the official go2rtc ``stream.html`` player with ``mode=mse``.
+Press ``Ctrl+C`` to stop go2rtc and remove the temporary configuration.
+
+Python and Jupyter usage
+------------------------
+
+.. code-block:: python
+
+   from cracknuts import start_ipc_video_server
+
+   viewer = start_ipc_video_server(
+       protocol="vatilon-hsnp-sadp-l2",
+       ip="192.168.0.198",
+       stream=0,
+       go2rtc_path=r"D:\tools\go2rtc.exe",
+   )
+   viewer
+
+In Jupyter, place ``viewer`` at the end of a cell to display the official go2rtc
+player in an ``iframe``. Video is not converted to individual images, and the
+cell does not need repeated refreshes.
+
+Release the subprocess and temporary configuration when finished:
+
+.. code-block:: python
+
+   viewer.close()
+
+A context manager is also supported:
+
+.. code-block:: python
+
+   from cracknuts import start_ipc_video_server
+
+   with start_ipc_video_server(
+       protocol="vatilon-hsnp-sadp-l2",
+       ip="192.168.0.198",
+       go2rtc_path=r"D:\tools\go2rtc.exe",
+   ) as viewer:
+       print(viewer.url)
+       input("Press Enter to stop the preview")
+
+If the complete RTSP URL is already known, bypass the vendor-specific template:
+
+.. code-block:: python
+
+   viewer = start_ipc_video_server(
+       rtsp_url="rtsp://admin:password@192.168.0.198:554/live/ch00_0",
+       go2rtc_path=r"D:\tools\go2rtc.exe",
+       port=0,
+   )
+
+Headless use, remote hosts, and access boundaries
+-------------------------------------------------
+
+A terminal-only session starts go2rtc and prints the player URL; it does not
+attempt to render video in the terminal. The service accepts only
+``localhost``, ``127.0.0.1``, or ``::1`` as its bind address so the unauthenticated
+go2rtc management API is not exposed to the local network.
+
+For a remote Linux or headless host, use SSH port forwarding:
+
+.. code-block:: bash
+
+   # On the remote host:
+   uv run python -m cracknuts preview-ipc 192.168.0.198 \
+     --protocol vatilon-hsnp-sadp-l2 \
+     --go2rtc /opt/go2rtc \
+     --no-open
+
+   # On your local computer:
+   ssh -L 8766:127.0.0.1:8766 user@remote-host
+
+Open the full ``http://127.0.0.1:8766/stream.html?...`` URL printed by the remote
+command in your local browser.
+
+.. warning::
+
+   Do not start a second go2rtc instance on the same port. A port conflict
+   causes the preview to fail with a go2rtc startup error. Use ``--port 0`` to
+   select an available port automatically when a fixed port is not required.
+
+Troubleshooting
+---------------
+
+go2rtc cannot be found
+~~~~~~~~~~~~~~~~~~~~~~
+
+Confirm that ``go2rtc -version`` works, or specify the full path:
+
+.. code-block:: powershell
+
+   --go2rtc D:\full\path\to\go2rtc.exe
+
+The page opens but no video appears
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Open the complete URL printed by the command and check that its query includes:
+
+.. code-block:: text
+
+   src=cracknuts-ipc&mode=mse
+
+Then check that the camera accepts another RTSP client, that its IP address is
+still correct, and that other management software has not exhausted its RTSP
+session capacity.
+
+The browser does not support H.265
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+go2rtc detects browser codec support, but it cannot make a browser without an
+HEVC decoder play H.265 directly. Prefer an H.264 camera substream when
+available. Otherwise, additional transcoding is required; this feature does not
+transcode by default.
+
+An old player page opens
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Close the old player tab and use the URL printed by the current command. Each
+``start_ipc_video_server()`` instance owns a separate temporary configuration and
+go2rtc process. Its old URL stops working when the viewer closes.
