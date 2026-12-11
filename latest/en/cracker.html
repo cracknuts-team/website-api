@@ -59,7 +59,7 @@ data-aria-dark="Switch to auto color mode">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Cracker API guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Firmware Versioning and Hardware Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Device firmware checks and upgrades</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -117,10 +117,8 @@ data-aria-dark="Switch to auto color mode">
 <h1>Cracker API guide<a class="headerlink" href="#cracker-api-guide" title="Link to this heading">#</a></h1>
 <p>Use the concrete class matching the physical device: <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code>,
 <code class="docutils literal notranslate"><span class="pre">CrackerG1</span></code>, <code class="docutils literal notranslate"><span class="pre">CrackerO1</span></code> or <code class="docutils literal notranslate"><span class="pre">CrackerF1</span></code> from <code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code>.
-Feature components implement reusable operations; the concrete class exposes
-those operations through its public methods and coordinates model-specific
-configuration and target power lifecycles. Private component attributes are
-implementation details, not application entry points.</p>
+Use the methods documented for that class to configure the device, control
+target power and capture waveforms.</p>
 <p>Start with the appropriate model page for method signatures, units, accepted
 values, return types and error conditions. APIs sharing a name can have
 model-specific constraints. Hardware wiring and electrical limits must also
@@ -132,7 +130,7 @@ connection. <code class="docutils literal notranslate"><span class="pre">connect
 installation is an explicit <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> operation. Check
 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code> because an unsuccessful firmware check or Server
 connection can leave the instance disconnected without raising. See
-<a class="reference internal" href="firmware_versioning.html"><span class="doc">Firmware Versioning and Hardware Identification</span></a> for check results, repair and custom artifacts.</p>
+<a class="reference internal" href="firmware_versioning.html"><span class="doc">Device firmware checks and upgrades</span></a> for check results, repair and custom artifacts.</p>
 <p>An instance represents one physical device throughout its lifetime. A local
 <code class="docutils literal notranslate"><span class="pre">set_address()</span></code> is appropriate when that device’s IP changes. Use a new
 instance to control a different physical device. Changing the physical network
@@ -140,8 +138,7 @@ configuration is a separate MAC-addressed operation; see <a class="reference int
 </section>
 <section id="results-and-errors">
 <h2>Results and errors<a class="headerlink" href="#results-and-errors" title="Link to this heading">#</a></h2>
-<p>The former general <code class="docutils literal notranslate"><span class="pre">(status_code,</span> <span class="pre">data)</span></code> convention no longer applies.
-Public command methods return a payload directly or <code class="docutils literal notranslate"><span class="pre">None</span></code> after an
+<p>Public command methods return a payload directly or <code class="docutils literal notranslate"><span class="pre">None</span></code> after an
 acknowledged write. For example, <code class="docutils literal notranslate"><span class="pre">uart_receive()</span></code> returns bytes or <code class="docutils literal notranslate"><span class="pre">None</span></code>
 as documented; do not unpack a protocol status from it. CAN operations have
 method-specific return types; consult their individual entries.</p>
@@ -158,7 +155,7 @@ through <code class="docutils literal notranslate"><span class="pre">None</span>
 <section id="configuration-ownership">
 <h2>Configuration ownership<a class="headerlink" href="#configuration-ownership" title="Link to this heading">#</a></h2>
 <p>Configurations are nested dataclasses grouped by function. For S1, for example,
-<code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> replaces old flat configuration access.
+<code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> selects the oscilloscope record length.
 <code class="docutils literal notranslate"><span class="pre">get_default_config()</span></code> creates an independent request; defaults are not proof
 of device state. <code class="docutils literal notranslate"><span class="pre">get_current_config()</span></code> reads hardware and builds a detached
 snapshot. Unknown settings remain <code class="docutils literal notranslate"><span class="pre">None</span></code>. Editing either object is local
@@ -177,8 +174,7 @@ before deciding how to recover. JSON loading also applies a request, rather
 than updating an authoritative local device cache. All four device models accept only nested
 JSON configuration; flat fields and host channel flags are rejected.</p>
 <p><code class="docutils literal notranslate"><span class="pre">capture_config</span></code> is a separate host preference. Its <code class="docutils literal notranslate"><span class="pre">channels</span></code> tuple selects
-analog channels to fetch and defaults to channel 1. The analog/channel enable
-and disable methods modify that selection. It is not serialized as device
+analog channels to fetch and defaults to channel 1. The channel enable and disable methods modify that selection. It is not serialized as device
 configuration. Hardware record length, host read window and channel selection
 are three separate choices; see <a class="reference internal" href="acquisition.html"><span class="doc">Acquisition API</span></a>.</p>
 </section>
@@ -1126,9 +1122,9 @@ Names are case insensitive.</p></li>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_events.</span></span><span class="sig-name descname"><span class="pre">ConfigChange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_events.html#ConfigChange"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
 <p>A detached patch using the model’s configuration structure.</p>
-<p>S1 uses nested function dictionaries and separate host capture notifications.
-Models pending migration retain their existing flat fields.
-<code class="docutils literal notranslate"><span class="pre">changed</span></code> contains acknowledged settings (or legacy host-managed settings);
+<p>All device models group fields by function, matching their configuration
+dataclasses. Host capture preferences have separate notifications.
+<code class="docutils literal notranslate"><span class="pre">changed</span></code> contains acknowledged settings;
 it does not imply hardware readback. <code class="docutils literal notranslate"><span class="pre">refreshed</span></code> carries a model readback,
 including unknown fields. <code class="docutils literal notranslate"><span class="pre">invalidated</span></code> has no values.</p>
 <dl class="field-list simple">
@@ -1397,7 +1393,7 @@ map to CrackerNutTimeoutError without changing the raw response status.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=d76ff2d9"></script>
+      <script src="_static/documentation_options.js?v=e09778b3"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -1432,7 +1428,7 @@ map to CrackerNutTimeoutError without changing the raw response status.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

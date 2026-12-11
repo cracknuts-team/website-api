@@ -59,7 +59,7 @@ data-aria-dark="Switch to auto color mode">
         <div class="globaltoc" data-expand-depth="0"><ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../cracker.html">Cracker API guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../firmware_versioning.html">Firmware Versioning and Hardware Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware_versioning.html">Device firmware checks and upgrades</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../acquisition.html">Acquisition API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../cracker_g1.html">CrackerG1 API</a></li>
@@ -584,9 +584,9 @@ data-aria-dark="Switch to auto color mode">
 <a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.get_status">[docs]</a>
 </span><span data-line="458">    <span class="k">def</span><span class="w"> </span><span class="nf">get_status</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="459"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="460"><span class="sd">        Read the compatible task mode; zero is published after cleanup.</span>
+</span><span data-line="460"><span class="sd">        Read the current task mode; zero is published after cleanup.</span>
 </span><span data-line="461">
-</span><span data-line="462"><span class="sd">        :return: Current legacy status value.</span>
+</span><span data-line="462"><span class="sd">        :return: Task mode code; zero means stopped and negative values mean paused.</span>
 </span><span data-line="463"><span class="sd">        :rtype: int</span>
 </span><span data-line="464"><span class="sd">        &quot;&quot;&quot;</span>
 </span><span data-line="465">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_status</span></div>
@@ -1315,16 +1315,13 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1163"><span class="sd">        &quot;&quot;&quot;</span>
 </span><span data-line="1164">        <span class="bp">self</span><span class="o">.</span><span class="n">_status_event</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_status</span><span class="p">)</span>
 </span><span data-line="1165">
-<div class="viewcode-block" id="PowerAcquisition.connect_scrat">
-<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.connect_scrat">[docs]</a>
 </span><span data-line="1166">    <span class="k">def</span><span class="w"> </span><span class="nf">connect_scrat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1167"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span data-line="1168"><span class="sd">        Connect to scrat device.</span>
 </span><span data-line="1169"><span class="sd">        :return: None.</span>
 </span><span data-line="1170"><span class="sd">        :rtype: None</span>
 </span><span data-line="1171"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="1172">        <span class="o">...</span></div>
-
+</span><span data-line="1172">        <span class="o">...</span>
 </span><span data-line="1173">
 <div class="viewcode-block" id="PowerAcquisition.connect_cracker">
 <a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.connect_cracker">[docs]</a>
@@ -1337,8 +1334,6 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1180">        <span class="bp">self</span><span class="o">.</span><span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span></div>
 
 </span><span data-line="1181">
-<div class="viewcode-block" id="PowerAcquisition.connect_net">
-<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.connect_net">[docs]</a>
 </span><span data-line="1182">    <span class="k">def</span><span class="w"> </span><span class="nf">connect_net</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1183"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span data-line="1184"><span class="sd">        Provide a legacy lifecycle extension point; default implementation does nothing.</span>
@@ -1346,11 +1341,8 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1186"><span class="sd">        :return: None.</span>
 </span><span data-line="1187"><span class="sd">        :rtype: None</span>
 </span><span data-line="1188"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="1189">        <span class="o">...</span></div>
-
+</span><span data-line="1189">        <span class="o">...</span>
 </span><span data-line="1190">
-<div class="viewcode-block" id="PowerAcquisition.config_scrat">
-<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.config_scrat">[docs]</a>
 </span><span data-line="1191">    <span class="k">def</span><span class="w"> </span><span class="nf">config_scrat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1192"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span data-line="1193"><span class="sd">        Provide a legacy lifecycle extension point; default implementation does nothing.</span>
@@ -1358,11 +1350,8 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1195"><span class="sd">        :return: None.</span>
 </span><span data-line="1196"><span class="sd">        :rtype: None</span>
 </span><span data-line="1197"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="1198">        <span class="o">...</span></div>
-
+</span><span data-line="1198">        <span class="o">...</span>
 </span><span data-line="1199">
-<div class="viewcode-block" id="PowerAcquisition.config_cracker">
-<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.config_cracker">[docs]</a>
 </span><span data-line="1200">    <span class="k">def</span><span class="w"> </span><span class="nf">config_cracker</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1201"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span data-line="1202"><span class="sd">        Provide a legacy lifecycle extension point; default implementation does nothing.</span>
@@ -1370,14 +1359,13 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1204"><span class="sd">        :return: None.</span>
 </span><span data-line="1205"><span class="sd">        :rtype: None</span>
 </span><span data-line="1206"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="1207">        <span class="o">...</span></div>
-
+</span><span data-line="1207">        <span class="o">...</span>
 </span><span data-line="1208">
 <div class="viewcode-block" id="PowerAcquisition.pre_init">
 <a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.pre_init">[docs]</a>
 </span><span data-line="1209">    <span class="k">def</span><span class="w"> </span><span class="nf">pre_init</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1210"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="1211"><span class="sd">        Provide a legacy lifecycle extension point; default implementation does nothing.</span>
+</span><span data-line="1211"><span class="sd">        Prepare experiment resources before init; the default performs no action.</span>
 </span><span data-line="1212">
 </span><span data-line="1213"><span class="sd">        :return: None.</span>
 </span><span data-line="1214"><span class="sd">        :rtype: None</span>
@@ -1406,8 +1394,6 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1233"><span class="sd">        &quot;&quot;&quot;</span>
 </span><span data-line="1234">        <span class="o">...</span>
 </span><span data-line="1235">
-<div class="viewcode-block" id="PowerAcquisition.transfer">
-<a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.transfer">[docs]</a>
 </span><span data-line="1236">    <span class="k">def</span><span class="w"> </span><span class="nf">transfer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span data-line="1237"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 </span><span data-line="1238"><span class="sd">        Provide a legacy lifecycle extension point; default implementation does nothing.</span>
@@ -1415,8 +1401,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1240"><span class="sd">        :return: None.</span>
 </span><span data-line="1241"><span class="sd">        :rtype: None</span>
 </span><span data-line="1242"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="1243">        <span class="o">...</span></div>
-
+</span><span data-line="1243">        <span class="o">...</span>
 </span><span data-line="1244">
 <div class="viewcode-block" id="PowerAcquisition.pre_do">
 <a class="viewcode-back" href="../../../acquisition.html#cracknuts.acquisition.power_acquisition.PowerAcquisition.pre_do">[docs]</a>
@@ -1807,7 +1792,7 @@ data-aria-dark="Switch to auto color mode">
   </div>
 </footer>
 
-      <script src="../../../_static/documentation_options.js?v=d76ff2d9"></script>
+      <script src="../../../_static/documentation_options.js?v=e09778b3"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/shibuya.js?v=50760d75"></script>
@@ -2278,7 +2263,7 @@ window.runMermaid = runMermaid;</script>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

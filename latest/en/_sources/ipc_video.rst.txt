@@ -30,9 +30,6 @@ CPU overhead of per-frame JPEG conversion, repeated Notebook image updates,
 or software transcoding. go2rtc handles clients joining a live stream at a
 keyframe and recovering after a disconnection.
 
-CrackNuts does not maintain a custom FFmpeg/fMP4 browser player or provide a
-hidden FFmpeg fallback backend.
-
 Install go2rtc
 --------------
 
@@ -89,7 +86,7 @@ Vatilon cameras
 
 .. code-block:: powershell
 
-   uv run python -m cracknuts preview-ipc 192.168.0.198 `
+   cracknuts preview-ipc 192.168.0.198 `
      --protocol vatilon-hsnp-sadp-l2 `
      --stream 0 `
      --go2rtc D:\tools\go2rtc.exe
@@ -107,7 +104,7 @@ Xiongmai cameras
 .. code-block:: powershell
 
    $env:CRACKNUTS_IPC_PASSWORD = "camera-password"
-   uv run python -m cracknuts preview-ipc 192.168.0.199 `
+   cracknuts preview-ipc 192.168.0.199 `
      --protocol xiongmai-dvrip-udp `
      --stream 0 `
      --go2rtc D:\tools\go2rtc.exe
@@ -230,7 +227,7 @@ For a remote Linux or headless host, use SSH port forwarding:
 .. code-block:: bash
 
    # On the remote host:
-   uv run python -m cracknuts preview-ipc 192.168.0.198 \
+   cracknuts preview-ipc 192.168.0.198 \
      --protocol vatilon-hsnp-sadp-l2 \
      --go2rtc /opt/go2rtc \
      --no-open

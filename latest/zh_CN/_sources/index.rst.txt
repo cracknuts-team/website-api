@@ -7,9 +7,8 @@ in Jupyter, or through the desktop workbench.
 
 Start with the Cracker API guide for connection, errors and configuration
 ownership, then choose the model matching your hardware. Use the acquisition
-reference for task lifecycle, host read windows and dataset storage. Method
-signatures and detailed contracts below are resolved from this SDK's source
-by Sphinx autodoc.
+reference for task lifecycle, host read windows and dataset storage. Each
+model reference lists supported methods, parameters, return values and errors.
 
 .. toctree::
    :maxdepth: 2

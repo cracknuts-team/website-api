@@ -59,8 +59,8 @@ array rows; unwritten chunks do not occupy waveform storage.
 The writer chooses a batch size using all channels and fixed-length byte fields,
 targeting at most 8 MiB of input buffers. A larger single record is written as
 its own batch. Waveforms are copied into writer-owned memory, so a producer can
-reuse its input arrays after append returns. No experimental Zarr pipeline is
-required. Additional compression and storage working memory is outside this
+reuse its input arrays after append returns. Additional compression and
+storage working memory is outside this
 input-buffer budget.
 
 Valid captured records and committed records have different meanings:
@@ -126,6 +126,7 @@ Public API
 .. autoclass:: cracknuts.acquisition.power_acquisition.PowerAcquisition
     :members:
     :inherited-members:
+    :exclude-members: connect_scrat, connect_net, config_scrat, config_cracker, transfer, file_path
 
 .. autoclass:: cracknuts.acquisition.power_acquisition.PowerAcquisitionBuilder
     :members:
@@ -133,6 +134,7 @@ Public API
 .. autoclass:: cracknuts.acquisition.glitch_acquisition.GlitchAcquisition
     :members:
     :inherited-members:
+    :exclude-members: connect_scrat, connect_net, config_scrat, config_cracker, transfer, file_path
 
 .. autoclass:: cracknuts.acquisition.glitch_acquisition.GlitchAcquisitionBuilder
     :members:

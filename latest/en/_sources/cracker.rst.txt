@@ -3,10 +3,8 @@ Cracker API guide
 
 Use the concrete class matching the physical device: ``CrackerS1``,
 ``CrackerG1``, ``CrackerO1`` or ``CrackerF1`` from ``cracknuts.cracker``.
-Feature components implement reusable operations; the concrete class exposes
-those operations through its public methods and coordinates model-specific
-configuration and target power lifecycles. Private component attributes are
-implementation details, not application entry points.
+Use the methods documented for that class to configure the device, control
+target power and capture waveforms.
 
 Start with the appropriate model page for method signatures, units, accepted
 values, return types and error conditions. APIs sharing a name can have
@@ -31,7 +29,6 @@ configuration is a separate MAC-addressed operation; see :doc:`cracker_manager`.
 Results and errors
 ------------------
 
-The former general ``(status_code, data)`` convention no longer applies.
 Public command methods return a payload directly or ``None`` after an
 acknowledged write. For example, ``uart_receive()`` returns bytes or ``None``
 as documented; do not unpack a protocol status from it. CAN operations have
@@ -51,7 +48,7 @@ Configuration ownership
 -----------------------
 
 Configurations are nested dataclasses grouped by function. For S1, for example,
-``request.osc.sample_length`` replaces old flat configuration access.
+``request.osc.sample_length`` selects the oscilloscope record length.
 ``get_default_config()`` creates an independent request; defaults are not proof
 of device state. ``get_current_config()`` reads hardware and builds a detached
 snapshot. Unknown settings remain ``None``. Editing either object is local
@@ -73,8 +70,7 @@ than updating an authoritative local device cache. All four device models accept
 JSON configuration; flat fields and host channel flags are rejected.
 
 ``capture_config`` is a separate host preference. Its ``channels`` tuple selects
-analog channels to fetch and defaults to channel 1. The analog/channel enable
-and disable methods modify that selection. It is not serialized as device
+analog channels to fetch and defaults to channel 1. The channel enable and disable methods modify that selection. It is not serialized as device
 configuration. Hardware record length, host read window and channel selection
 are three separate choices; see :doc:`acquisition`.
 

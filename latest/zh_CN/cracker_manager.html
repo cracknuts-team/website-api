@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-accent-color="violet" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cracker 网络发现与配置 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="固件版本与硬件标识" href="firmware_versioning.html" /><link rel="prev" title="Cracker API 使用指南" href="cracker.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cracker 网络发现与配置 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="设备固件检查与升级" href="firmware_versioning.html" /><link rel="prev" title="Cracker API 使用指南" href="cracker.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"light");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
@@ -59,7 +59,7 @@ data-aria-dark="切换到自动模式">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Cracker 网络发现与配置</a></li>
-<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">固件版本与硬件标识</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -160,19 +160,19 @@ data-aria-dark="切换到自动模式">
 </section>
 <section id="command-line-usage">
 <h2>命令行用法<a class="headerlink" href="#command-line-usage" title="Link to this heading">#</a></h2>
-<p>在 CrackNuts 源码仓库中运行时，命令前加 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code>。安装后也可直接运行 <code class="docutils literal notranslate"><span class="pre">cracknuts</span></code> 命令。</p>
+<p>安装 CrackNuts 后，在终端运行 <code class="docutils literal notranslate"><span class="pre">cracknuts</span></code>。以下示例演示设备发现和网络地址配置。</p>
 <section id="discover-devices">
 <h3>发现设备<a class="headerlink" href="#discover-devices" title="Link to this heading">#</a></h3>
 <p>执行一次发现扫描：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>discover
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>discover
 </span></pre></div>
 </div>
 <p>以 JSON 形式请求完整响应：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>discover<span class="w"> </span>--json-output
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>discover<span class="w"> </span>--json-output
 </span></pre></div>
 </div>
 <p>必要时指定定向广播地址：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>discover<span class="w"> </span>--broadcast<span class="w"> </span><span class="m">192</span>.168.1.255
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>discover<span class="w"> </span>--broadcast<span class="w"> </span><span class="m">192</span>.168.1.255
 </span></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">--scan-interval</span></code>、<code class="docutils literal notranslate"><span class="pre">--offline-grace</span></code>、<code class="docutils literal notranslate"><span class="pre">--timeout</span></code> 参数用于与管理器配置保持一致。当前 <code class="docutils literal notranslate"><span class="pre">discover</span></code> 命令只扫描一次，这些参数不会使其变成持续监控。</p>
@@ -180,13 +180,13 @@ data-aria-dark="切换到自动模式">
 <section id="set-a-static-ipv4-address">
 <h3>设置静态 IPv4 地址<a class="headerlink" href="#set-a-static-ipv4-address" title="Link to this heading">#</a></h3>
 <p>通过 MAC 地址选择设备：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="se">\</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="se">\</span>
 </span><span data-line="2"><span class="w">    </span>--mask<span class="w"> </span><span class="m">255</span>.255.255.0<span class="w"> </span><span class="se">\</span>
 </span><span data-line="3"><span class="w">    </span>--gateway<span class="w"> </span><span class="m">192</span>.168.1.1
 </span></pre></div>
 </div>
 <p>子网掩码也可使用前缀长度：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span>--mask<span class="w"> </span><span class="m">24</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span>--mask<span class="w"> </span><span class="m">24</span>
 </span></pre></div>
 </div>
 <p>省略 <code class="docutils literal notranslate"><span class="pre">--mask</span></code> 时，主机使用 <code class="docutils literal notranslate"><span class="pre">/24</span></code>；省略 <code class="docutils literal notranslate"><span class="pre">--gateway</span></code> 时，不配置默认网关。</p>
@@ -203,7 +203,7 @@ data-aria-dark="切换到自动模式">
 <section id="enable-dhcp">
 <h3>启用 DHCP<a class="headerlink" href="#enable-dhcp" title="Link to this heading">#</a></h3>
 <p>使用 <code class="docutils literal notranslate"><span class="pre">dhcp</span></code> 代替新 IP 地址：</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>dhcp
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">$ </span>cracknuts<span class="w"> </span>set-ip<span class="w"> </span>AA:BB:CC:DD:EE:FF<span class="w"> </span>dhcp
 </span></pre></div>
 </div>
 <p>若没有 DHCP 服务器，设备最终可能使用 <code class="docutils literal notranslate"><span class="pre">169.254.0.0/16</span></code> 链路本地地址。</p>
@@ -562,7 +562,7 @@ data-aria-dark="切换到自动模式">
     <a href="firmware_versioning.html">
       <div class="page-info">
         <span>下一章</span>
-        <div class="title">固件版本与硬件标识</div>
+        <div class="title">设备固件检查与升级</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>
@@ -588,7 +588,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=75a09487"></script>
+      <script src="_static/documentation_options.js?v=42ead0a9"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -624,7 +624,7 @@ data-aria-dark="切换到自动模式">
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

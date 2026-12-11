@@ -35,9 +35,8 @@ address, such as ``192.168.1.255``.
 Command-line usage
 ------------------
 
-When working in the CrackNuts source tree, prefix commands with
-``uv run``. After installing the package, the same commands can be run
-directly with ``cracknuts``.
+After installing CrackNuts, run ``cracknuts`` in your terminal. The following
+examples discover devices and configure their network addresses.
 
 Discover devices
 ~~~~~~~~~~~~~~~~
@@ -46,19 +45,19 @@ Run a one-shot discovery scan:
 
 .. code-block:: console
 
-   $ uv run cracknuts discover
+   $ cracknuts discover
 
 Request the complete response as JSON:
 
 .. code-block:: console
 
-   $ uv run cracknuts discover --json-output
+   $ cracknuts discover --json-output
 
 Specify a directed broadcast address when necessary:
 
 .. code-block:: console
 
-   $ uv run cracknuts discover --broadcast 192.168.1.255
+   $ cracknuts discover --broadcast 192.168.1.255
 
 The ``--scan-interval``, ``--offline-grace``, and ``--timeout`` options are
 accepted for consistency with manager configuration. The current
@@ -72,7 +71,7 @@ Select the device by MAC address:
 
 .. code-block:: console
 
-   $ uv run cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 \
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 \
        --mask 255.255.255.0 \
        --gateway 192.168.1.1
 
@@ -80,7 +79,7 @@ The subnet mask may also be a prefix length:
 
 .. code-block:: console
 
-   $ uv run cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 --mask 24
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 --mask 24
 
 If ``--mask`` is omitted, the host uses ``/24``. If ``--gateway`` is
 omitted, no default gateway is configured.
@@ -104,7 +103,7 @@ Use ``dhcp`` in place of the new IP address:
 
 .. code-block:: console
 
-   $ uv run cracknuts set-ip AA:BB:CC:DD:EE:FF dhcp
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF dhcp
 
 If no DHCP server is available, the device may eventually use a
 ``169.254.0.0/16`` link-local address.

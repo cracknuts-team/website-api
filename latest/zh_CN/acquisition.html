@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-accent-color="violet" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>采集 API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="固件版本与硬件标识" href="firmware_versioning.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>采集 API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="设备固件检查与升级" href="firmware_versioning.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"light");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
@@ -59,7 +59,7 @@ data-aria-dark="切换到自动模式">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
-<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">固件版本与硬件标识</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -80,7 +80,7 @@ data-aria-dark="切换到自动模式">
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
 <li><a class="reference internal" href="#connection-ownership-and-execution">&#36830;&#25509;&#25152;&#26377;&#26435;&#19982;&#25191;&#34892;&#26041;&#24335;</a></li>
 <li><a class="reference internal" href="#experiment-hooks-and-capture-order">&#23454;&#39564;&#38057;&#23376;&#19982;&#37319;&#38598;&#39034;&#24207;</a></li>
-<li><a class="reference internal" href="#batch-storage-and-saved-record-counts">Batch storage and saved-record counts</a></li>
+<li><a class="reference internal" href="#batch-storage-and-saved-record-counts">&#25209;&#37327;&#23384;&#20648;&#19982;&#24050;&#20445;&#23384;&#35760;&#24405;&#25968;</a></li>
 <li><a class="reference internal" href="#waveform-read-window-and-output-paths">&#27874;&#24418;&#35835;&#21462;&#31383;&#21475;&#19982;&#36755;&#20986;&#36335;&#24452;</a></li>
 <li><a class="reference internal" href="#public-api">&#20844;&#20849; API</a></li>
 </ul>
@@ -128,36 +128,11 @@ data-aria-dark="切换到自动模式">
 <p>每次尝试依次准备实验、布防设备、执行目标操作、等待触发并读取所选通道的波形。示波器观察还支持直接强制触发分支。只有通过校验的当前采集结果才能更新最新波形快照。尝试次数、有效波形数和已提交记录数彼此独立；失败的尝试不算已保存轨迹。即使初始化未完成或采集失败，也会尝试收尾。清理失败可能在磁盘留下数据，需要检查。</p>
 </section>
 <section id="batch-storage-and-saved-record-counts">
-<h2>Batch storage and saved-record counts<a class="headerlink" href="#batch-storage-and-saved-record-counts" title="Link to this heading">#</a></h2>
-<p>Persistent power acquisition writes Zarr format 3 with bounded buffering and
-sharding. Each curve remains one logical chunk (very long waveforms are split
-at the sample limit). Up to 64 records share one shard, reducing small files
-and amortizing metadata updates. The planned record count preallocates sparse
-array rows; unwritten chunks do not occupy waveform storage.</p>
-<p>The writer chooses a batch size using all channels and fixed-length byte fields,
-targeting at most 8 MiB of input buffers. A larger single record is written as
-its own batch. Waveforms are copied into writer-owned memory, so a producer can
-reuse its input arrays after append returns. No experimental Zarr pipeline is
-required. Additional compression and storage working memory is outside this
-input-buffer budget.</p>
-<p>Valid captured records and committed records have different meanings:
-<code class="docutils literal notranslate"><span class="pre">wave_count</span></code> and progress <code class="docutils literal notranslate"><span class="pre">finished</span></code> count valid captures; <code class="docutils literal notranslate"><span class="pre">committed_count</span></code>
-and progress <code class="docutils literal notranslate"><span class="pre">committed</span></code> count records whose entire batch has been written and
-whose commit boundary has been updated. A buffered record is not yet saved.
-Slow acquisition can retain up to 63 records in memory until a batch fills or
-the run ends. Normal stop flushes the final partial batch before completing the
-dataset and reporting the final saved count. Capture-operation failures also
-attempt cleanup. A storage failure disables the writer and leaves an unfinished
-store; recovery retains only the already committed prefix. A process crash may
-lose the pending batch. These boundaries are application-level guarantees, not
-multi-array transactions or an fsync/power-loss durability guarantee.</p>
-<p>For direct storage use, <code class="docutils literal notranslate"><span class="pre">TraceDataset.create(...,</span> <span class="pre">buffered=True)</span></code> opts into
-this behavior. <code class="docutils literal notranslate"><span class="pre">writer.accepted_count</span></code> includes buffered records,
-<code class="docutils literal notranslate"><span class="pre">writer.pending_count</span></code> counts the unsaved tail, and <code class="docutils literal notranslate"><span class="pre">writer.record_count</span></code>
-counts committed records. Call <code class="docutils literal notranslate"><span class="pre">finish()</span></code> or use a normal context exit before
-reading. Direct creation defaults to <code class="docutils literal notranslate"><span class="pre">buffered=False</span></code> for immediate commits;
-processing-result writers also retain immediate commits. New stores use format
-3; existing format-2 and format-3 stores remain readable without conversion.</p>
+<h2>批量存储与已保存记录数<a class="headerlink" href="#batch-storage-and-saved-record-counts" title="Link to this heading">#</a></h2>
+<p>持久功耗采集使用 Zarr 格式 3，并采用有界缓冲和分片存储。每条曲线仍是一个逻辑块（特别长的波形会按采样点上限分割）。最多 64 条记录共用一个分片，以减少小文件数量并分摊元数据更新开销。数组按计划记录数预分配稀疏行；尚未写入的块不占用波形存储空间。</p>
+<p>写入器根据全部通道和定长字节字段选择批量大小，输入缓冲区目标上限为 8 MiB。单条记录超过该大小时会独立成批写入。波形会复制到写入器拥有的内存中，因此 append 返回后，生产者即可复用输入数组。压缩和存储所需的其他工作内存不计入这个输入缓冲区预算。</p>
+<p>有效捕获记录与已提交记录含义不同：<code class="docutils literal notranslate"><span class="pre">wave_count</span></code> 和进度字段 <code class="docutils literal notranslate"><span class="pre">finished</span></code> 统计有效捕获数；<code class="docutils literal notranslate"><span class="pre">committed_count</span></code> 和进度字段 <code class="docutils literal notranslate"><span class="pre">committed</span></code> 统计整批数据已写入且提交边界已更新的记录数。仍在缓冲区中的记录尚未保存。采集较慢时，最多可能有 63 条记录保留在内存中，直到批次填满或任务结束。正常停止会先写入最后一个不完整批次，再完成数据集并报告最终保存数。捕获操作失败时也会尝试清理。存储失败会停用写入器并留下未完成的数据集；恢复时只保留已经提交的前缀。进程崩溃可能丢失尚未提交的批次。这些是应用层保证，不代表多数组事务，也不保证 fsync 或断电后的持久性。</p>
+<p>直接使用存储 API 时，通过 <code class="docutils literal notranslate"><span class="pre">TraceDataset.create(...,</span> <span class="pre">buffered=True)</span></code> 启用此行为。<code class="docutils literal notranslate"><span class="pre">writer.accepted_count</span></code> 包括缓冲中的记录，<code class="docutils literal notranslate"><span class="pre">writer.pending_count</span></code> 是尚未保存的尾部记录数，<code class="docutils literal notranslate"><span class="pre">writer.record_count</span></code> 是已提交记录数。读取前应调用 <code class="docutils literal notranslate"><span class="pre">finish()</span></code> 或正常退出上下文。直接创建默认使用 <code class="docutils literal notranslate"><span class="pre">buffered=False</span></code>，逐条立即提交；处理结果写入器也保持立即提交。新数据集使用格式 3；现有格式 2 和格式 3 数据集仍可直接读取，无需转换。</p>
 </section>
 <section id="waveform-read-window-and-output-paths">
 <h2>波形读取窗口与输出路径<a class="headerlink" href="#waveform-read-window-and-output-paths" title="Link to this heading">#</a></h2>
@@ -363,9 +338,9 @@ processing-result writers also retain immediate commits. New stores use format
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cracker</strong> (<em>CaptureDevice</em>) -- 提供公共 osc_* API 的设备。</p></li>
-<li><p><strong>interval</strong> (<em>float</em>) -- 旧版最小周期参数，单位秒；省略 refresh_interval 时使用。</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) -- 最短采集周期间隔，单位为秒；未指定 refresh_interval 时，与 trace_fetch_interval 一起确定间隔。</p></li>
 <li><p><strong>repeat_interval</strong> (<em>float</em>) -- 自动触发的初始超时秒数；普通和单次模式忽略此值。</p></li>
-<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 旧版周期偏好，构造时与 interval 合并。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 采集周期间隔，单位为秒；未指定 refresh_interval 时，与 interval 一起确定间隔。</p></li>
 <li><p><strong>refresh_interval</strong> (<em>float</em><em> | </em><em>None</em>) -- 期望的相邻采集起始时间间隔，单位秒；设备操作可能超过此间隔。</p></li>
 <li><p><strong>force_timeout</strong> (<em>float</em>) -- 强制触发后等待完成的最长秒数。</p></li>
 </ul>
@@ -591,7 +566,7 @@ processing-result writers also retain immediate commits. New stores use format
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">start_repeat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_repeat"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>通过旧版 repeat 入口启动自动触发。</p>
+<dd><p>启动自动触发，在自动触发等待超时后强制捕获。</p>
 <dl class="field-list simple">
 <dt class="field-odd">返回<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None。</p>
@@ -650,7 +625,7 @@ processing-result writers also retain immediate commits. New stores use format
 <dl class="py property">
 <dt class="sig sig-object py">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
-<dd><p>返回采集周期间隔的旧版别名。</p>
+<dd><p>返回所请求的相邻采集起始时间间隔。</p>
 <dl class="field-list simple">
 <dt class="field-odd">返回<span class="colon">:</span></dt>
 <dd class="field-odd"><p>请求的采集间隔，单位秒；不是读取结束后的睡眠时间。</p>
@@ -740,56 +715,8 @@ processing-result writers also retain immediate commits. New stores use format
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">config_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.config_cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>提供旧版生命周期扩展点；默认实现不执行操作。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">config_scrat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.config_scrat"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>提供旧版生命周期扩展点；默认实现不执行操作。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">connect_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
 <dd><p>连接 Cracker 设备。:return: None。:rtype: None</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">connect_net</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_net"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>提供旧版生命周期扩展点；默认实现不执行操作。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">connect_scrat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_scrat"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>连接 scrat 设备。:return: None。:rtype: None</p>
 </dd></dl>
 
 <dl class="py property">
@@ -883,20 +810,6 @@ processing-result writers also retain immediate commits. New stores use format
 </dl>
 </dd></dl>
 
-<dl class="py property">
-<dt class="sig sig-object py">
-<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file_path</span></span></dt>
-<dd><p>dataset_dir 的旧版别名。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dataset_dir 的旧版别名。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.finish"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
@@ -914,10 +827,10 @@ processing-result writers also retain immediate commits. New stores use format
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">get_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.get_status"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>读取兼容任务模式；清理后发布零值。</p>
+<dd><p>读取当前任务模式；清理结束后发布零值。</p>
 <dl class="field-list simple">
 <dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>当前旧版状态值。</p>
+<dd class="field-odd"><p>任务模式代码；零表示已停止，负值表示已暂停。</p>
 </dd>
 <dt class="field-even">返回类型<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -1049,7 +962,7 @@ processing-result writers also retain immediate commits. New stores use format
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>提供旧版生命周期扩展点；默认实现不执行操作。</p>
+<dd><p>在 init 之前准备实验资源；默认不执行任何操作。</p>
 <dl class="field-list simple">
 <dt class="field-odd">返回<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None。</p>
@@ -1259,20 +1172,6 @@ processing-result writers also retain immediate commits. New stores use format
 </dd>
 <dt class="field-even">返回类型<span class="colon">:</span></dt>
 <dd class="field-even"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">transfer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.transfer"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
-<dd><p>提供旧版生命周期扩展点；默认实现不执行操作。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1813,7 +1712,7 @@ processing-result writers also retain immediate commits. New stores use format
     <a href="firmware_versioning.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>上一章</span><div class="title">固件版本与硬件标识</div></div>
+        <span>上一章</span><div class="title">设备固件检查与升级</div></div>
     </a>
   </div><div class="navigation-next">
     <a href="cracker_s1.html">
@@ -1845,7 +1744,7 @@ processing-result writers also retain immediate commits. New stores use format
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=75a09487"></script>
+      <script src="_static/documentation_options.js?v=42ead0a9"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -1881,7 +1780,7 @@ processing-result writers also retain immediate commits. New stores use format
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

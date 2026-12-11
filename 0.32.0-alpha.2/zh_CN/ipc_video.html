@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>IPC 摄像头 RTSP 浏览器预览 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="prev" title="CrackerF1 API" href="cracker_f1.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="IPC 摄像头 RTSP 浏览器预览"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="搜索" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="切换到亮色模式"
+data-aria-light="切换到暗色模式"
+data-aria-dark="切换到自动模式">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">IPC 摄像头 RTSP 浏览器预览</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
+<li><a class="reference internal" href="#overview">&#21151;&#33021;&#27010;&#36848;</a></li>
+<li><a class="reference internal" href="#install-go2rtc">&#23433;&#35013; go2rtc</a><ul>
+<li><a class="reference internal" href="#windows">Windows</a></li>
+<li><a class="reference internal" href="#linux">Linux</a></li>
+<li><a class="reference internal" href="#macos">macOS</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#command-line-usage">&#21629;&#20196;&#34892;&#29992;&#27861;</a><ul>
+<li><a class="reference internal" href="#vatilon-cameras">&#21326;&#22825;&#40857;&#25668;&#20687;&#22836;</a></li>
+<li><a class="reference internal" href="#xiongmai-cameras">&#38596;&#36808;&#25668;&#20687;&#22836;</a></li>
+<li><a class="reference internal" href="#common-options">&#24120;&#29992;&#36873;&#39033;</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#python-and-jupyter-usage">Python &#19982; Jupyter &#29992;&#27861;</a></li>
+<li><a class="reference internal" href="#headless-use-remote-hosts-and-access-boundaries">&#26080;&#26700;&#38754;&#29615;&#22659;&#12289;&#36828;&#31243;&#20027;&#26426;&#21450;&#35775;&#38382;&#36793;&#30028;</a></li>
+<li><a class="reference internal" href="#troubleshooting">&#25925;&#38556;&#25490;&#26597;</a><ul>
+<li><a class="reference internal" href="#go2rtc-cannot-be-found">&#25214;&#19981;&#21040; go2rtc</a></li>
+<li><a class="reference internal" href="#the-page-opens-but-no-video-appears">&#39029;&#38754;&#25171;&#24320;&#20294;&#27809;&#26377;&#35270;&#39057;</a></li>
+<li><a class="reference internal" href="#the-browser-does-not-support-h-265">&#27983;&#35272;&#22120;&#19981;&#25903;&#25345; H.265</a></li>
+<li><a class="reference internal" href="#an-old-player-page-opens">&#25171;&#24320;&#20102;&#26087;&#25773;&#25918;&#22120;&#39029;&#38754;</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">IPC 摄像头 RTSP 浏览器预览</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="ipc-camera-rtsp-browser-preview">
+<h1>IPC 摄像头 RTSP 浏览器预览<a class="headerlink" href="#ipc-camera-rtsp-browser-preview" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>功能概述<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cracknuts.ipc_video</span></code> 通过 <a class="reference external" href="https://github.com/AlexxIT/go2rtc">go2rtc</a> 在浏览器播放 IPC 摄像头的 RTSP 码流。CrackNuts 负责：</p>
+<ul class="simple">
+<li><p>生成厂商专用 RTSP URL。</p></li>
+<li><p>为每次预览创建临时配置。</p></li>
+<li><p>启动和停止 go2rtc。</p></li>
+<li><p>提供命令行及 Jupyter 使用的播放器 URL。</p></li>
+</ul>
+<p>go2rtc 负责媒体接收、关键帧、时间戳、浏览器能力协商和媒体源扩展 MSE 播放：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Camera RTSP stream
+</span><span data-line="2">    | H.264/H.265 and audio
+</span><span data-line="3">    v
+</span><span data-line="4">go2rtc
+</span><span data-line="5">    | WebSocket + MSE/fMP4
+</span><span data-line="6">    v
+</span><span data-line="7">Native browser video
+</span></pre></div>
+</div>
+<p>默认只重新封装视频，不解码或重新编码，避免逐帧 JPEG 转换、反复刷新 Notebook 图片或软件转码的 CPU 开销。go2rtc 负责在关键帧处接入实时客户端，并在连接断开后恢复。</p>
+</section>
+<section id="install-go2rtc">
+<h2>安装 go2rtc<a class="headerlink" href="#install-go2rtc" title="Link to this heading">#</a></h2>
+<p>go2rtc 是独立可执行程序，不是 Python 或 pip 包。请从 <a class="reference external" href="https://github.com/AlexxIT/go2rtc/releases">官方发布页</a> 下载适合操作系统和 CPU 架构的版本。</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading">#</a></h3>
+<p>64 位 Windows 使用 <code class="docutils literal notranslate"><span class="pre">go2rtc_win64.zip</span></code>：</p>
+<ol class="arabic simple">
+<li><p>解压得到 <code class="docutils literal notranslate"><span class="pre">go2rtc.exe</span></code>。</p></li>
+<li><p>将其目录加入 <code class="docutils literal notranslate"><span class="pre">PATH</span></code>，或通过 <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code> 指定完整路径。</p></li>
+<li><p>使用下面的命令验证安装。</p></li>
+</ol>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">go2rtc</span> <span class="n">-version</span>
+</span></pre></div>
+</div>
+</section>
+<section id="linux">
+<h3>Linux<a class="headerlink" href="#linux" title="Link to this heading">#</a></h3>
+<p>下载适合 CPU 架构的版本并添加执行权限：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">chmod<span class="w"> </span>+x<span class="w"> </span>go2rtc_linux_amd64
+</span><span data-line="2">./go2rtc_linux_amd64<span class="w"> </span>-version
+</span></pre></div>
+</div>
+</section>
+<section id="macos">
+<h3>macOS<a class="headerlink" href="#macos" title="Link to this heading">#</a></h3>
+<p>下载适合 CPU 架构的 macOS 版本，添加执行权限，然后加入 <code class="docutils literal notranslate"><span class="pre">PATH</span></code> 或通过 <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code> 指定完整路径。</p>
+<p>找不到 go2rtc 时，命令行会给出平台对应的下载、执行权限和 <code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code> 说明，然后以普通错误消息退出，不输出 Python traceback。显式路径不存在、Linux/macOS 缺少执行权限，或程序与操作系统/CPU 架构不符时，也会给出针对性提示。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>此预览功能不依赖 FFmpeg、FFprobe、Npcap 或 <code class="docutils literal notranslate"><span class="pre">wpcap.dll</span></code>。Npcap 仅用于华天龙二层发现与网络配置协议。</p>
+</div>
+</section>
+</section>
+<section id="command-line-usage">
+<h2>命令行用法<a class="headerlink" href="#command-line-usage" title="Link to this heading">#</a></h2>
+<section id="vatilon-cameras">
+<h3>华天龙摄像头<a class="headerlink" href="#vatilon-cameras" title="Link to this heading">#</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">cracknuts</span> <span class="n">preview-ipc</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">198</span> <span class="p">`</span>
+</span><span data-line="2">  <span class="p">-</span><span class="n">-protocol</span> <span class="n">vatilon-hsnp-sadp-l2</span> <span class="p">`</span>
+</span><span data-line="3">  <span class="p">-</span><span class="n">-stream</span> <span class="n">0</span> <span class="p">`</span>
+</span><span data-line="4">  <span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">tools</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+<p>华天龙 RTSP URL 模板：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Main stream: rtsp://IP:554/live/ch00_0
+</span><span data-line="2">Substream:   rtsp://IP:554/live/ch00_1
+</span></pre></div>
+</div>
+</section>
+<section id="xiongmai-cameras">
+<h3>雄迈摄像头<a class="headerlink" href="#xiongmai-cameras" title="Link to this heading">#</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">$env:CRACKNUTS_IPC_PASSWORD</span> <span class="p">=</span> <span class="s2">&quot;camera-password&quot;</span>
+</span><span data-line="2"><span class="n">cracknuts</span> <span class="n">preview-ipc</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">199</span> <span class="p">`</span>
+</span><span data-line="3">  <span class="p">-</span><span class="n">-protocol</span> <span class="n">xiongmai-dvrip-udp</span> <span class="p">`</span>
+</span><span data-line="4">  <span class="p">-</span><span class="n">-stream</span> <span class="n">0</span> <span class="p">`</span>
+</span><span data-line="5">  <span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">tools</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+<p>雄迈 RTSP URL 模板：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">rtsp://IP:554/user=admin&amp;password=PASSWORD&amp;channel=1&amp;stream=0.sdp?real_stream
+</span></pre></div>
+</div>
+<p>空密码摄像头无需设置密码环境变量。使用环境变量可避免在预览命令调用中包含密码。CrackNuts 将完整 RTSP URL 写入临时 go2rtc 配置，并在关闭预览后删除该目录；go2rtc 子进程命令行只包含配置文件路径。</p>
+</section>
+<section id="common-options">
+<h3>常用选项<a class="headerlink" href="#common-options" title="Link to this heading">#</a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 18.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>选项</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--rtsp-port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">554</span></code></p></td>
+<td><p>摄像头 RTSP 端口。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>从 1 开始的摄像头通道号。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--stream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> 选择主码流，<code class="docutils literal notranslate"><span class="pre">1</span></code> 选择子码流。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--username</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">admin</span></code></p></td>
+<td><p>RTSP 用户名。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--password</span></code></p></td>
+<td><p>空</p></td>
+<td><p>RTSP 密码，也可通过 <code class="docutils literal notranslate"><span class="pre">CRACKNUTS_IPC_PASSWORD</span></code> 设置。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--host</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code></p></td>
+<td><p>go2rtc HTTP API 监听地址，仅允许回环地址。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8766</span></code></p></td>
+<td><p>播放器端口；<code class="docutils literal notranslate"><span class="pre">0</span></code> 表示自动选择空闲端口。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--timeout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>等待 go2rtc HTTP API 启动的秒数。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--go2rtc</span></code></p></td>
+<td><p>从 <code class="docutils literal notranslate"><span class="pre">PATH</span></code> 查找</p></td>
+<td><p>显式指定 go2rtc 可执行程序路径。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-open</span></code></p></td>
+<td><p>禁用</p></td>
+<td><p>仅打印 URL，不自动打开浏览器。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>命令使用 <code class="docutils literal notranslate"><span class="pre">mode=mse</span></code> 打开 go2rtc 官方 <code class="docutils literal notranslate"><span class="pre">stream.html</span></code> 播放器。按 <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> 停止 go2rtc 并删除临时配置。</p>
+</section>
+</section>
+<section id="python-and-jupyter-usage">
+<h2>Python 与 Jupyter 用法<a class="headerlink" href="#python-and-jupyter-usage" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">start_ipc_video_server</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">viewer</span> <span class="o">=</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">protocol</span><span class="o">=</span><span class="s2">&quot;vatilon-hsnp-sadp-l2&quot;</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">ip</span><span class="o">=</span><span class="s2">&quot;192.168.0.198&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">stream</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="8"><span class="p">)</span>
+</span><span data-line="9"><span class="n">viewer</span>
+</span></pre></div>
+</div>
+<p>在 Jupyter 单元格末尾放置 <code class="docutils literal notranslate"><span class="pre">viewer</span></code>，即可通过 <code class="docutils literal notranslate"><span class="pre">iframe</span></code> 显示 go2rtc 官方播放器。视频不会转换为逐帧图片，也无需反复刷新单元格。</p>
+<p>使用完毕后释放子进程及临时配置：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">viewer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>也支持上下文管理器：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">start_ipc_video_server</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="k">with</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">protocol</span><span class="o">=</span><span class="s2">&quot;vatilon-hsnp-sadp-l2&quot;</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">ip</span><span class="o">=</span><span class="s2">&quot;192.168.0.198&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="7"><span class="p">)</span> <span class="k">as</span> <span class="n">viewer</span><span class="p">:</span>
+</span><span data-line="8">    <span class="nb">print</span><span class="p">(</span><span class="n">viewer</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+</span><span data-line="9">    <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Press Enter to stop the preview&quot;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>已知完整 RTSP URL 时，可跳过厂商模板：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">viewer</span> <span class="o">=</span> <span class="n">start_ipc_video_server</span><span class="p">(</span>
+</span><span data-line="2">    <span class="n">rtsp_url</span><span class="o">=</span><span class="s2">&quot;rtsp://admin:password@192.168.0.198:554/live/ch00_0&quot;</span><span class="p">,</span>
+</span><span data-line="3">    <span class="n">go2rtc_path</span><span class="o">=</span><span class="sa">r</span><span class="s2">&quot;D:\tools\go2rtc.exe&quot;</span><span class="p">,</span>
+</span><span data-line="4">    <span class="n">port</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span data-line="5"><span class="p">)</span>
+</span></pre></div>
+</div>
+</section>
+<section id="headless-use-remote-hosts-and-access-boundaries">
+<h2>无桌面环境、远程主机及访问边界<a class="headerlink" href="#headless-use-remote-hosts-and-access-boundaries" title="Link to this heading">#</a></h2>
+<p>纯终端会话会启动 go2rtc 并打印播放器 URL，不在终端渲染视频。服务只接受 <code class="docutils literal notranslate"><span class="pre">localhost</span></code>、<code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>、<code class="docutils literal notranslate"><span class="pre">::1</span></code> 作为监听地址，避免将未认证的 go2rtc 管理 API 暴露到局域网。</p>
+<p>远程 Linux 或无桌面主机可使用 SSH 端口转发：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># On the remote host:</span>
+</span><span data-line="2">cracknuts<span class="w"> </span>preview-ipc<span class="w"> </span><span class="m">192</span>.168.0.198<span class="w"> </span><span class="se">\</span>
+</span><span data-line="3"><span class="w">  </span>--protocol<span class="w"> </span>vatilon-hsnp-sadp-l2<span class="w"> </span><span class="se">\</span>
+</span><span data-line="4"><span class="w">  </span>--go2rtc<span class="w"> </span>/opt/go2rtc<span class="w"> </span><span class="se">\</span>
+</span><span data-line="5"><span class="w">  </span>--no-open
+</span><span data-line="6">
+</span><span data-line="7"><span class="c1"># On your local computer:</span>
+</span><span data-line="8">ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8766</span>:127.0.0.1:8766<span class="w"> </span>user@remote-host
+</span></pre></div>
+</div>
+<p>在本地浏览器打开远程命令打印的完整 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8766/stream.html?...</span></code> URL。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>不要在相同端口启动第二个 go2rtc 实例。端口冲突会使预览失败并报告启动错误。不要求固定端口时可用 <code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">0</span></code> 自动选择空闲端口。</p>
+</div>
+</section>
+<section id="troubleshooting">
+<h2>故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<section id="go2rtc-cannot-be-found">
+<h3>找不到 go2rtc<a class="headerlink" href="#go2rtc-cannot-be-found" title="Link to this heading">#</a></h3>
+<p>确认 <code class="docutils literal notranslate"><span class="pre">go2rtc</span> <span class="pre">-version</span></code> 可运行，或显式指定完整路径：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">-</span><span class="n">-go2rtc</span> <span class="n">D</span><span class="p">:\</span><span class="n">full</span><span class="p">\</span><span class="n">path</span><span class="p">\</span><span class="n">to</span><span class="p">\</span><span class="n">go2rtc</span><span class="p">.</span><span class="n">exe</span>
+</span></pre></div>
+</div>
+</section>
+<section id="the-page-opens-but-no-video-appears">
+<h3>页面打开但没有视频<a class="headerlink" href="#the-page-opens-but-no-video-appears" title="Link to this heading">#</a></h3>
+<p>打开命令打印的完整 URL，并确认查询参数包含：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">src=cracknuts-ipc&amp;mode=mse
+</span></pre></div>
+</div>
+<p>然后检查摄像头是否允许新的 RTSP 客户端、IP 地址是否仍正确，以及其他管理软件是否已占满 RTSP 会话数。</p>
+</section>
+<section id="the-browser-does-not-support-h-265">
+<h3>浏览器不支持 H.265<a class="headerlink" href="#the-browser-does-not-support-h-265" title="Link to this heading">#</a></h3>
+<p>go2rtc 能检测浏览器编码支持，但不能让缺少 HEVC 解码器的浏览器直接播放 H.265。优先使用摄像头 H.264 子码流；否则需要额外转码，而此功能默认不转码。</p>
+</section>
+<section id="an-old-player-page-opens">
+<h3>打开了旧播放器页面<a class="headerlink" href="#an-old-player-page-opens" title="Link to this heading">#</a></h3>
+<p>关闭旧播放器标签页，使用当前命令打印的 URL。每个 <code class="docutils literal notranslate"><span class="pre">start_ipc_video_server()</span></code> 实例拥有独立临时配置和 go2rtc 进程，关闭 viewer 后其旧 URL 即失效。</p>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>回到顶部</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="cracker_f1.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>上一章</span><div class="title">CrackerF1 API</div></div>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=42ead0a9"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-alpha.2"
+     data-language="zh_CN" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="语言">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">简体中文</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">语言</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="版本">
+      
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">版本</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

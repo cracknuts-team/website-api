@@ -59,7 +59,7 @@ data-aria-dark="切换到自动模式">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Cracker API 使用指南</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
-<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">固件版本与硬件标识</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -115,21 +115,21 @@ data-aria-dark="切换到自动模式">
   <article class="yue" role="main">
           <section id="cracker-api-guide">
 <h1>Cracker API 使用指南<a class="headerlink" href="#cracker-api-guide" title="Link to this heading">#</a></h1>
-<p>从 <code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code> 选择与真实设备匹配的类：<code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerG1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerO1</span></code> 或 <code class="docutils literal notranslate"><span class="pre">CrackerF1</span></code>。功能组件实现可复用操作；具体设备类通过公共方法暴露操作，并协调型号专用配置与目标电源生命周期。私有组件属性属于实现细节，不应作为应用入口。</p>
+<p>从 <code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code> 导入与实际设备对应的具体类：<code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerG1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerO1</span></code> 或 <code class="docutils literal notranslate"><span class="pre">CrackerF1</span></code>。使用该类文档中列出的方法配置设备、控制目标供电并捕获波形。</p>
 <p>先查看相应型号页面，确认方法签名、单位、可选值、返回类型及异常。同名 API 可能具有不同的型号限制。接线与电气限制也必须符合实际设备和目标板要求。</p>
 <section id="connection-and-firmware">
 <h2>连接与固件<a class="headerlink" href="#connection-and-firmware" title="Link to this heading">#</a></h2>
-<p>构造设备时必须提供地址；构造本身不建立连接。<code class="docutils literal notranslate"><span class="pre">connect()</span></code> 检查硬件型号及固件；固件安装须显式调用 <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code>。固件检查或 Server 连接失败可能不抛异常而保持断开，因此必须检查 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code>。检查结果、修复及自定义固件见 <a class="reference internal" href="firmware_versioning.html"><span class="doc">固件版本与硬件标识</span></a>。</p>
+<p>构造设备时必须提供地址；构造本身不建立连接。<code class="docutils literal notranslate"><span class="pre">connect()</span></code> 检查硬件型号及固件；固件安装须显式调用 <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code>。固件检查或 Server 连接失败可能不抛异常而保持断开，因此必须检查 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code>。检查结果、修复及自定义固件见 <a class="reference internal" href="firmware_versioning.html"><span class="doc">设备固件检查与升级</span></a>。</p>
 <p>一个实例在整个生命周期内对应一台物理设备。同一设备 IP 变化后可通过 <code class="docutils literal notranslate"><span class="pre">set_address()</span></code> 更新本地地址。操作另一台物理设备必须新建实例。修改真实网络配置是独立的、按 MAC 寻址的操作，见 <a class="reference internal" href="cracker_manager.html"><span class="doc">Cracker 网络发现与配置</span></a>。</p>
 </section>
 <section id="results-and-errors">
 <h2>返回值与异常<a class="headerlink" href="#results-and-errors" title="Link to this heading">#</a></h2>
-<p>原有的通用 <code class="docutils literal notranslate"><span class="pre">(status_code,</span> <span class="pre">data)</span></code> 返回约定已移除。公共命令直接返回载荷，或在确认写入后返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。例如，<code class="docutils literal notranslate"><span class="pre">uart_receive()</span></code> 按其文档返回字节或 <code class="docutils literal notranslate"><span class="pre">None</span></code>，不能从中解包协议状态码。CAN 操作的返回类型应逐项查阅。</p>
+<p>公共命令方法直接返回数据，或在写入得到确认后返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。例如，<code class="docutils literal notranslate"><span class="pre">uart_receive()</span></code> 按其说明返回字节或 <code class="docutils literal notranslate"><span class="pre">None</span></code>，不要从中解包协议状态。CAN 操作的返回类型由具体方法决定，请查阅对应条目。</p>
 <p>受连接保护的方法在 Server 未连接时抛出 <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>。传输及设备/协议异常继承自 <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code>。<code class="docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code> 在可用时保留 <code class="docutils literal notranslate"><span class="pre">status</span></code>、<code class="docutils literal notranslate"><span class="pre">command</span></code> 和 <code class="docutils literal notranslate"><span class="pre">payload</span></code>。已知设备错误包括忙、不支持命令、目标执行超时及无波形数据。协议超时码 <code class="docutils literal notranslate"><span class="pre">0x0002</span></code> 和 <code class="docutils literal notranslate"><span class="pre">0x8002</span></code> 均映射为 <code class="docutils literal notranslate"><span class="pre">CrackerNutTimeoutError</span></code>，同时保留原始状态码。参数校验还可能抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> 等 Python 异常。部分读回和固件检查通过 <code class="docutils literal notranslate"><span class="pre">None</span></code> 或结果对象报告失败，应遵循各方法契约。</p>
 </section>
 <section id="configuration-ownership">
 <h2>配置所有权<a class="headerlink" href="#configuration-ownership" title="Link to this heading">#</a></h2>
-<p>配置使用按功能分组的嵌套数据类。例如 S1 的 <code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> 替代旧的扁平访问方式。<code class="docutils literal notranslate"><span class="pre">get_default_config()</span></code> 创建独立请求，默认值不代表设备实态。<code class="docutils literal notranslate"><span class="pre">get_current_config()</span></code> 读取硬件并生成独立快照；未知字段保持 <code class="docutils literal notranslate"><span class="pre">None</span></code>。修改对象只影响本地，直到调用 <code class="docutils literal notranslate"><span class="pre">write_config_to_cracker()</span></code> 才写入设备。</p>
+<p>配置使用按功能分组的嵌套 dataclass。例如，S1 的 <code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> 选择示波器记录长度。<code class="docutils literal notranslate"><span class="pre">get_default_config()</span></code> 创建独立请求，默认值不能证明设备的实际状态。<code class="docutils literal notranslate"><span class="pre">get_current_config()</span></code> 读取硬件并生成独立快照；未知设置保持为 <code class="docutils literal notranslate"><span class="pre">None</span></code>。修改任一对象都只影响本地，直到调用 <code class="docutils literal notranslate"><span class="pre">write_config_to_cracker()</span></code>。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># cracker is already connected.</span>
 </span><span data-line="2"><span class="n">request</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_default_config</span><span class="p">()</span>
 </span><span data-line="3"><span class="n">request</span><span class="o">.</span><span class="n">osc</span><span class="o">.</span><span class="n">sample_length</span> <span class="o">=</span> <span class="mi">4096</span>
@@ -138,7 +138,7 @@ data-aria-dark="切换到自动模式">
 </span></pre></div>
 </div>
 <p>只修改一个字段时，优先使用 <code class="docutils literal notranslate"><span class="pre">cracker.osc_sample_length(4096)</span></code> 等专用命令。批量写入按型号规定顺序执行；后续失败不会回滚之前成功的写入。恢复前应重新读取硬件。JSON 加载同样是在应用请求，而不是更新权威的本地设备缓存。四种型号都只接受嵌套 JSON；扁平字段和主机通道标志会被拒绝。</p>
-<p><code class="docutils literal notranslate"><span class="pre">capture_config</span></code> 是独立的主机偏好。<code class="docutils literal notranslate"><span class="pre">channels</span></code> 元组选择要读取的模拟通道，默认选择通道 1。通道启用/禁用方法修改的是此选择，它不作为设备配置序列化。硬件记录长度、主机读取窗口和通道选择是三个不同设置，见 <a class="reference internal" href="acquisition.html"><span class="doc">采集 API</span></a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">capture_config</span></code> 是独立的主机侧偏好配置。其 <code class="docutils literal notranslate"><span class="pre">channels</span></code> 元组选择要获取的模拟通道，默认为通道 1。通道启用和禁用方法修改此选择。它不会作为设备配置进行序列化。硬件记录长度、主机读取窗口和通道选择是三项独立设置，详见 <a class="reference internal" href="acquisition.html"><span class="doc">采集 API</span></a>。</p>
 </section>
 <section id="configuration-notifications">
 <h2>配置通知<a class="headerlink" href="#configuration-notifications" title="Link to this heading">#</a></h2>
@@ -1011,7 +1011,7 @@ data-aria-dark="切换到自动模式">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_events.</span></span><span class="sig-name descname"><span class="pre">ConfigChange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_events.html#ConfigChange"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
 <dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
 <p>遵循型号配置结构的独立补丁。</p>
-<p>S1 使用嵌套功能字典和独立主机采集通知。尚未迁移的型号保留原有扁平字段。<code class="docutils literal notranslate"><span class="pre">changed</span></code> 包含已确认设置或旧版主机管理设置，不代表硬件读回。<code class="docutils literal notranslate"><span class="pre">refreshed</span></code> 携带型号读回结果，包含未知字段；<code class="docutils literal notranslate"><span class="pre">invalidated</span></code> 不携带值。</p>
+<p>所有设备型号都按功能分组字段，与各自的配置 dataclass 一致。主机捕获偏好使用独立通知。<code class="docutils literal notranslate"><span class="pre">changed</span></code> 包含已确认的设置，但不表示硬件回读；<code class="docutils literal notranslate"><span class="pre">refreshed</span></code> 携带型号对应的回读结果，其中可以有未知字段；<code class="docutils literal notranslate"><span class="pre">invalidated</span></code> 不携带数值。</p>
 <dl class="field-list simple">
 <dt class="field-odd">变量<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1275,7 +1275,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=75a09487"></script>
+      <script src="_static/documentation_options.js?v=42ead0a9"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -1311,7 +1311,7 @@ data-aria-dark="切换到自动模式">
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

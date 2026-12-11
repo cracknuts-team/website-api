@@ -1,260 +1,173 @@
-Firmware Versioning and Hardware Identification
-===============================================
+Device firmware checks and upgrades
+===================================
 
-This document defines the canonical naming and versioning rules for firmware
-artifacts, hardware identifiers, and PCB silkscreen text used by CrackNuts.
-The RST file is authoritative. The Markdown counterpart is generated from
-this file and must not be edited independently.
+Use this guide to inspect device firmware, decide whether an update is needed,
+and install firmware with the CrackNuts SDK. The same workflow applies to
+CrackerS1, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
+physical device.
 
-Firmware catalog and file hashes
---------------------------------
-
-``src/cracknuts/firmware/map.toml`` records the SHA-256 digest of every packaged
-firmware binary. The SDK validates the catalog mappings and digest records,
-then checks each selected local artifact against its recorded digest before
-using it. The device also hashes staged uploads before the SDK switches the
-active symlink. A mismatched file is rejected. The catalog itself requires
-no detached signature or signing key. Keep LF line endings.
-
-After replacing a packaged artifact, update its model mapping if its filename
-changed, then stage the binary and any mapping edits. Install the local hook
-once with ``uv run pre-commit install``. On commit, the hook refreshes the
-SHA-256 table for complete staged firmware changes. If the catalog changes,
-stage the resulting ``map.toml`` and retry the commit. The hook leaves the
-Git index untouched and rejects incomplete or unstaged firmware changes.
-
-Refresh hashes manually with:
-
-.. code-block:: bash
-
-    uv run python scripts/firmware_manifest.py --refresh-hashes
-
-Commit the binaries and updated catalog together. Hash refresh explicitly
-records the current binaries as the expected contents; normal verification
-never replaces mismatched expected hashes. Empty files and Git LFS pointers
-are rejected when refreshing hashes.
-
-Verify the catalog and every referenced file without modifying them with:
-
-.. code-block:: bash
-
-    uv run python scripts/firmware_manifest.py --check
-
-GitHub Actions uses this check for pull requests targeting ``main``, pushes
-to ``main`` and release builds, using the checked-out Git LFS binaries. To
-block direct pushes, configure a repository rule that requires pull requests
-and makes ``Verify firmware manifest`` a required check. Firmware verification
-requires no signing environment or signing secrets.
-
-Goals
------
-
-The conventions are designed to make every name:
-
-* readable without consulting build-system metadata;
-* stable across packaging and deployment;
-* compatible with Python and PEP 440 version parsing;
-* explicit about its actual hardware compatibility boundary; and
-* free of redundant CPU and architecture information.
-
-The target Cracker CPU and architecture are fixed. Names such as ``armv7``,
-``unknown-linux`` and ``musleabihf`` must therefore not appear in packaged
-firmware filenames.
-
-General filename rules
-----------------------
-
-All packaged firmware artifacts must:
-
-* use lowercase ASCII characters;
-* use underscores to separate semantic fields;
-* retain dots inside version numbers;
-* use a PEP 440-compatible software version;
-* end in ``.bin``; and
-* include only compatibility information that changes artifact selection.
-
-Do not use ``all`` or ``common`` for artifacts shared by every Cracker model.
-Omitting a model field already means that the component applies to the whole
-Cracker platform.
-
-Software version format
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Stable releases use the normal three-part version:
-
-.. code-block:: text
-
-    0.8.0
-    0.9.0
-
-Pre-releases and development builds use PEP 440 notation:
-
-* ``0.5.6-alpha.3`` becomes ``0.5.6a3``.
-* ``0.1.0-alpha.12`` becomes ``0.1.0a12``.
-* ``0.1.0-alpha.17_tmp5`` becomes ``0.1.0a17.dev5``.
-
-Program artifact names
-----------------------
-
-Programs that support every Cracker model use:
-
-.. code-block:: text
-
-    <component>_<version>.bin
-
-Examples:
-
-.. code-block:: text
-
-    daemon_0.8.0.bin
-    server_0.9.0.bin
-
-A model-specific program inserts its compatibility target before the
-version:
-
-.. code-block:: text
-
-    <component>_<model>_<version>.bin
-
-For example, XVC is currently specific to F1:
-
-.. code-block:: text
-
-    xvc_f1_0.1.0.bin
-
-If a future server build is genuinely F1-specific, its name would be:
-
-.. code-block:: text
-
-    server_f1_1.0.0.bin
-
-Do not add a model merely for visual consistency. The model field is a
-compatibility constraint.
-
-Bitstream artifact names
-------------------------
-
-A bitstream is bound to both a product model and a hardware revision. Its
-canonical form is:
-
-.. code-block:: text
-
-    bitstream_<model>_hw_<hardware-version>_fw_<firmware-version>.bin
-
-The ``hw`` field identifies the PCB hardware revision. The ``fw`` field is
-the PEP 440 bitstream firmware version. Both labels are mandatory because
-the two version numbers have different meanings.
-
-Examples:
-
-.. code-block:: text
-
-    bitstream_f1_hw_0.1_fw_0.1.0a12.bin
-    bitstream_g1_hw_0.1_fw_0.0.0a9.bin
-    bitstream_o1_hw_0.1_fw_0.1.0a6.bin
-    bitstream_s1_hw_2.0_fw_0.1.0a17.bin
-
-Raw bitstreams loaded with ``fpgautil`` must retain the ``.bit.bin`` suffix.
-For example, the packaged G1D alpha.24 raw artifact is
-``bitstream_g1_hw_1.2_fw_0.0.0a24.bit.bin``. The loader uses this suffix to
-distinguish raw artifacts from the older encrypted ``.bin`` format.
-
-Hardware identifiers and PCB silkscreen
+Inspect hardware and installed versions
 ---------------------------------------
 
-Hardware revisions must not be represented by an unexplained letter suffix
-such as ``s1d``. The canonical identifier is:
+The device must be powered on and reachable over the network. Firmware
+inspection uses SSH and can run before ``connect()``. Keep the device address
+and hardware identifier when reporting a connection or upgrade problem.
 
-.. code-block:: text
+.. code-block:: python
 
-    <family>_hw_<major>.<minor>
+    from cracknuts.cracker import CrackerS1
 
-The same identifier should be used consistently in PCB silkscreen text,
-manufacturing records, firmware manifests, diagnostic output, and host-side
-compatibility logic.
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        print(cracker.get_hardware_model())
+        print(cracker.get_firmware_versions())
+    finally:
+        cracker.disconnect()
 
-The currently confirmed S1 migration is:
+``get_firmware_versions()`` returns the installed versions of the components
+supported by your model, such as daemon, server, bitstream and XVC. A ``None``
+value means that the version could not be read; it does not confirm that the
+component is absent. You do not need to query each component separately.
 
-* ``s1d`` becomes ``s1_hw_2.0``.
-* ``cracker_s1d_v1.0`` becomes ``s1_hw_2.0``.
+Check whether an upgrade is needed
+-----------------------------------
 
-Consequently, an S1 hardware 2.0 bitstream should use a name such as:
+``connect()`` checks the hardware model and installed firmware before opening
+the device connection. It does not install firmware automatically. If a check
+prevents connection, inspect ``check_upgrade()`` before trying again.
 
-.. code-block:: text
+.. code-block:: python
 
-    bitstream_s1_hw_2.0_fw_0.1.0a17.bin
+    from cracknuts.cracker import CrackerS1
 
-The letter suffix must not be mechanically converted for other families.
-For example, F1D and G1D require an explicit product decision that maps each
-legacy identifier to a concrete hardware revision.
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        check = cracker.check_upgrade()
+        print(check)
+        for component in check.components:
+            print(component.component, component.installed_version,
+                  component.target_version, component.status, component.reason)
+    finally:
+        cracker.disconnect()
 
-Firmware manifest rules
------------------------
+The check compares installed firmware with the firmware bundled in your SDK
+for the device's hardware model. Read these results before installing anything:
 
-``firmware/map.toml`` is the authoritative compatibility mapping from a
-device-reported hardware identifier to its selected component artifacts.
+* ``success=False``: the assessment could not be completed. Read ``error`` and
+  resolve the reported connection, file or inspection problem first.
+* ``host_outdated=True``: at least one installed component is newer than the
+  SDK's selected version. Update the SDK before retrying the connection.
+* ``update_required=True``: at least one component needs an update or repair.
+  This can include an older version, a missing component or damaged managed files.
+* A successful check with neither flag set means that the checked components
+  match the selected firmware and do not require an update.
 
-The manifest must satisfy all of the following:
+A successful assessment is not itself an upgrade. Always check
+``get_connection_status()`` after ``connect()``; an unsuccessful connection can
+leave the object disconnected without raising an exception.
 
-* every filename referenced by the manifest exists in ``firmware/``;
-* every root-level ``.bin`` file in ``firmware/`` is referenced by at least
-  one hardware entry;
-* every hardware entry selects the current daemon, server and bitstream;
-* model-specific components such as XVC appear only on supported models;
-* values remain simple filename strings rather than objects containing
-  duplicated version fields; and
-* superseded artifacts are removed after all manifest references have moved
-  to their replacements.
+Install the SDK's firmware
+--------------------------
 
-Packaged target versions must be derived from the artifact names:
+Stop acquisitions and other operations using the device before upgrading.
+Keep device power and the network connection stable throughout the operation.
+An upgrade can restart device services and invalidate an existing SDK connection.
 
-* daemon, server and XVC target versions come from their filenames and are
-  verified on the device using the corresponding ``get_xxx_version()``
-  method;
-* the selected bitstream version comes from the target of
-  ``current.bit.bin``.
+.. code-block:: python
 
-``get_firmware_versions()`` is the single public query entry point. It reads
-all components supported by the device model in one SSH snapshot and returns a
-component-to-version mapping. Callers do not need to query daemon, server,
-bitstream, or XVC separately.
+    from cracknuts.cracker import CrackerS1
 
-Custom upgrade artifacts follow these rules:
+    cracker = CrackerS1("192.168.0.10")
+    try:
+        check = cracker.check_upgrade()
+        if not check.success:
+            raise RuntimeError(check.error or "Firmware check failed")
+        if check.host_outdated:
+            raise RuntimeError("Update the CrackNuts SDK before connecting")
+        if check.update_required:
+            result = cracker.upgrade()
+            if not result.success:
+                raise RuntimeError(result.error or "Firmware upgrade failed")
+        cracker.connect()
+        if not cracker.get_connection_status():
+            raise RuntimeError("Connection failed; inspect the device logs")
+        # The connected device is ready for configuration and acquisition.
+    finally:
+        cracker.disconnect()
 
-* a path with a canonical versioned filename is parsed automatically;
-* a non-standard filename must be supplied as an object containing both
-  ``path`` and ``version``;
-* a missing or invalid explicit version is rejected before installation; and
-* encrypted bitstream content is never inspected to infer its version.
+``upgrade()`` returns an ``UpgradeResult``. Inspect ``success`` before connecting,
+``changed`` to see whether device files or services changed, and ``before`` and
+``after`` for the component assessments. For a failure, retain ``failed_component``,
+``failed_stage`` and ``error`` for troubleshooting.
 
-Service resource names
-----------------------
+Use ``upgrade(force=True)`` only when you deliberately want to reinstall the
+selected firmware even when its versions already match. Components newer than
+the selected targets are protected from replacement unless you explicitly pass
+``allow_downgrade=True``. Confirm hardware compatibility before allowing a downgrade.
 
-Systemd unit filenames follow systemd conventions and remain:
+Recover after an unsuccessful upgrade
+-------------------------------------
 
-.. code-block:: text
+An upgrade is not an all-or-nothing operation. If a later component fails,
+earlier component or service changes can remain applied. Do not assume the
+previous device state has been restored.
 
-    daemon.service
-    server.service
-    bitstream.service
-    xvc.service
+Read the returned error, restore network access or replace the problematic
+firmware file as appropriate, then call ``check_upgrade()`` again. Retry
+``upgrade()`` when the reported problem has been resolved. Reconnect only after
+a successful result. If the device remains unreachable, retain the error and
+hardware details when requesting support.
 
-Packaged helper scripts use underscores:
+Use a custom firmware file
+---------------------------
 
-.. code-block:: text
+Normally, let the SDK select the firmware bundled for your hardware model.
+Supply ``artifacts`` only when you have a compatible custom file and know its
+component and version. A versioned filename can be passed directly; a filename
+without a recognized version must include an explicit version.
 
-    bitstream_update.sh
+.. code-block:: python
 
-Release checklist
------------------
+    from pathlib import Path
+    from cracknuts.cracker import CrackerS1
+    from cracknuts.cracker.upgrade import FirmwareArtifact
 
-Before publishing a firmware package:
+    cracker = CrackerS1("192.168.0.10")
+    bitstream = FirmwareArtifact(
+        component="bitstream",
+        path=Path("custom.bit.bin"),
+        version="0.1.0a18",
+    )
+    try:
+        artifacts = {"bitstream": bitstream}
+        check = cracker.check_upgrade(artifacts=artifacts)
+        print(check)
+        # After reviewing compatibility and the assessment:
+        if check.success and not check.host_outdated:
+            result = cracker.upgrade(artifacts=artifacts)
+            print(result)
+    finally:
+        cracker.disconnect()
 
-* confirm the compatibility target and hardware revision;
-* rename the artifact using the canonical pattern;
-* validate that the embedded or reported version matches the filename;
-* update every applicable ``map.toml`` entry;
-* confirm that every manifest reference resolves to an existing file;
-* confirm that no unreferenced root-level ``.bin`` files remain;
-* run the upgrade-component tests and build a clean wheel; and
-* inspect the wheel to ensure that no superseded artifact remains.
+A dictionary such as ``{"path": "/path/custom.bit.bin", "version": "0.1.0a18"}``
+can be used instead of ``FirmwareArtifact``. Only specified components are
+overridden; other components still use the SDK's bundled firmware. The version
+must describe the supplied file; encrypted bitstream content is not inspected
+to infer a version.
+
+For raw bitstreams, retain the ``.bit.bin`` suffix so the correct loader is
+selected. A readable version string does not establish hardware compatibility.
+Do not rename an incompatible file to make it appear suitable for another model.
+
+A custom override applies only to the check or upgrade call receiving it.
+A later ``connect()`` still checks against the SDK's bundled firmware; the
+override is not saved as a new connection target. A different custom version
+or file can therefore prevent normal connection.
+
+Packaged firmware is checked against its expected SHA-256 digest before use,
+and uploaded files are checked on the device before activation. A mismatch is
+an error to resolve, not a reason to disable verification. Obtain a fresh copy
+of the SDK package or the correct custom file, then repeat the check.
+
+See your model's API reference for the complete signatures and return types:
+:doc:`cracker_s1`, :doc:`cracker_g1`, :doc:`cracker_o1` and :doc:`cracker_f1`.

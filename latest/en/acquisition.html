@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="violet" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Acquisition API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="Firmware Versioning and Hardware Identification" href="firmware_versioning.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Acquisition API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="Device firmware checks and upgrades" href="firmware_versioning.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"light");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
@@ -59,7 +59,7 @@ data-aria-dark="Switch to auto color mode">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Firmware Versioning and Hardware Identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Device firmware checks and upgrades</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Acquisition API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -165,8 +165,8 @@ array rows; unwritten chunks do not occupy waveform storage.</p>
 <p>The writer chooses a batch size using all channels and fixed-length byte fields,
 targeting at most 8 MiB of input buffers. A larger single record is written as
 its own batch. Waveforms are copied into writer-owned memory, so a producer can
-reuse its input arrays after append returns. No experimental Zarr pipeline is
-required. Additional compression and storage working memory is outside this
+reuse its input arrays after append returns. Additional compression and
+storage working memory is outside this
 input-buffer budget.</p>
 <p>Valid captured records and committed records have different meanings:
 <code class="docutils literal notranslate"><span class="pre">wave_count</span></code> and progress <code class="docutils literal notranslate"><span class="pre">finished</span></code> count valid captures; <code class="docutils literal notranslate"><span class="pre">committed_count</span></code>
@@ -418,9 +418,10 @@ validation authoritative without inventing selectable UI choices.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>cracker</strong> (<em>CaptureDevice</em>) – Device providing public osc_* APIs.</p></li>
-<li><p><strong>interval</strong> (<em>float</em>) – Legacy minimum cycle interval in seconds, used when refresh_interval is omitted.</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) – Minimum cycle interval in seconds, combined with
+trace_fetch_interval when refresh_interval is omitted.</p></li>
 <li><p><strong>repeat_interval</strong> (<em>float</em>) – Initial automatic trigger timeout in seconds; ignored by normal and single modes.</p></li>
-<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Legacy cycle-interval preference, combined with interval at construction.</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) – Cycle interval in seconds, combined with interval when refresh_interval is omitted.</p></li>
 <li><p><strong>refresh_interval</strong> (<em>float</em><em> | </em><em>None</em>) – Requested start-to-start capture interval in seconds; device work may exceed it.</p></li>
 <li><p><strong>force_timeout</strong> (<em>float</em>) – Maximum wait for completion after force, in seconds.</p></li>
 </ul>
@@ -652,7 +653,7 @@ the shared selection again at its next capture boundary.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">start_repeat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_repeat"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Start automatic triggering through the legacy repeat entry point.</p>
+<dd><p>Start automatic triggering, forcing capture after the automatic trigger timeout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -711,7 +712,7 @@ the shared selection again at its next capture boundary.</p>
 <dl class="py property">
 <dt class="sig sig-object py">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
-<dd><p>Return the legacy alias for the capture cycle interval.</p>
+<dd><p>Return the requested capture start-to-start interval.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Requested capture interval in seconds, not a post-read sleep.</p>
@@ -810,58 +811,8 @@ an existing path is rejected before initialization and exclusive creation guards
 
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">config_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.config_cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Provide a legacy lifecycle extension point; default implementation does nothing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">config_scrat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.config_scrat"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Provide a legacy lifecycle extension point; default implementation does nothing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">connect_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Connect to cracker device.
-:return: None.
-:rtype: None</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">connect_net</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_net"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Provide a legacy lifecycle extension point; default implementation does nothing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">connect_scrat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_scrat"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Connect to scrat device.
 :return: None.
 :rtype: None</p>
 </dd></dl>
@@ -962,20 +913,6 @@ Expected structure: <code class="docutils literal notranslate"><span class="pre"
 </dl>
 </dd></dl>
 
-<dl class="py property">
-<dt class="sig sig-object py">
-<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file_path</span></span></dt>
-<dd><p>Legacy alias for dataset_dir.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Legacy alias for dataset_dir.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.finish"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
@@ -993,10 +930,10 @@ Expected structure: <code class="docutils literal notranslate"><span class="pre"
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">get_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.get_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Read the compatible task mode; zero is published after cleanup.</p>
+<dd><p>Read the current task mode; zero is published after cleanup.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Current legacy status value.</p>
+<dd class="field-odd"><p>Task mode code; zero means stopped and negative values mean paused.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>int</p>
@@ -1132,7 +1069,7 @@ return before the current user operation is executed.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Provide a legacy lifecycle extension point; default implementation does nothing.</p>
+<dd><p>Prepare experiment resources before init; the default performs no action.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -1367,20 +1304,6 @@ to its total parameter-attempt budget at launch.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>float</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">transfer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Provide a legacy lifecycle extension point; default implementation does nothing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1938,7 +1861,7 @@ dictionary from do_func when no associated data fields are needed.</p>
     <a href="firmware_versioning.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Firmware Versioning and Hardware Identification</div></div>
+        <span>Previous</span><div class="title">Device firmware checks and upgrades</div></div>
     </a>
   </div><div class="navigation-next">
     <a href="cracker_s1.html">
@@ -1970,7 +1893,7 @@ dictionary from do_func when no associated data fields are needed.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=d76ff2d9"></script>
+      <script src="_static/documentation_options.js?v=e09778b3"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -2005,7 +1928,7 @@ dictionary from do_func when no associated data fields are needed.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-accent-color="violet" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>固件版本与硬件标识 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="采集 API" href="acquisition.html" /><link rel="prev" title="Cracker 网络发现与配置" href="cracker_manager.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>设备固件检查与升级 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="采集 API" href="acquisition.html" /><link rel="prev" title="Cracker 网络发现与配置" href="cracker_manager.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"light");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
@@ -19,7 +19,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="固件版本与硬件标识"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="设备固件检查与升级"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -59,7 +59,7 @@ data-aria-dark="切换到自动模式">
         <div class="globaltoc" data-expand-depth="0"><ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">固件版本与硬件标识</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">设备固件检查与升级</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
@@ -78,18 +78,11 @@ data-aria-dark="切换到自动模式">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
-<li><a class="reference internal" href="#firmware-catalog-and-file-hashes">&#22266;&#20214;&#28165;&#21333;&#19982;&#25991;&#20214;&#21704;&#24076;</a></li>
-<li><a class="reference internal" href="#goals">&#30446;&#26631;</a></li>
-<li><a class="reference internal" href="#general-filename-rules">&#36890;&#29992;&#25991;&#20214;&#21517;&#35268;&#21017;</a><ul>
-<li><a class="reference internal" href="#software-version-format">&#36719;&#20214;&#29256;&#26412;&#26684;&#24335;</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#program-artifact-names">&#31243;&#24207;&#25991;&#20214;&#21629;&#21517;</a></li>
-<li><a class="reference internal" href="#bitstream-artifact-names">&#20301;&#27969;&#25991;&#20214;&#21629;&#21517;</a></li>
-<li><a class="reference internal" href="#hardware-identifiers-and-pcb-silkscreen">&#30828;&#20214;&#26631;&#35782;&#19982; PCB &#19997;&#21360;</a></li>
-<li><a class="reference internal" href="#firmware-manifest-rules">&#22266;&#20214;&#28165;&#21333;&#35268;&#21017;</a></li>
-<li><a class="reference internal" href="#service-resource-names">&#26381;&#21153;&#36164;&#28304;&#21517;&#31216;</a></li>
-<li><a class="reference internal" href="#release-checklist">&#21457;&#24067;&#26816;&#26597;&#28165;&#21333;</a></li>
+<li><a class="reference internal" href="#inspect-hardware-and-installed-versions">&#26597;&#30475;&#30828;&#20214;&#19982;&#24050;&#23433;&#35013;&#29256;&#26412;</a></li>
+<li><a class="reference internal" href="#check-whether-an-upgrade-is-needed">&#21028;&#26029;&#26159;&#21542;&#38656;&#35201;&#21319;&#32423;</a></li>
+<li><a class="reference internal" href="#install-the-sdk-s-firmware">&#23433;&#35013; SDK &#38543;&#21253;&#22266;&#20214;</a></li>
+<li><a class="reference internal" href="#recover-after-an-unsuccessful-upgrade">&#21319;&#32423;&#22833;&#36133;&#21518;&#30340;&#24674;&#22797;</a></li>
+<li><a class="reference internal" href="#use-a-custom-firmware-file">&#20351;&#29992;&#33258;&#23450;&#20041;&#22266;&#20214;&#25991;&#20214;</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -107,7 +100,7 @@ data-aria-dark="切换到自动模式">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">固件版本与硬件标识</strong>
+        <strong itemprop="name">设备固件检查与升级</strong>
         <meta itemprop="position" content="2" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -120,175 +113,111 @@ data-aria-dark="切换到自动模式">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="firmware-versioning-and-hardware-identification">
-<h1>固件版本与硬件标识<a class="headerlink" href="#firmware-versioning-and-hardware-identification" title="Link to this heading">#</a></h1>
-<p>本文规定 CrackNuts 固件文件、硬件标识和 PCB 丝印的标准命名及版本规则。RST 是权威源文件，Markdown 从此文件生成，不应独立编辑。</p>
-<section id="firmware-catalog-and-file-hashes">
-<h2>固件清单与文件哈希<a class="headerlink" href="#firmware-catalog-and-file-hashes" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">src/cracknuts/firmware/map.toml</span></code> 记录每个随包固件二进制的 SHA-256。SDK 校验清单映射和摘要记录，在使用每个本地文件前核对其摘要。设备也会在 SDK 切换活动符号链接之前，对暂存上传文件计算哈希。不匹配的文件会被拒绝。清单本身不需要独立签名或签名密钥，应保持 LF 换行。</p>
-<p>替换随包文件后，如文件名变化，先修改型号映射，再暂存二进制及映射变更。通过 <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pre-commit</span> <span class="pre">install</span></code> 安装一次本地钩子。提交时，钩子为完整暂存的固件变更刷新 SHA-256 表。清单有变化时，将生成的 <code class="docutils literal notranslate"><span class="pre">map.toml</span></code> 暂存后重试提交。钩子不修改 Git 暂存区，并拒绝不完整或未暂存的固件变更。</p>
-<p>手动刷新哈希：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/firmware_manifest.py<span class="w"> </span>--refresh-hashes
+          <section id="device-firmware-checks-and-upgrades">
+<h1>设备固件检查与升级<a class="headerlink" href="#device-firmware-checks-and-upgrades" title="Link to this heading">#</a></h1>
+<p>本指南介绍如何查看设备固件、判断是否需要更新，以及使用 CrackNuts SDK 安装固件。CrackerS1、CrackerG1、CrackerO1 和 CrackerF1 使用相同流程，请选择与实际设备对应的类。</p>
+<section id="inspect-hardware-and-installed-versions">
+<h2>查看硬件与已安装版本<a class="headerlink" href="#inspect-hardware-and-installed-versions" title="Link to this heading">#</a></h2>
+<p>设备必须已通电且网络可达。固件检查通过 SSH 进行，可以在 <code class="docutils literal notranslate"><span class="pre">connect()</span></code> 之前执行。报告连接或升级问题时，请保留设备地址和硬件标识。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="nb">print</span><span class="p">(</span><span class="n">cracker</span><span class="o">.</span><span class="n">get_hardware_model</span><span class="p">())</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">cracker</span><span class="o">.</span><span class="n">get_firmware_versions</span><span class="p">())</span>
+</span><span data-line="7"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="8">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
 </span></pre></div>
 </div>
-<p>二进制和更新后的清单应一起提交。刷新哈希会显式将当前文件登记为预期内容；普通校验不会用实际哈希替换不匹配的预期值。刷新时拒绝空文件和 Git LFS 指针。</p>
-<p>不修改文件地检查清单及其全部引用文件：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/firmware_manifest.py<span class="w"> </span>--check
-</span></pre></div>
-</div>
-<p>GitHub Actions 在目标为 <code class="docutils literal notranslate"><span class="pre">main</span></code> 的 PR、推送到 <code class="docutils literal notranslate"><span class="pre">main</span></code> 及发布构建中执行检查，使用检出的 Git LFS 二进制。若要阻止直接推送，应配置仓库规则，要求 PR 并将 <code class="docutils literal notranslate"><span class="pre">Verify</span> <span class="pre">firmware</span> <span class="pre">manifest</span></code> 设为必需检查。固件验证无需签名环境或签名密钥。</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_firmware_versions()</span></code> 返回当前型号支持的组件的已安装版本，例如 daemon、server、bitstream 和 XVC。值为 <code class="docutils literal notranslate"><span class="pre">None</span></code> 表示无法读取版本，不能据此认定组件不存在。无需分别查询各组件。</p>
 </section>
-<section id="goals">
-<h2>目标<a class="headerlink" href="#goals" title="Link to this heading">#</a></h2>
-<p>命名规则旨在让每个名称：</p>
+<section id="check-whether-an-upgrade-is-needed">
+<h2>判断是否需要升级<a class="headerlink" href="#check-whether-an-upgrade-is-needed" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">connect()</span></code> 在建立设备连接前检查硬件型号和已安装固件，不会自动安装固件。如果检查阻止了连接，请先查看 <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code> 的结果，再决定如何重试。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+</span><span data-line="7">    <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">check</span><span class="o">.</span><span class="n">components</span><span class="p">:</span>
+</span><span data-line="8">        <span class="nb">print</span><span class="p">(</span><span class="n">component</span><span class="o">.</span><span class="n">component</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">installed_version</span><span class="p">,</span>
+</span><span data-line="9">              <span class="n">component</span><span class="o">.</span><span class="n">target_version</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</span><span data-line="10"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="11">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>检查会将设备已安装的固件与 SDK 为该硬件型号随包提供的固件进行比较。安装前请阅读以下结果：</p>
 <ul class="simple">
-<li><p>无需查询构建元数据即可理解；</p></li>
-<li><p>在打包和部署过程中保持稳定；</p></li>
-<li><p>兼容 Python 与 PEP 440 版本解析；</p></li>
-<li><p>明确表达实际硬件兼容边界；</p></li>
-<li><p>不包含冗余 CPU 或架构信息。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">success=False</span></code>：无法完成检查。请读取 <code class="docutils literal notranslate"><span class="pre">error</span></code>，先解决报告的连接、文件或检查问题。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">host_outdated=True</span></code>：至少一个已安装组件比 SDK 选定的版本更新。请先更新 SDK，再重试连接。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_required=True</span></code>：至少一个组件需要更新或修复，可能是版本较旧、组件缺失，或受管理的文件损坏。</p></li>
+<li><p>检查成功且上述两个标志都未设置，表示已检查的组件符合选定固件，无需更新。</p></li>
 </ul>
-<p>目标 Cracker 的 CPU 和架构固定，因此随包固件文件名不应包含 <code class="docutils literal notranslate"><span class="pre">armv7</span></code>、<code class="docutils literal notranslate"><span class="pre">unknown-linux</span></code>、<code class="docutils literal notranslate"><span class="pre">musleabihf</span></code> 等字段。</p>
+<p>检查成功不代表已经升级。调用 <code class="docutils literal notranslate"><span class="pre">connect()</span></code> 后始终检查 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code>；连接失败时，对象可能保持未连接状态而不抛出异常。</p>
 </section>
-<section id="general-filename-rules">
-<h2>通用文件名规则<a class="headerlink" href="#general-filename-rules" title="Link to this heading">#</a></h2>
-<p>全部随包固件文件必须：</p>
-<ul class="simple">
-<li><p>使用小写 ASCII 字符；</p></li>
-<li><p>使用下划线分隔语义字段；</p></li>
-<li><p>保留版本号中的点；</p></li>
-<li><p>使用兼容 PEP 440 的软件版本；</p></li>
-<li><p>以 <code class="docutils literal notranslate"><span class="pre">.bin</span></code> 结尾；</p></li>
-<li><p>仅包含会影响文件选择的兼容信息。</p></li>
-</ul>
-<p>所有型号共用的文件不添加 <code class="docutils literal notranslate"><span class="pre">all</span></code> 或 <code class="docutils literal notranslate"><span class="pre">common</span></code>；省略型号字段就表示组件适用于整个 Cracker 平台。</p>
-<section id="software-version-format">
-<h3>软件版本格式<a class="headerlink" href="#software-version-format" title="Link to this heading">#</a></h3>
-<p>正式版本使用常规的三段版本号：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">0.8.0
-</span><span data-line="2">0.9.0
+<section id="install-the-sdk-s-firmware">
+<h2>安装 SDK 随包固件<a class="headerlink" href="#install-the-sdk-s-firmware" title="Link to this heading">#</a></h2>
+<p>升级前，请停止采集及其他正在使用该设备的操作。升级期间保持设备供电和网络连接稳定。升级可能重启设备服务，并使已有 SDK 连接失效。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="6">    <span class="k">if</span> <span class="ow">not</span> <span class="n">check</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="7">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">check</span><span class="o">.</span><span class="n">error</span> <span class="ow">or</span> <span class="s2">&quot;Firmware check failed&quot;</span><span class="p">)</span>
+</span><span data-line="8">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">host_outdated</span><span class="p">:</span>
+</span><span data-line="9">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Update the CrackNuts SDK before connecting&quot;</span><span class="p">)</span>
+</span><span data-line="10">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">update_required</span><span class="p">:</span>
+</span><span data-line="11">        <span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="12">        <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="13">            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">error</span> <span class="ow">or</span> <span class="s2">&quot;Firmware upgrade failed&quot;</span><span class="p">)</span>
+</span><span data-line="14">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="15">    <span class="k">if</span> <span class="ow">not</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_connection_status</span><span class="p">():</span>
+</span><span data-line="16">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Connection failed; inspect the device logs&quot;</span><span class="p">)</span>
+</span><span data-line="17">    <span class="c1"># The connected device is ready for configuration and acquisition.</span>
+</span><span data-line="18"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="19">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
 </span></pre></div>
 </div>
-<p>预发布和开发版本使用 PEP 440 形式：</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">0.5.6-alpha.3</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">0.5.6a3</span></code>。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">0.1.0-alpha.12</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">0.1.0a12</span></code>。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">0.1.0-alpha.17_tmp5</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">0.1.0a17.dev5</span></code>。</p></li>
-</ul>
+<p><code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">UpgradeResult</span></code>。连接前先检查 <code class="docutils literal notranslate"><span class="pre">success</span></code>；通过 <code class="docutils literal notranslate"><span class="pre">changed</span></code> 判断设备文件或服务是否变化，通过 <code class="docutils literal notranslate"><span class="pre">before</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after</span></code> 查看各组件的检查结果。失败时请保留 <code class="docutils literal notranslate"><span class="pre">failed_component</span></code>、<code class="docutils literal notranslate"><span class="pre">failed_stage</span></code> 和 <code class="docutils literal notranslate"><span class="pre">error</span></code>，便于排查。</p>
+<p>只有明确希望在版本一致时仍重新安装选定固件，才使用 <code class="docutils literal notranslate"><span class="pre">upgrade(force=True)</span></code>。比选定目标版本更新的组件默认受到保护，不会被替换；必须显式传入 <code class="docutils literal notranslate"><span class="pre">allow_downgrade=True</span></code> 才允许降级。允许降级前，请确认硬件兼容性。</p>
 </section>
+<section id="recover-after-an-unsuccessful-upgrade">
+<h2>升级失败后的恢复<a class="headerlink" href="#recover-after-an-unsuccessful-upgrade" title="Link to this heading">#</a></h2>
+<p>升级并非全成或全败的操作。后续组件失败时，之前的组件或服务修改可能已经生效，不要假定设备已恢复到先前状态。</p>
+<p>读取返回的错误，根据问题恢复网络访问或更换有问题的固件文件，然后再次调用 <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code>。解决报告的问题后，再重试 <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code>。只有结果成功后才重新连接。若设备仍无法访问，请在寻求支持时提供错误和硬件信息。</p>
 </section>
-<section id="program-artifact-names">
-<h2>程序文件命名<a class="headerlink" href="#program-artifact-names" title="Link to this heading">#</a></h2>
-<p>支持全部 Cracker 型号的程序使用：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;component&gt;_&lt;version&gt;.bin
+<section id="use-a-custom-firmware-file">
+<h2>使用自定义固件文件<a class="headerlink" href="#use-a-custom-firmware-file" title="Link to this heading">#</a></h2>
+<p>通常应由 SDK 为硬件型号选择随包固件。只有拿到兼容的自定义文件，并明确其组件和版本时，才提供 <code class="docutils literal notranslate"><span class="pre">artifacts</span></code>。带有版本号的文件名可直接传入；文件名没有可识别版本时，必须显式提供版本。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.upgrade</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirmwareArtifact</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="6"><span class="n">bitstream</span> <span class="o">=</span> <span class="n">FirmwareArtifact</span><span class="p">(</span>
+</span><span data-line="7">    <span class="n">component</span><span class="o">=</span><span class="s2">&quot;bitstream&quot;</span><span class="p">,</span>
+</span><span data-line="8">    <span class="n">path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;custom.bit.bin&quot;</span><span class="p">),</span>
+</span><span data-line="9">    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.1.0a18&quot;</span><span class="p">,</span>
+</span><span data-line="10"><span class="p">)</span>
+</span><span data-line="11"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="12">    <span class="n">artifacts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="n">bitstream</span><span class="p">}</span>
+</span><span data-line="13">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="n">artifacts</span><span class="p">)</span>
+</span><span data-line="14">    <span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+</span><span data-line="15">    <span class="c1"># After reviewing compatibility and the assessment:</span>
+</span><span data-line="16">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">success</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">check</span><span class="o">.</span><span class="n">host_outdated</span><span class="p">:</span>
+</span><span data-line="17">        <span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="n">artifacts</span><span class="p">)</span>
+</span><span data-line="18">        <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span><span data-line="19"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="20">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
 </span></pre></div>
 </div>
-<p>示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">daemon_0.8.0.bin
-</span><span data-line="2">server_0.9.0.bin
-</span></pre></div>
-</div>
-<p>型号专用程序在版本号之前加入兼容目标：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;component&gt;_&lt;model&gt;_&lt;version&gt;.bin
-</span></pre></div>
-</div>
-<p>例如 XVC 目前仅用于 F1：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">xvc_f1_0.1.0.bin
-</span></pre></div>
-</div>
-<p>若将来存在真正只适用于 F1 的 Server 构建，则命名为：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">server_f1_1.0.0.bin
-</span></pre></div>
-</div>
-<p>不能只为名称一致而添加型号字段；型号字段代表兼容约束。</p>
-</section>
-<section id="bitstream-artifact-names">
-<h2>位流文件命名<a class="headerlink" href="#bitstream-artifact-names" title="Link to this heading">#</a></h2>
-<p>位流同时绑定产品型号和硬件修订，标准形式为：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_&lt;model&gt;_hw_&lt;hardware-version&gt;_fw_&lt;firmware-version&gt;.bin
-</span></pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">hw</span></code> 表示 PCB 硬件修订，<code class="docutils literal notranslate"><span class="pre">fw</span></code> 表示 PEP 440 位流固件版本。两者语义不同，标签必须保留。</p>
-<p>示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_f1_hw_0.1_fw_0.1.0a12.bin
-</span><span data-line="2">bitstream_g1_hw_0.1_fw_0.0.0a9.bin
-</span><span data-line="3">bitstream_o1_hw_0.1_fw_0.1.0a6.bin
-</span><span data-line="4">bitstream_s1_hw_2.0_fw_0.1.0a17.bin
-</span></pre></div>
-</div>
-<p>通过 <code class="docutils literal notranslate"><span class="pre">fpgautil</span></code> 加载的原始位流必须保留 <code class="docutils literal notranslate"><span class="pre">.bit.bin</span></code> 后缀。例如随包 G1D alpha.24 原始文件为 <code class="docutils literal notranslate"><span class="pre">bitstream_g1_hw_1.2_fw_0.0.0a24.bit.bin</span></code>。加载器用此后缀区分原始位流和旧版加密 <code class="docutils literal notranslate"><span class="pre">.bin</span></code> 格式。</p>
-</section>
-<section id="hardware-identifiers-and-pcb-silkscreen">
-<h2>硬件标识与 PCB 丝印<a class="headerlink" href="#hardware-identifiers-and-pcb-silkscreen" title="Link to this heading">#</a></h2>
-<p>不能用 <code class="docutils literal notranslate"><span class="pre">s1d</span></code> 这样未解释的字母后缀表示硬件修订。标准标识形式为：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;family&gt;_hw_&lt;major&gt;.&lt;minor&gt;
-</span></pre></div>
-</div>
-<p>PCB 丝印、生产记录、固件清单、诊断输出及主机兼容逻辑应一致使用同一标识。</p>
-<p>目前已确认的 S1 迁移为：</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">s1d</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">s1_hw_2.0</span></code>。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cracker_s1d_v1.0</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">s1_hw_2.0</span></code>。</p></li>
-</ul>
-<p>因此，S1 硬件 2.0 的位流应使用如下名称：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_s1_hw_2.0_fw_0.1.0a17.bin
-</span></pre></div>
-</div>
-<p>其他系列不得机械转换字母后缀。例如 F1D、G1D 需要明确产品决策，将每个旧标识映射到具体硬件修订。</p>
-</section>
-<section id="firmware-manifest-rules">
-<h2>固件清单规则<a class="headerlink" href="#firmware-manifest-rules" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">firmware/map.toml</span></code> 是设备报告的硬件标识到组件固件选择的权威兼容映射。</p>
-<p>清单必须同时满足：</p>
-<ul class="simple">
-<li><p>清单引用的每个文件都存在于 <code class="docutils literal notranslate"><span class="pre">firmware/</span></code>；</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">firmware/</span></code> 根目录的每个 <code class="docutils literal notranslate"><span class="pre">.bin</span></code> 都至少被一个硬件条目引用；</p></li>
-<li><p>每个硬件条目选择当前 daemon、server 和 bitstream；</p></li>
-<li><p>XVC 等型号专用组件仅出现在支持的型号中；</p></li>
-<li><p>值保持为简单文件名字符串，不使用重复存储版本字段的对象；</p></li>
-<li><p>所有清单引用切换到替代文件后，移除被替代的文件。</p></li>
-</ul>
-<p>随包目标版本必须由固件文件名解析：</p>
-<ul class="simple">
-<li><p>daemon、server 和 XVC 的目标版本来自文件名，并通过设备上对应的 <code class="docutils literal notranslate"><span class="pre">get_xxx_version()</span></code> 方法验证；</p></li>
-<li><p>所选位流版本来自 <code class="docutils literal notranslate"><span class="pre">current.bit.bin</span></code> 的链接目标。</p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">get_firmware_versions()</span></code> 是统一的公共查询入口，通过一次 SSH 快照读取该型号支持的全部组件，返回组件到版本的映射。调用方不必分别查询 daemon、server、bitstream 或 XVC。</p>
-<p>自定义升级文件遵循以下规则：</p>
-<ul class="simple">
-<li><p>标准版本化文件名路径会自动解析；</p></li>
-<li><p>非标准文件名必须以对象提供，包含 <code class="docutils literal notranslate"><span class="pre">path</span></code>、<code class="docutils literal notranslate"><span class="pre">version</span></code> 两个字段；</p></li>
-<li><p>缺失或无效的显式版本在安装前会被拒绝；</p></li>
-<li><p>绝不通过检查加密位流内容来推断版本。</p></li>
-</ul>
-</section>
-<section id="service-resource-names">
-<h2>服务资源名称<a class="headerlink" href="#service-resource-names" title="Link to this heading">#</a></h2>
-<p>Systemd 单元文件名遵循 systemd 约定，保持为：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">daemon.service
-</span><span data-line="2">server.service
-</span><span data-line="3">bitstream.service
-</span><span data-line="4">xvc.service
-</span></pre></div>
-</div>
-<p>随包辅助脚本使用下划线：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">bitstream_update.sh
-</span></pre></div>
-</div>
-</section>
-<section id="release-checklist">
-<h2>发布检查清单<a class="headerlink" href="#release-checklist" title="Link to this heading">#</a></h2>
-<p>发布固件包前：</p>
-<ul class="simple">
-<li><p>确认兼容目标和硬件修订；</p></li>
-<li><p>按标准模式重命名固件文件；</p></li>
-<li><p>验证内嵌或报告的版本与文件名一致；</p></li>
-<li><p>更新全部适用的 <code class="docutils literal notranslate"><span class="pre">map.toml</span></code> 条目；</p></li>
-<li><p>确认所有清单引用都对应存在的文件；</p></li>
-<li><p>确认根目录没有未引用的 <code class="docutils literal notranslate"><span class="pre">.bin</span></code> 文件；</p></li>
-<li><p>运行升级组件测试并构建干净的 wheel；</p></li>
-<li><p>检查 wheel，确保没有被替代的旧固件残留。</p></li>
-</ul>
+<p>也可使用 <code class="docutils literal notranslate"><span class="pre">{&quot;path&quot;:</span> <span class="pre">&quot;/path/custom.bit.bin&quot;,</span> <span class="pre">&quot;version&quot;:</span> <span class="pre">&quot;0.1.0a18&quot;}</span></code> 这样的字典代替 <code class="docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code>。仅覆盖指定组件，其他组件仍使用 SDK 的随包固件。版本号必须对应实际提供的文件；SDK 不会检查加密 bitstream 的内容来推断版本。</p>
+<p>原始 bitstream 文件应保留 <code class="docutils literal notranslate"><span class="pre">.bit.bin</span></code> 后缀，以便选择正确的加载器。能够读取版本字符串并不能证明硬件兼容。不要通过重命名不兼容文件，使其看起来适用于其他型号。</p>
+<p>自定义覆盖仅对收到它的检查或升级调用生效。之后的 <code class="docutils literal notranslate"><span class="pre">connect()</span></code> 仍会检查 SDK 随包固件；覆盖不会保存为新的连接目标。因此，自定义版本或文件与随包固件不同时，可能无法正常连接。</p>
+<p>随包固件在使用前会核对预期的 SHA-256 摘要，上传文件在启用前也会在设备上校验。摘要不匹配应作为错误处理，不能据此停用校验。请重新获取 SDK 安装包或正确的自定义文件，再重复检查。</p>
+<p>完整的方法签名和返回类型请参阅对应型号的 API 参考：<a class="reference internal" href="cracker_s1.html"><span class="doc">CrackerS1 API</span></a>、<a class="reference internal" href="cracker_g1.html"><span class="doc">CrackerG1 API</span></a>、<a class="reference internal" href="cracker_o1.html"><span class="doc">CrackerO1 API</span></a> 和 <a class="reference internal" href="cracker_f1.html"><span class="doc">CrackerF1 API</span></a>。</p>
 </section>
 </section>
 
@@ -333,7 +262,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=75a09487"></script>
+      <script src="_static/documentation_options.js?v=42ead0a9"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -369,7 +298,7 @@ data-aria-dark="切换到自动模式">
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-alpha.1</span>
+      <span class="docs-badge-version">0.32.0-alpha.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>
