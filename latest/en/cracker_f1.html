@@ -149,6 +149,13 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#uart-receive-fifo-clear">uart_receive_fifo_clear</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#gpio">GPIO</a><ul>
+<li><a class="reference internal" href="#gpio-read">gpio_read</a></li>
+<li><a class="reference internal" href="#gpio-write">gpio_write</a></li>
+<li><a class="reference internal" href="#gpio-set-mode">gpio_set_mode</a></li>
+<li><a class="reference internal" href="#gpio-release-outputs">gpio_release_outputs</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#nutf-power-sequencing">NutF power sequencing</a><ul>
 <li><a class="reference internal" href="#nutf-apply-power-sequence">nutf_apply_power_sequence</a></li>
 <li><a class="reference internal" href="#nutf-update-power-sequence">nutf_update_power_sequence</a></li>
@@ -193,7 +200,7 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="crackerf1-api">
 <h1>CrackerF1 API<a class="headerlink" href="#crackerf1-api" title="Link to this heading">#</a></h1>
-<p>F1 combines oscilloscope, UART and NutF power sequencing. Do not copy
+<p>F1 combines oscilloscope, UART, GPIO and NutF power sequencing. Do not copy
 S1 SPI/I2C or Nut supply examples to this device. Readback leaves sampling
 clock and phase unknown; missing UART or NutF values remain unknown too.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ConfigF1</span></code> groups <code class="docutils literal notranslate"><span class="pre">osc</span></code>, <code class="docutils literal notranslate"><span class="pre">uart</span></code> and <code class="docutils literal notranslate"><span class="pre">nutf</span></code>. Its loader accepts only
@@ -326,6 +333,13 @@ callbacks short. Host capture selection has its own subscription mechanism.</p>
 <li><p><a class="reference internal" href="#cracker-f1-func-uart-receive-fifo-remained"><span class="std std-ref">uart_receive_fifo_remained</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-uart-receive-fifo-dump"><span class="std std-ref">uart_receive_fifo_dump</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-uart-receive-fifo-clear"><span class="std std-ref">uart_receive_fifo_clear</span></a></p></li>
+</ul>
+<p><strong>GPIO</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#cracker-f1-func-gpio-read"><span class="std std-ref">gpio_read</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-f1-func-gpio-write"><span class="std std-ref">gpio_write</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-f1-func-gpio-set-mode"><span class="std std-ref">gpio_set_mode</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-f1-func-gpio-release-outputs"><span class="std std-ref">gpio_release_outputs</span></a></p></li>
 </ul>
 <p><strong>NutF power sequencing</strong></p>
 <ul class="simple">
@@ -2309,6 +2323,125 @@ UART IO should be enabled.</p>
 
 </section>
 </section>
+<section id="gpio">
+<h2>GPIO<a class="headerlink" href="#gpio" title="Link to this heading">#</a></h2>
+<p>The GPIO methods require a connected F1 with firmware that exposes the shared
+S1/F1 GPIO register map. Pin names are case-insensitive. Supported pins are
+<code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL09</span></code>, <code class="docutils literal notranslate"><span class="pre">GP02</span></code>, <code class="docutils literal notranslate"><span class="pre">GP03</span></code>, and <code class="docutils literal notranslate"><span class="pre">CFG01</span></code> through <code class="docutils literal notranslate"><span class="pre">CFG03</span></code>.
+These methods operate directly on the device.</p>
+<section id="gpio-read">
+<span id="cracker-f1-func-gpio-read"></span><h3>gpio_read<a class="headerlink" href="#gpio-read" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">gpio_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin_id</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Read the level state of a digital IO pin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The pin level, zero or one.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – The pin name is not a string.</p></li>
+<li><p><strong>ValueError</strong> – Arguments are outside the supported range.</p></li>
+<li><p><strong>CrackerConnectionError</strong> – The device is disconnected or communication fails.</p></li>
+<li><p><strong>CrackerDeviceError</strong> – The server rejects an operation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="gpio-write">
+<span id="cracker-f1-func-gpio-write"></span><h3>gpio_write<a class="headerlink" href="#gpio-write" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">gpio_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Set the level state of a digital IO pin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p></li>
+<li><p><strong>value</strong> (<em>int</em>) – Pin level state: <code class="docutils literal notranslate"><span class="pre">1</span></code> for high, <code class="docutils literal notranslate"><span class="pre">0</span></code> for low.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None after successful completion.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – The pin name is not a string.</p></li>
+<li><p><strong>ValueError</strong> – Arguments are outside the supported range.</p></li>
+<li><p><strong>CrackerConnectionError</strong> – The device is disconnected or communication fails.</p></li>
+<li><p><strong>CrackerDeviceError</strong> – The server rejects an operation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="gpio-set-mode">
+<span id="cracker-f1-func-gpio-set-mode"></span><h3>gpio_set_mode<a class="headerlink" href="#gpio-set-mode" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">gpio_set_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pin_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Set the operating mode of a digital IO pin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p></li>
+<li><p><strong>mode</strong> (<em>int</em><em> | </em><em>str</em>) – Pin operating mode: <code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;INPUT&quot;</span></code> for input mode, <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;OUTPUT&quot;</span></code> for output mode.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None after successful completion.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – The pin name is not a string.</p></li>
+<li><p><strong>ValueError</strong> – Arguments are outside the supported range.</p></li>
+<li><p><strong>CrackerConnectionError</strong> – The device is disconnected or communication fails.</p></li>
+<li><p><strong>CrackerDeviceError</strong> – The server rejects an operation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="gpio-release-outputs">
+<span id="cracker-f1-func-gpio-release-outputs"></span><h3>gpio_release_outputs<a class="headerlink" href="#gpio-release-outputs" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">gpio_release_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Release every mapped GPIO output by setting its direction to input.</p>
+<p>Retain output latch values and unrelated direction bits. Stop at the
+first failed register operation, leaving earlier pin changes applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None after all mapped outputs have been released.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CrackerError</strong> – A register or connection operation fails.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
 <section id="nutf-power-sequencing">
 <h2>NutF power sequencing<a class="headerlink" href="#nutf-power-sequencing" title="Link to this heading">#</a></h2>
 <section id="nutf-apply-power-sequence">
@@ -2663,7 +2796,7 @@ no retry or rollback is performed.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=6601abc7"></script>
+      <script src="_static/documentation_options.js?v=c2792fde"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -2698,7 +2831,7 @@ no retry or rollback is performed.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.0</span>
+      <span class="docs-badge-version">0.32.0-beta.1</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

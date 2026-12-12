@@ -1,0 +1,683 @@
+CrackerF1 API
+=============
+
+F1 combines oscilloscope, UART, GPIO and NutF power sequencing. Do not copy
+S1 SPI/I2C or Nut supply examples to this device. Readback leaves sampling
+clock and phase unknown; missing UART or NutF values remain unknown too.
+
+``ConfigF1`` groups ``osc``, ``uart`` and ``nutf``. Its loader accepts only
+nested configuration and rejects flat settings and host channel flags.
+Use ``capture_config`` explicitly to select channels for host fetching.
+Inspect the NutF sequence API before applying target rail settings.
+
+API contract and connection lifecycle
+-------------------------------------
+
+An address is required at construction. Creating an object does not connect.
+One instance represents one physical device for its whole lifetime; use a
+new instance for another device. ``set_address()`` changes only the local
+endpoint for that same device, for example after a network address change.
+
+``connect()`` verifies the hardware model and installed firmware. It does
+not automatically install or upgrade firmware. A failed check, required repair,
+or firmware newer than the SDK can leave the object disconnected without a
+raised exception. Check ``get_connection_status()`` before device operations.
+Inspect ``check_upgrade()`` and explicitly call ``upgrade()`` when appropriate;
+inspect its result before reconnecting. The normal connection retains device
+settings rather than applying the default configuration.
+
+Public device commands return their documented payload directly, or ``None``
+for acknowledged writes. Do not unpack them as ``(status, data)``.
+Disconnected guarded operations raise ``CrackerNotConnectedError``;
+transport and protocol errors raise subclasses of ``CrackerError``.
+Some readback APIs return ``None`` on failure. CAN commands also raise
+exceptions and return payloads directly; follow each method contract.
+
+Configuration and host capture selection
+----------------------------------------
+
+``get_default_config()`` creates a request, not a device-state snapshot.
+``get_current_config()`` performs readback and returns a detached model
+configuration or ``None`` on read/decode failure; a missing connection may
+raise. Unknown leaves are ``None`` and must not be replaced with defaults
+when presenting confirmed state. Mutating a returned dataclass does not
+write hardware. ``write_config_to_cracker(request)`` applies its groups in
+model-specific order, skips unknown fields and can leave earlier writes
+applied when a later operation fails.
+
+``capture_config.channels`` selects which analog channels the host fetches.
+It is independent of hardware configuration and not saved as part of the
+device configuration. ``osc_channel_enable()``
+and their disable variants change host selection, not an ADC power switch.
+Set the hardware record length with ``osc_sample_length()``; acquisition
+``sample_length`` and ``sample_offset`` select a read window within it.
+
+``on_config_changed(listener)`` delivers synchronous typed events with
+``kind`` equal to ``changed``, ``refreshed`` or ``invalidated``. Patches may
+omit groups and fields. Each subscriber receives its own copy. Call the
+returned unsubscribe function when disposing a view or observer; keep
+callbacks short. Host capture selection has its own subscription mechanism.
+
+Connection example
+------------------
+
+.. code-block:: python
+
+    from cracknuts.cracker import CrackerF1
+
+    cracker = CrackerF1("192.168.0.10")
+    try:
+        cracker.connect()
+        if not cracker.get_connection_status():
+            raise RuntimeError("Connection not established; inspect firmware check logs")
+        config = cracker.get_current_config()
+        if config is not None:
+            print(config.osc.sample_length)
+    finally:
+        cracker.disconnect()
+
+Function category index
+-----------------------
+
+**Connection, configuration and maintenance**
+
+- :ref:`__init__ <cracker-f1-func-__init__>`
+- :ref:`register_read <cracker-f1-func-register_read>`
+- :ref:`register_write <cracker-f1-func-register_write>`
+- :ref:`on_config_changed <cracker-f1-func-on_config_changed>`
+- :ref:`discover_devices <cracker-f1-func-discover_devices>`
+- :ref:`set_device_ip <cracker-f1-func-set_device_ip>`
+- :ref:`set_address <cracker-f1-func-set_address>`
+- :ref:`get_address <cracker-f1-func-get_address>`
+- :ref:`set_logging_level <cracker-f1-func-set_logging_level>`
+- :ref:`get_uri <cracker-f1-func-get_uri>`
+- :ref:`connect <cracker-f1-func-connect>`
+- :ref:`upgrade <cracker-f1-func-upgrade>`
+- :ref:`check_upgrade <cracker-f1-func-check_upgrade>`
+- :ref:`get_bitstream_version <cracker-f1-func-get_bitstream_version>`
+- :ref:`get_firmware_version <cracker-f1-func-get_firmware_version>`
+- :ref:`get_firmware_versions <cracker-f1-func-get_firmware_versions>`
+- :ref:`disconnect <cracker-f1-func-disconnect>`
+- :ref:`reconnect <cracker-f1-func-reconnect>`
+- :ref:`get_connection_status <cracker-f1-func-get_connection_status>`
+- :ref:`send_and_receive <cracker-f1-func-send_and_receive>`
+- :ref:`send_with_command <cracker-f1-func-send_with_command>`
+- :ref:`set_logger_info_payload_max_length <cracker-f1-func-set_logger_info_payload_max_length>`
+- :ref:`set_logger_debug_payload_max_length <cracker-f1-func-set_logger_debug_payload_max_length>`
+- :ref:`get_default_config <cracker-f1-func-get_default_config>`
+- :ref:`get_current_config <cracker-f1-func-get_current_config>`
+- :ref:`write_config_to_cracker <cracker-f1-func-write_config_to_cracker>`
+- :ref:`dump_config <cracker-f1-func-dump_config>`
+- :ref:`load_config_from_file <cracker-f1-func-load_config_from_file>`
+- :ref:`load_config_from_str <cracker-f1-func-load_config_from_str>`
+- :ref:`get_sn <cracker-f1-func-get_sn>`
+- :ref:`get_hardware_model <cracker-f1-func-get_hardware_model>`
+
+**Oscilloscope and waveform reads**
+
+- :ref:`osc_arm <cracker-f1-func-osc_arm>`
+- :ref:`osc_force <cracker-f1-func-osc_force>`
+- :ref:`osc_is_triggered <cracker-f1-func-osc_is_triggered>`
+- :ref:`osc_get_analog_wave <cracker-f1-func-osc_get_analog_wave>`
+- :ref:`osc_get_digital_wave <cracker-f1-func-osc_get_digital_wave>`
+- :ref:`osc_channel_enable <cracker-f1-func-osc_channel_enable>`
+- :ref:`osc_channel_disable <cracker-f1-func-osc_channel_disable>`
+- :ref:`osc_trigger_mode <cracker-f1-func-osc_trigger_mode>`
+- :ref:`osc_trigger_source <cracker-f1-func-osc_trigger_source>`
+- :ref:`osc_trigger_edge <cracker-f1-func-osc_trigger_edge>`
+- :ref:`osc_trigger_level <cracker-f1-func-osc_trigger_level>`
+- :ref:`osc_sample_delay <cracker-f1-func-osc_sample_delay>`
+- :ref:`osc_sample_length <cracker-f1-func-osc_sample_length>`
+- :ref:`osc_channel_gain <cracker-f1-func-osc_channel_gain>`
+- :ref:`osc_sample_clock <cracker-f1-func-osc_sample_clock>`
+- :ref:`osc_sample_clock_phase <cracker-f1-func-osc_sample_clock_phase>`
+
+**UART**
+
+- :ref:`uart_io_enable <cracker-f1-func-uart_io_enable>`
+- :ref:`uart_io_disable <cracker-f1-func-uart_io_disable>`
+- :ref:`uart_reset <cracker-f1-func-uart_reset>`
+- :ref:`uart_config <cracker-f1-func-uart_config>`
+- :ref:`uart_transmit_receive <cracker-f1-func-uart_transmit_receive>`
+- :ref:`uart_transmit <cracker-f1-func-uart_transmit>`
+- :ref:`uart_receive <cracker-f1-func-uart_receive>`
+- :ref:`uart_receive_fifo_remained <cracker-f1-func-uart_receive_fifo_remained>`
+- :ref:`uart_receive_fifo_dump <cracker-f1-func-uart_receive_fifo_dump>`
+- :ref:`uart_receive_fifo_clear <cracker-f1-func-uart_receive_fifo_clear>`
+
+**GPIO**
+
+- :ref:`gpio_read <cracker-f1-func-gpio_read>`
+- :ref:`gpio_write <cracker-f1-func-gpio_write>`
+- :ref:`gpio_set_mode <cracker-f1-func-gpio_set_mode>`
+- :ref:`gpio_release_outputs <cracker-f1-func-gpio_release_outputs>`
+
+**NutF power sequencing**
+
+- :ref:`nutf_apply_power_sequence <cracker-f1-func-nutf_apply_power_sequence>`
+- :ref:`nutf_update_power_sequence <cracker-f1-func-nutf_update_power_sequence>`
+- :ref:`nutf_config_power_sequence <cracker-f1-func-nutf_config_power_sequence>`
+- :ref:`nutf_power_on <cracker-f1-func-nutf_power_on>`
+- :ref:`nutf_power_off <cracker-f1-func-nutf_power_off>`
+- :ref:`nutf_cold_reboot <cracker-f1-func-nutf_cold_reboot>`
+- :ref:`nutf_soft_reboot <cracker-f1-func-nutf_soft_reboot>`
+- :ref:`nutf_reset <cracker-f1-func-nutf_reset>`
+- :ref:`nutf_set_pudc_b <cracker-f1-func-nutf_set_pudc_b>`
+
+Model configuration
+-------------------
+
+.. autoclass:: cracknuts.cracker.devices.f1.config_f1.ConfigF1
+    :members:
+
+.. autoclass:: cracknuts.cracker.devices.f1.config_f1.ConfigChangesF1
+
+Connection, configuration and maintenance
+-----------------------------------------
+
+.. _cracker-f1-func-__init__:
+
+__init__
+~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.__init__
+
+.. _cracker-f1-func-register_read:
+
+register_read
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.register_read
+
+.. _cracker-f1-func-register_write:
+
+register_write
+~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.register_write
+
+.. _cracker-f1-func-on_config_changed:
+
+on_config_changed
+~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.on_config_changed
+
+.. _cracker-f1-func-discover_devices:
+
+discover_devices
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.discover_devices
+
+.. _cracker-f1-func-set_device_ip:
+
+set_device_ip
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.set_device_ip
+
+.. _cracker-f1-func-set_address:
+
+set_address
+~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.set_address
+
+.. _cracker-f1-func-get_address:
+
+get_address
+~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_address
+
+.. _cracker-f1-func-set_logging_level:
+
+set_logging_level
+~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.set_logging_level
+
+.. _cracker-f1-func-get_uri:
+
+get_uri
+~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_uri
+
+.. _cracker-f1-func-connect:
+
+connect
+~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.connect
+
+.. _cracker-f1-func-upgrade:
+
+upgrade
+~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.upgrade
+
+.. _cracker-f1-func-check_upgrade:
+
+check_upgrade
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.check_upgrade
+
+.. _cracker-f1-func-get_bitstream_version:
+
+get_bitstream_version
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_bitstream_version
+
+.. _cracker-f1-func-get_firmware_version:
+
+get_firmware_version
+~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_firmware_version
+
+.. _cracker-f1-func-get_firmware_versions:
+
+get_firmware_versions
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_firmware_versions
+
+.. _cracker-f1-func-disconnect:
+
+disconnect
+~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.disconnect
+
+.. _cracker-f1-func-reconnect:
+
+reconnect
+~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.reconnect
+
+.. _cracker-f1-func-get_connection_status:
+
+get_connection_status
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_connection_status
+
+.. _cracker-f1-func-send_and_receive:
+
+send_and_receive
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.send_and_receive
+
+.. _cracker-f1-func-send_with_command:
+
+send_with_command
+~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.send_with_command
+
+.. _cracker-f1-func-set_logger_info_payload_max_length:
+
+set_logger_info_payload_max_length
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.set_logger_info_payload_max_length
+
+.. _cracker-f1-func-set_logger_debug_payload_max_length:
+
+set_logger_debug_payload_max_length
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.set_logger_debug_payload_max_length
+
+.. _cracker-f1-func-get_default_config:
+
+get_default_config
+~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_default_config
+
+.. _cracker-f1-func-get_current_config:
+
+get_current_config
+~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_current_config
+
+.. _cracker-f1-func-write_config_to_cracker:
+
+write_config_to_cracker
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.write_config_to_cracker
+
+.. _cracker-f1-func-dump_config:
+
+dump_config
+~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.dump_config
+
+.. _cracker-f1-func-load_config_from_file:
+
+load_config_from_file
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.load_config_from_file
+
+.. _cracker-f1-func-load_config_from_str:
+
+load_config_from_str
+~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.load_config_from_str
+
+.. _cracker-f1-func-get_sn:
+
+get_sn
+~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_sn
+
+.. _cracker-f1-func-get_hardware_model:
+
+get_hardware_model
+~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_hardware_model
+
+Oscilloscope and waveform reads
+-------------------------------
+
+.. _cracker-f1-func-osc_arm:
+
+osc_arm
+~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_arm
+
+.. _cracker-f1-func-osc_force:
+
+osc_force
+~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_force
+
+.. _cracker-f1-func-osc_is_triggered:
+
+osc_is_triggered
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_is_triggered
+
+.. _cracker-f1-func-osc_get_analog_wave:
+
+osc_get_analog_wave
+~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_get_analog_wave
+
+.. _cracker-f1-func-osc_get_digital_wave:
+
+osc_get_digital_wave
+~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_get_digital_wave
+
+.. _cracker-f1-func-osc_channel_enable:
+
+osc_channel_enable
+~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_channel_enable
+
+.. _cracker-f1-func-osc_channel_disable:
+
+osc_channel_disable
+~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_channel_disable
+
+.. _cracker-f1-func-osc_trigger_mode:
+
+osc_trigger_mode
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_trigger_mode
+
+.. _cracker-f1-func-osc_trigger_source:
+
+osc_trigger_source
+~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_trigger_source
+
+.. _cracker-f1-func-osc_trigger_edge:
+
+osc_trigger_edge
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_trigger_edge
+
+.. _cracker-f1-func-osc_trigger_level:
+
+osc_trigger_level
+~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_trigger_level
+
+.. _cracker-f1-func-osc_sample_delay:
+
+osc_sample_delay
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_sample_delay
+
+.. _cracker-f1-func-osc_sample_length:
+
+osc_sample_length
+~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_sample_length
+
+.. _cracker-f1-func-osc_channel_gain:
+
+osc_channel_gain
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_channel_gain
+
+.. _cracker-f1-func-osc_sample_clock:
+
+osc_sample_clock
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_sample_clock
+
+.. _cracker-f1-func-osc_sample_clock_phase:
+
+osc_sample_clock_phase
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_sample_clock_phase
+
+UART
+----
+
+.. _cracker-f1-func-uart_io_enable:
+
+uart_io_enable
+~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_io_enable
+
+.. _cracker-f1-func-uart_io_disable:
+
+uart_io_disable
+~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_io_disable
+
+.. _cracker-f1-func-uart_reset:
+
+uart_reset
+~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_reset
+
+.. _cracker-f1-func-uart_config:
+
+uart_config
+~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_config
+
+.. _cracker-f1-func-uart_transmit_receive:
+
+uart_transmit_receive
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_transmit_receive
+
+.. _cracker-f1-func-uart_transmit:
+
+uart_transmit
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_transmit
+
+.. _cracker-f1-func-uart_receive:
+
+uart_receive
+~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_receive
+
+.. _cracker-f1-func-uart_receive_fifo_remained:
+
+uart_receive_fifo_remained
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_receive_fifo_remained
+
+.. _cracker-f1-func-uart_receive_fifo_dump:
+
+uart_receive_fifo_dump
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_receive_fifo_dump
+
+.. _cracker-f1-func-uart_receive_fifo_clear:
+
+uart_receive_fifo_clear
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_receive_fifo_clear
+
+GPIO
+----
+
+The GPIO methods require a connected F1 with firmware that exposes the shared
+S1/F1 GPIO register map. Pin names are case-insensitive. Supported pins are
+``PL00`` through ``PL09``, ``GP02``, ``GP03``, and ``CFG01`` through ``CFG03``.
+These methods operate directly on the device.
+
+.. _cracker-f1-func-gpio_read:
+
+gpio_read
+~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_read
+
+.. _cracker-f1-func-gpio_write:
+
+gpio_write
+~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_write
+
+.. _cracker-f1-func-gpio_set_mode:
+
+gpio_set_mode
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_set_mode
+
+.. _cracker-f1-func-gpio_release_outputs:
+
+gpio_release_outputs
+~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_release_outputs
+
+NutF power sequencing
+---------------------
+
+.. _cracker-f1-func-nutf_apply_power_sequence:
+
+nutf_apply_power_sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_apply_power_sequence
+
+.. _cracker-f1-func-nutf_update_power_sequence:
+
+nutf_update_power_sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_update_power_sequence
+
+.. _cracker-f1-func-nutf_config_power_sequence:
+
+nutf_config_power_sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_config_power_sequence
+
+.. _cracker-f1-func-nutf_power_on:
+
+nutf_power_on
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_power_on
+
+.. _cracker-f1-func-nutf_power_off:
+
+nutf_power_off
+~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_power_off
+
+.. _cracker-f1-func-nutf_cold_reboot:
+
+nutf_cold_reboot
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_cold_reboot
+
+.. _cracker-f1-func-nutf_soft_reboot:
+
+nutf_soft_reboot
+~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_soft_reboot
+
+.. _cracker-f1-func-nutf_reset:
+
+nutf_reset
+~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_reset
+
+.. _cracker-f1-func-nutf_set_pudc_b:
+
+nutf_set_pudc_b
+~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_set_pudc_b

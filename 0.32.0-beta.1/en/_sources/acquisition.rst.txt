@@ -1,0 +1,142 @@
+Acquisition API
+===============
+
+``Acquisition`` owns the shared capture loop and task lifecycle.
+``ScopeAcquisition`` observes waveforms without experiment callbacks or dataset
+ownership. ``PowerAcquisition`` adds target operations and Zarr storage;
+``GlitchAcquisition`` adds parameter scanning and injection outcomes. Use
+``PowerAcquisitionBuilder`` or ``cracknuts.simple_power_acq()`` to bind ordinary
+power experiment callbacks.
+
+Connection ownership and execution
+----------------------------------
+
+The caller connects the device before starting an acquisition and retains
+ownership of that connection. Acquisition construction does not connect.
+Tasks reserve a device while running, including cleanup; wait for the current
+task to finish before handing the device to another acquisition.
+
+``run()`` starts a persistent power acquisition in the background; ``test()``
+starts debugging without writing a dataset. Debugging can be used without a
+Jupyter UI. ``run_sync()`` and ``test_sync()`` execute synchronously. Formal
+runs freeze capture settings after initialization, while debugging resolves
+live settings at capture boundaries. A running formal experiment should not
+be reconfigured through independent device calls.
+
+``stop()`` requests cancellation. ``wait(timeout)`` waits for work, cleanup,
+device release and final state publication, and returns whether completion
+was reached. For background work inspect ``last_error`` after waiting, or
+subscribe through ``on_error()``. Synchronous failures propagate after cleanup.
+Observers execute on the publishing thread and should return promptly; retain
+and call unsubscribe functions when their consumers are disposed.
+
+Experiment hooks and capture order
+----------------------------------
+
+Implement ``init()`` for experiment setup, ``do(count)`` for each target
+operation, and ``finish()`` for cleanup. Builder callbacks receive the Cracker
+instance, and the operation callback also receives the capture index.
+``do()`` returns the metadata dictionary documented by PowerAcquisition;
+waveform fetching is handled by the capture engine.
+
+Each attempt prepares the experiment, arms the device, runs the target
+operation, waits for triggering and reads the selected waveform channels.
+Scope observation also supports a direct-force branch. Only validated current
+captures update the last-wave snapshot. Attempt count, valid waveform count
+and committed dataset count are distinct; an unsuccessful attempt is not a
+saved trace. Finalization is attempted even after partial initialization or a
+capture failure. Cleanup failure can leave data on disk and must be inspected.
+
+Batch storage and saved-record counts
+-------------------------------------
+
+Persistent power acquisition writes Zarr format 3 with bounded buffering and
+sharding. Each curve remains one logical chunk (very long waveforms are split
+at the sample limit). Up to 64 records share one shard, reducing small files
+and amortizing metadata updates. The planned record count preallocates sparse
+array rows; unwritten chunks do not occupy waveform storage.
+
+The writer chooses a batch size using all channels and fixed-length byte fields,
+targeting at most 8 MiB of input buffers. A larger single record is written as
+its own batch. Waveforms are copied into writer-owned memory, so a producer can
+reuse its input arrays after append returns. Additional compression and
+storage working memory is outside this
+input-buffer budget.
+
+Valid captured records and committed records have different meanings:
+``wave_count`` and progress ``finished`` count valid captures; ``committed_count``
+and progress ``committed`` count records whose entire batch has been written and
+whose commit boundary has been updated. A buffered record is not yet saved.
+Slow acquisition can retain up to 63 records in memory until a batch fills or
+the run ends. Normal stop flushes the final partial batch before completing the
+dataset and reporting the final saved count. Capture-operation failures also
+attempt cleanup. A storage failure disables the writer and leaves an unfinished
+store; recovery retains only the already committed prefix. A process crash may
+lose the pending batch. These boundaries are application-level guarantees, not
+multi-array transactions or an fsync/power-loss durability guarantee.
+
+For direct storage use, ``TraceDataset.create(..., buffered=True)`` opts into
+this behavior. ``writer.accepted_count`` includes buffered records,
+``writer.pending_count`` counts the unsaved tail, and ``writer.record_count``
+counts committed records. Call ``finish()`` or use a normal context exit before
+reading. Direct creation defaults to ``buffered=False`` for immediate commits;
+processing-result writers also retain immediate commits. New stores use format
+3; existing format-2 and format-3 stores remain readable without conversion.
+
+Waveform read window and output paths
+-------------------------------------
+
+``sample_length`` and ``sample_offset`` configure the host read window, not
+hardware sampling. ``sample_length`` is the number of samples read per channel;
+``-1`` resolves the device record length after experiment initialization.
+``sample_offset`` is the zero-based read start within the record, not hardware
+sampling delay or trigger timing. Ensure that the requested window fits the
+available record. A nonzero offset does not automatically shorten a ``-1`` read.
+For a complete record, use ``sample_length=-1`` and ``sample_offset=0``.
+Configure hardware record length separately with ``osc_sample_length()``.
+
+``dataset_dir`` selects the output directory. Without ``data_path``, each
+persistent run creates a timestamp-named ``.zarr`` dataset in that directory.
+``data_path`` overrides the directory with an explicit dataset path. Existing
+paths are rejected before initialization, and exclusive creation protects
+against paths occupied after that check. Initialization hooks that change the
+output path are still subject to exclusive creation. Cleanup hooks still run
+when execution fails. No automatic overwrite or rename is performed.
+
+The workbench presents these as a save directory and an optional dataset name,
+with a fixed ``.zarr`` suffix. An empty name clears ``data_path``. The workbench retains a session list of successful captures with their absolute
+paths and completion times. Each completed capture adds one entry regardless of
+its waveform count. A numeric badge opens the list after writing and lifecycle
+cleanup succeed. Paths can be copied in full. Clearing the list removes UI
+metadata only, never dataset files. Views sharing a context share this list; a
+new context starts empty. Debugging, cancellation and failed tasks add no entries.
+Creation alone does not guarantee a completed task; a later failure can leave data.
+Directory browsing refers to the Python host, including remote Notebook kernels.
+
+Public API
+----------
+
+.. autoclass:: cracknuts.acquisition.acquisition.Acquisition
+    :members:
+
+.. autoclass:: cracknuts.scope.scope_acquisition.ScopeAcquisition
+    :members:
+    :inherited-members:
+
+.. autoclass:: cracknuts.acquisition.power_acquisition.PowerAcquisition
+    :members:
+    :inherited-members:
+    :exclude-members: connect_scrat, connect_net, config_scrat, config_cracker, transfer, file_path
+
+.. autoclass:: cracknuts.acquisition.power_acquisition.PowerAcquisitionBuilder
+    :members:
+
+.. autoclass:: cracknuts.acquisition.glitch_acquisition.GlitchAcquisition
+    :members:
+    :inherited-members:
+    :exclude-members: connect_scrat, connect_net, config_scrat, config_cracker, transfer, file_path
+
+.. autoclass:: cracknuts.acquisition.glitch_acquisition.GlitchAcquisitionBuilder
+    :members:
+
+.. autofunction:: cracknuts.simple_power_acq

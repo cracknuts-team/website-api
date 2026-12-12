@@ -1,7 +1,7 @@
 CrackerF1 API
 =============
 
-F1 combines oscilloscope, UART and NutF power sequencing. Do not copy
+F1 combines oscilloscope, UART, GPIO and NutF power sequencing. Do not copy
 S1 SPI/I2C or Nut supply examples to this device. Readback leaves sampling
 clock and phase unknown; missing UART or NutF values remain unknown too.
 
@@ -144,6 +144,13 @@ Function category index
 - :ref:`uart_receive_fifo_remained <cracker-f1-func-uart_receive_fifo_remained>`
 - :ref:`uart_receive_fifo_dump <cracker-f1-func-uart_receive_fifo_dump>`
 - :ref:`uart_receive_fifo_clear <cracker-f1-func-uart_receive_fifo_clear>`
+
+**GPIO**
+
+- :ref:`gpio_read <cracker-f1-func-gpio_read>`
+- :ref:`gpio_write <cracker-f1-func-gpio_write>`
+- :ref:`gpio_set_mode <cracker-f1-func-gpio_set_mode>`
+- :ref:`gpio_release_outputs <cracker-f1-func-gpio_release_outputs>`
 
 **NutF power sequencing**
 
@@ -572,6 +579,42 @@ uart_receive_fifo_clear
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 .. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.uart_receive_fifo_clear
+
+GPIO
+----
+
+The GPIO methods require a connected F1 with firmware that exposes the shared
+S1/F1 GPIO register map. Pin names are case-insensitive. Supported pins are
+``PL00`` through ``PL09``, ``GP02``, ``GP03``, and ``CFG01`` through ``CFG03``.
+These methods operate directly on the device.
+
+.. _cracker-f1-func-gpio_read:
+
+gpio_read
+~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_read
+
+.. _cracker-f1-func-gpio_write:
+
+gpio_write
+~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_write
+
+.. _cracker-f1-func-gpio_set_mode:
+
+gpio_set_mode
+~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_set_mode
+
+.. _cracker-f1-func-gpio_release_outputs:
+
+gpio_release_outputs
+~~~~~~~~~~~~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_release_outputs
 
 NutF power sequencing
 ---------------------
