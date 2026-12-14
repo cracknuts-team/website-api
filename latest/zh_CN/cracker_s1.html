@@ -121,8 +121,7 @@ data-aria-dark="切换到自动模式">
 <li><a class="reference internal" href="#osc-arm">osc_arm</a></li>
 <li><a class="reference internal" href="#osc-force">osc_force</a></li>
 <li><a class="reference internal" href="#osc-is-triggered">osc_is_triggered</a></li>
-<li><a class="reference internal" href="#osc-get-analog-wave">osc_get_analog_wave</a></li>
-<li><a class="reference internal" href="#osc-get-digital-wave">osc_get_digital_wave</a></li>
+<li><a class="reference internal" href="#osc-get-wave">osc_get_wave</a></li>
 <li><a class="reference internal" href="#osc-channel-enable">osc_channel_enable</a></li>
 <li><a class="reference internal" href="#osc-channel-disable">osc_channel_disable</a></li>
 <li><a class="reference internal" href="#osc-trigger-mode">osc_trigger_mode</a></li>
@@ -186,7 +185,6 @@ data-aria-dark="切换到自动模式">
 <li><a class="reference internal" href="#gpio-read">gpio_read</a></li>
 <li><a class="reference internal" href="#gpio-write">gpio_write</a></li>
 <li><a class="reference internal" href="#gpio-set-mode">gpio_set_mode</a></li>
-<li><a class="reference internal" href="#gpio-release-outputs">gpio_release_outputs</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#target-power-clock-and-reset">&#30446;&#26631;&#20379;&#30005;&#12289;&#26102;&#38047;&#19982;&#22797;&#20301;</a><ul>
@@ -314,8 +312,7 @@ data-aria-dark="切换到自动模式">
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-arm"><span class="std std-ref">osc_arm</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-force"><span class="std std-ref">osc_force</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-is-triggered"><span class="std std-ref">osc_is_triggered</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-s1-func-osc-get-analog-wave"><span class="std std-ref">osc_get_analog_wave</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-s1-func-osc-get-digital-wave"><span class="std std-ref">osc_get_digital_wave</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-s1-func-osc-get-wave"><span class="std std-ref">osc_get_wave</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-channel-enable"><span class="std std-ref">osc_channel_enable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-channel-disable"><span class="std std-ref">osc_channel_disable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-osc-trigger-mode"><span class="std std-ref">osc_trigger_mode</span></a></p></li>
@@ -379,7 +376,6 @@ data-aria-dark="切换到自动模式">
 <li><p><a class="reference internal" href="#cracker-s1-func-gpio-read"><span class="std std-ref">gpio_read</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-gpio-write"><span class="std std-ref">gpio_write</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-s1-func-gpio-set-mode"><span class="std std-ref">gpio_set_mode</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-s1-func-gpio-release-outputs"><span class="std std-ref">gpio_release_outputs</span></a></p></li>
 </ul>
 <p><strong>目标供电、时钟与复位</strong></p>
 <ul class="simple">
@@ -1393,39 +1389,34 @@ data-aria-dark="切换到自动模式">
 </dd></dl>
 
 </section>
-<section id="osc-get-analog-wave">
-<span id="cracker-s1-func-osc-get-analog-wave"></span><h3>osc_get_analog_wave<a class="headerlink" href="#osc-get-analog-wave" title="Link to this heading">#</a></h3>
+<section id="osc-get-wave">
+<span id="cracker-s1-func-osc-get-wave"></span><h3>osc_get_wave<a class="headerlink" href="#osc-get-wave" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerS1.</span></span><span class="sig-name descname"><span class="pre">osc_get_analog_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>获取模拟波形。</p>
+<span class="sig-prename descclassname"><span class="pre">CrackerS1.</span></span><span class="sig-name descname"><span class="pre">osc_get_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>读取已采集波形的有符号 16 位采样点。</p>
+<p>设备须已连接并完成采集。返回数组包含响应中的所有完整采样点。需要精确点数时，请检查数组长度。</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>channel</strong> (<em>int</em><em>|</em><em>str</em>) -- 模拟通道，可使用 0、1 或 'A'、'B'。</p></li>
-<li><p><strong>offset</strong> (<em>int</em>) -- 模拟波形的读取偏移。</p></li>
-<li><p><strong>sample_count</strong> (<em>int</em>) -- 模拟波形的读取采样点数。</p></li>
+<li><p><strong>channel</strong> (<em>int</em><em> | </em><em>str</em>) -- 通道 0 或 1，也可用 &quot;A&quot; 或 &quot;B&quot;。</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) -- 从零开始的首个采样点索引。</p></li>
+<li><p><strong>sample_count</strong> (<em>int</em>) -- 请求读取的采样点数。</p></li>
 </ul>
 </dd>
 <dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>解码后的 NumPy 采样数组；设备失败抛出异常。</p>
+<dd class="field-even"><p>一维 numpy.int16 采样数组。</p>
 </dd>
 <dt class="field-odd">返回类型<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
+<dd class="field-odd"><p>numpy.ndarray</p>
 </dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="osc-get-digital-wave">
-<span id="cracker-s1-func-osc-get-digital-wave"></span><h3>osc_get_digital_wave<a class="headerlink" href="#osc-get-digital-wave" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerS1.</span></span><span class="sig-name descname"><span class="pre">osc_get_digital_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>通过共享 Server 会话读取数字波形。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回类型<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></span></p>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 通道不受支持。</p></li>
+<li><p><strong>struct.error</strong> -- 偏移或点数无法编码为无符号 32 位整数。</p></li>
+<li><p><strong>CrackerInvalidResponseError</strong> -- 设备未返回数据，或响应含有不完整的采样点。</p></li>
+<li><p><strong>CrackerError</strong> -- 设备未连接或拒绝请求。</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1556,8 +1547,9 @@ data-aria-dark="切换到自动模式">
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerS1.</span></span><span class="sig-name descname"><span class="pre">osc_trigger_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>设置当前组装型号的采集触发源。</p>
-<p>S1/G1/O1 通过现有 Server 命令接受 N/A/B/P/R/V、NUT/CHA/CHB/PROTOCOL/RESET/VOLTAGE 或索引 0 到 5。F1 接受 N/A/B/P、NUTF_GPIO/CHA/CHB/PROTOCOL 或寄存器编码 0 到 7，并写入基地址 0x43C20000、偏移 0x001C 的寄存器。</p>
+<dd><p>Set the capture trigger source using the server command.</p>
+<p>Accept N/A/B/P/R/V, NUT/CHA/CHB/PROTOCOL/RESET/VOLTAGE,
+or indexes 0 through 5.</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>source</strong> (<em>int</em><em> | </em><em>str</em>) -- 触发源名称或数值编码。</p>
@@ -3255,7 +3247,7 @@ data-aria-dark="切换到自动模式">
 <dd><p>读取数字 I/O 引脚电平。</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pin_id</strong> (<em>str</em>) -- 由设备型号定义的引脚名，不区分大小写。</p>
+<dd class="field-odd"><p><strong>pin_id</strong> (<em>str</em>) -- 不区分大小写的 S1 引脚名。可用引脚为 <code class="docutils literal notranslate"><span class="pre">PL00</span></code> 至 <code class="docutils literal notranslate"><span class="pre">PL09</span></code>、<code class="docutils literal notranslate"><span class="pre">GP02</span></code>、<code class="docutils literal notranslate"><span class="pre">GP03</span></code> 及 <code class="docutils literal notranslate"><span class="pre">CFG01</span></code> 至 <code class="docutils literal notranslate"><span class="pre">CFG03</span></code>。</p>
 </dd>
 <dt class="field-even">返回<span class="colon">:</span></dt>
 <dd class="field-even"><p>引脚电平，零或一。</p>
@@ -3284,7 +3276,7 @@ data-aria-dark="切换到自动模式">
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pin_id</strong> (<em>str</em>) -- 由设备型号定义的引脚名，不区分大小写。</p></li>
+<li><p><strong>pin_id</strong> (<em>str</em>) -- 不区分大小写的 S1 引脚名。可用引脚为 <code class="docutils literal notranslate"><span class="pre">PL00</span></code> 至 <code class="docutils literal notranslate"><span class="pre">PL09</span></code>、<code class="docutils literal notranslate"><span class="pre">GP02</span></code>、<code class="docutils literal notranslate"><span class="pre">GP03</span></code> 及 <code class="docutils literal notranslate"><span class="pre">CFG01</span></code> 至 <code class="docutils literal notranslate"><span class="pre">CFG03</span></code>。</p></li>
 <li><p><strong>value</strong> (<em>int</em>) -- 引脚电平：<code class="docutils literal notranslate"><span class="pre">1</span></code> 为高，<code class="docutils literal notranslate"><span class="pre">0</span></code> 为低。</p></li>
 </ul>
 </dd>
@@ -3315,7 +3307,7 @@ data-aria-dark="切换到自动模式">
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pin_id</strong> (<em>str</em>) -- 由设备型号定义的引脚名，不区分大小写。</p></li>
+<li><p><strong>pin_id</strong> (<em>str</em>) -- 不区分大小写的 S1 引脚名。可用引脚为 <code class="docutils literal notranslate"><span class="pre">PL00</span></code> 至 <code class="docutils literal notranslate"><span class="pre">PL09</span></code>、<code class="docutils literal notranslate"><span class="pre">GP02</span></code>、<code class="docutils literal notranslate"><span class="pre">GP03</span></code> 及 <code class="docutils literal notranslate"><span class="pre">CFG01</span></code> 至 <code class="docutils literal notranslate"><span class="pre">CFG03</span></code>。</p></li>
 <li><p><strong>mode</strong> (<em>int</em><em> | </em><em>str</em>) -- 引脚模式：<code class="docutils literal notranslate"><span class="pre">1</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;INPUT&quot;</span></code> 为输入，<code class="docutils literal notranslate"><span class="pre">0</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;OUTPUT&quot;</span></code> 为输出。</p></li>
 </ul>
 </dd>
@@ -3332,27 +3324,6 @@ data-aria-dark="切换到自动模式">
 <li><p><strong>CrackerConnectionError</strong> -- 设备未连接或通信失败。</p></li>
 <li><p><strong>CrackerDeviceError</strong> -- Server 拒绝操作。</p></li>
 </ul>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="gpio-release-outputs">
-<span id="cracker-s1-func-gpio-release-outputs"></span><h3>gpio_release_outputs<a class="headerlink" href="#gpio-release-outputs" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerS1.</span></span><span class="sig-name descname"><span class="pre">gpio_release_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
-<dd><p>将全部映射的 GPIO 方向设为输入，释放输出。</p>
-<p>保留输出锁存值及无关方向位。首个寄存器操作失败时停止，之前的引脚变更保持生效。</p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>全部映射输出释放后返回 None。</p>
-</dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-<dt class="field-odd">抛出<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>CrackerError</strong> -- 寄存器或连接操作失败。</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3914,7 +3885,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=b0ad8c14"></script>
+      <script src="_static/documentation_options.js?v=87e7c83a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -3950,7 +3921,7 @@ data-aria-dark="切换到自动模式">
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.1</span>
+      <span class="docs-badge-version">0.32.0-beta.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

@@ -121,8 +121,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#osc-arm">osc_arm</a></li>
 <li><a class="reference internal" href="#osc-force">osc_force</a></li>
 <li><a class="reference internal" href="#osc-is-triggered">osc_is_triggered</a></li>
-<li><a class="reference internal" href="#osc-get-analog-wave">osc_get_analog_wave</a></li>
-<li><a class="reference internal" href="#osc-get-digital-wave">osc_get_digital_wave</a></li>
+<li><a class="reference internal" href="#osc-get-wave">osc_get_wave</a></li>
 <li><a class="reference internal" href="#osc-channel-enable">osc_channel_enable</a></li>
 <li><a class="reference internal" href="#osc-channel-disable">osc_channel_disable</a></li>
 <li><a class="reference internal" href="#osc-trigger-mode">osc_trigger_mode</a></li>
@@ -367,8 +366,7 @@ callbacks short. Host capture selection has its own subscription mechanism.</p>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-arm"><span class="std std-ref">osc_arm</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-force"><span class="std std-ref">osc_force</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-is-triggered"><span class="std std-ref">osc_is_triggered</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-g1-func-osc-get-analog-wave"><span class="std std-ref">osc_get_analog_wave</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-g1-func-osc-get-digital-wave"><span class="std std-ref">osc_get_digital_wave</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-g1-func-osc-get-wave"><span class="std std-ref">osc_get_wave</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-channel-enable"><span class="std std-ref">osc_channel_enable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-channel-disable"><span class="std std-ref">osc_channel_disable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-g1-func-osc-trigger-mode"><span class="std std-ref">osc_trigger_mode</span></a></p></li>
@@ -1553,39 +1551,36 @@ existing hardware trigger source, mode, edge and level remain in effect.</p>
 </dd></dl>
 
 </section>
-<section id="osc-get-analog-wave">
-<span id="cracker-g1-func-osc-get-analog-wave"></span><h3>osc_get_analog_wave<a class="headerlink" href="#osc-get-analog-wave" title="Link to this heading">#</a></h3>
+<section id="osc-get-wave">
+<span id="cracker-g1-func-osc-get-wave"></span><h3>osc_get_wave<a class="headerlink" href="#osc-get-wave" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">osc_get_analog_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Get the analog wave.</p>
+<span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">osc_get_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Read signed 16-bit samples from a captured waveform.</p>
+<p>The device must be connected and a capture must be available.
+The returned array contains all complete samples in the reply.
+Check its length if an exact sample count is required.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>channel</strong> (<em>int</em><em>|</em><em>str</em>) – The channel of the analog wave. It can be either 0, 1, or ‘A’, ‘B’.</p></li>
-<li><p><strong>offset</strong> (<em>int</em>) – the offset of the analog wave.</p></li>
-<li><p><strong>sample_count</strong> (<em>int</em>) – the sample count of the analog wave.</p></li>
+<li><p><strong>channel</strong> (<em>int</em><em> | </em><em>str</em>) – Channel 0 or 1, also accepted as “A” or “B”.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Zero-based index of the first sample to read.</p></li>
+<li><p><strong>sample_count</strong> (<em>int</em>) – Number of samples to request.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Decoded samples as a NumPy array. Device failures raise exceptions.</p>
+<dd class="field-even"><p>One-dimensional array of decoded samples with dtype numpy.int16.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
+<dd class="field-odd"><p>numpy.ndarray</p>
 </dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="osc-get-digital-wave">
-<span id="cracker-g1-func-osc-get-digital-wave"></span><h3>osc_get_digital_wave<a class="headerlink" href="#osc-get-digital-wave" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">osc_get_digital_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Read a digital waveform using the shared server session.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></span></p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the channel is unsupported.</p></li>
+<li><p><strong>struct.error</strong> – If the offset or count cannot be encoded as an unsigned 32-bit integer.</p></li>
+<li><p><strong>CrackerInvalidResponseError</strong> – If the reply has no payload or contains an incomplete sample.</p></li>
+<li><p><strong>CrackerError</strong> – If the device is disconnected or rejects the request.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1725,11 +1720,9 @@ for pattern trigger mode.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">osc_trigger_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Set the capture trigger source for the assembled model.</p>
-<p>S1/G1/O1 accept N/A/B/P/R/V, NUT/CHA/CHB/PROTOCOL/RESET/VOLTAGE,
-or indexes 0 through 5, using the existing server command.
-F1 accepts N/A/B/P, NUTF_GPIO/CHA/CHB/PROTOCOL, or register codes
-0 through 7. F1 writes register 0x001C at base 0x43C20000.</p>
+<dd><p>Set the capture trigger source using the server command.</p>
+<p>Accept N/A/B/P/R/V, NUT/CHA/CHB/PROTOCOL/RESET/VOLTAGE,
+or indexes 0 through 5.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>source</strong> (<em>int</em><em> | </em><em>str</em>) – Trigger source name or numeric code.</p>
@@ -4665,7 +4658,7 @@ are invalid, or a required default voltage cannot be read.</p></li>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=c2792fde"></script>
+      <script src="_static/documentation_options.js?v=f581a5b4"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -4700,7 +4693,7 @@ are invalid, or a required default voltage cannot be read.</p></li>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.1</span>
+      <span class="docs-badge-version">0.32.0-beta.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

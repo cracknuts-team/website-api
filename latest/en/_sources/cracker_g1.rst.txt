@@ -118,8 +118,7 @@ Function category index
 - :ref:`osc_arm <cracker-g1-func-osc_arm>`
 - :ref:`osc_force <cracker-g1-func-osc_force>`
 - :ref:`osc_is_triggered <cracker-g1-func-osc_is_triggered>`
-- :ref:`osc_get_analog_wave <cracker-g1-func-osc_get_analog_wave>`
-- :ref:`osc_get_digital_wave <cracker-g1-func-osc_get_digital_wave>`
+- :ref:`osc_get_wave <cracker-g1-func-osc_get_wave>`
 - :ref:`osc_channel_enable <cracker-g1-func-osc_channel_enable>`
 - :ref:`osc_channel_disable <cracker-g1-func-osc_channel_disable>`
 - :ref:`osc_trigger_mode <cracker-g1-func-osc_trigger_mode>`
@@ -476,19 +475,12 @@ osc_is_triggered
 
 .. automethod:: cracknuts.cracker.devices.g1.cracker_g1.CrackerG1.osc_is_triggered
 
-.. _cracker-g1-func-osc_get_analog_wave:
+.. _cracker-g1-func-osc_get_wave:
 
-osc_get_analog_wave
-~~~~~~~~~~~~~~~~~~~
+osc_get_wave
+~~~~~~~~~~~~
 
-.. automethod:: cracknuts.cracker.devices.g1.cracker_g1.CrackerG1.osc_get_analog_wave
-
-.. _cracker-g1-func-osc_get_digital_wave:
-
-osc_get_digital_wave
-~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.g1.cracker_g1.CrackerG1.osc_get_digital_wave
+.. automethod:: cracknuts.cracker.devices.g1.cracker_g1.CrackerG1.osc_get_wave
 
 .. _cracker-g1-func-osc_channel_enable:
 

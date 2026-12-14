@@ -191,6 +191,10 @@ data-aria-dark="切换到自动模式">
 <section id="use-a-custom-firmware-file">
 <h2>使用自定义固件文件<a class="headerlink" href="#use-a-custom-firmware-file" title="Link to this heading">#</a></h2>
 <p>通常应由 SDK 为硬件型号选择随包固件。只有拿到兼容的自定义文件，并明确其组件和版本时，才提供 <code class="docutils literal notranslate"><span class="pre">artifacts</span></code>。带有版本号的文件名可直接传入；文件名没有可识别版本时，必须显式提供版本。</p>
+<p>Model-specific artifacts use <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;_&lt;hardware-model&gt;_&lt;firmware-version&gt;</span></code>.
+For F1D v1.0, use names such as <code class="docutils literal notranslate"><span class="pre">server_f1d-v1.0_0.10.4a3.bin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bitstream_f1d-v1.0_0.1.0a18.bit.bin</span></code>. Common server builds use
+<code class="docutils literal notranslate"><span class="pre">server_&lt;version&gt;.bin</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 </span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
 </span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.upgrade</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirmwareArtifact</span>
@@ -262,7 +266,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=b0ad8c14"></script>
+      <script src="_static/documentation_options.js?v=87e7c83a"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -298,7 +302,7 @@ data-aria-dark="切换到自动模式">
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.1</span>
+      <span class="docs-badge-version">0.32.0-beta.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

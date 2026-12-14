@@ -121,8 +121,7 @@ Function category index
 - :ref:`osc_arm <cracker-s1-func-osc_arm>`
 - :ref:`osc_force <cracker-s1-func-osc_force>`
 - :ref:`osc_is_triggered <cracker-s1-func-osc_is_triggered>`
-- :ref:`osc_get_analog_wave <cracker-s1-func-osc_get_analog_wave>`
-- :ref:`osc_get_digital_wave <cracker-s1-func-osc_get_digital_wave>`
+- :ref:`osc_get_wave <cracker-s1-func-osc_get_wave>`
 - :ref:`osc_channel_enable <cracker-s1-func-osc_channel_enable>`
 - :ref:`osc_channel_disable <cracker-s1-func-osc_channel_disable>`
 - :ref:`osc_trigger_mode <cracker-s1-func-osc_trigger_mode>`
@@ -186,7 +185,6 @@ Function category index
 - :ref:`gpio_read <cracker-s1-func-gpio_read>`
 - :ref:`gpio_write <cracker-s1-func-gpio_write>`
 - :ref:`gpio_set_mode <cracker-s1-func-gpio_set_mode>`
-- :ref:`gpio_release_outputs <cracker-s1-func-gpio_release_outputs>`
 
 **Target power, clock and reset**
 
@@ -461,19 +459,12 @@ osc_is_triggered
 
 .. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.osc_is_triggered
 
-.. _cracker-s1-func-osc_get_analog_wave:
+.. _cracker-s1-func-osc_get_wave:
 
-osc_get_analog_wave
-~~~~~~~~~~~~~~~~~~~
+osc_get_wave
+~~~~~~~~~~~~
 
-.. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.osc_get_analog_wave
-
-.. _cracker-s1-func-osc_get_digital_wave:
-
-osc_get_digital_wave
-~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.osc_get_digital_wave
+.. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.osc_get_wave
 
 .. _cracker-s1-func-osc_channel_enable:
 
@@ -825,13 +816,6 @@ gpio_set_mode
 ~~~~~~~~~~~~~
 
 .. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.gpio_set_mode
-
-.. _cracker-s1-func-gpio_release_outputs:
-
-gpio_release_outputs
-~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.s1.cracker_s1.CrackerS1.gpio_release_outputs
 
 Target power, clock and reset
 -----------------------------

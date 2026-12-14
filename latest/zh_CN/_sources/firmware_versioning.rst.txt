@@ -126,6 +126,11 @@ Supply ``artifacts`` only when you have a compatible custom file and know its
 component and version. A versioned filename can be passed directly; a filename
 without a recognized version must include an explicit version.
 
+Model-specific artifacts use ``<component>_<hardware-model>_<firmware-version>``.
+For F1D v1.0, use names such as ``server_f1d-v1.0_0.10.4a3.bin`` and
+``bitstream_f1d-v1.0_0.1.0a18.bit.bin``. Common server builds use
+``server_<version>.bin``.
+
 .. code-block:: python
 
     from pathlib import Path

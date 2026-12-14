@@ -118,8 +118,7 @@ Function category index
 - :ref:`osc_arm <cracker-f1-func-osc_arm>`
 - :ref:`osc_force <cracker-f1-func-osc_force>`
 - :ref:`osc_is_triggered <cracker-f1-func-osc_is_triggered>`
-- :ref:`osc_get_analog_wave <cracker-f1-func-osc_get_analog_wave>`
-- :ref:`osc_get_digital_wave <cracker-f1-func-osc_get_digital_wave>`
+- :ref:`osc_get_wave <cracker-f1-func-osc_get_wave>`
 - :ref:`osc_channel_enable <cracker-f1-func-osc_channel_enable>`
 - :ref:`osc_channel_disable <cracker-f1-func-osc_channel_disable>`
 - :ref:`osc_trigger_mode <cracker-f1-func-osc_trigger_mode>`
@@ -150,12 +149,9 @@ Function category index
 - :ref:`gpio_read <cracker-f1-func-gpio_read>`
 - :ref:`gpio_write <cracker-f1-func-gpio_write>`
 - :ref:`gpio_set_mode <cracker-f1-func-gpio_set_mode>`
-- :ref:`gpio_release_outputs <cracker-f1-func-gpio_release_outputs>`
 
 **NutF power sequencing**
 
-- :ref:`nutf_apply_power_sequence <cracker-f1-func-nutf_apply_power_sequence>`
-- :ref:`nutf_update_power_sequence <cracker-f1-func-nutf_update_power_sequence>`
 - :ref:`nutf_config_power_sequence <cracker-f1-func-nutf_config_power_sequence>`
 - :ref:`nutf_power_on <cracker-f1-func-nutf_power_on>`
 - :ref:`nutf_power_off <cracker-f1-func-nutf_power_off>`
@@ -163,6 +159,11 @@ Function category index
 - :ref:`nutf_soft_reboot <cracker-f1-func-nutf_soft_reboot>`
 - :ref:`nutf_reset <cracker-f1-func-nutf_reset>`
 - :ref:`nutf_set_pudc_b <cracker-f1-func-nutf_set_pudc_b>`
+
+**NutF C2C**
+
+- :ref:`c2c_read <cracker-f1-func-c2c_read>`
+- :ref:`c2c_write <cracker-f1-func-c2c_write>`
 
 Model configuration
 -------------------
@@ -416,19 +417,12 @@ osc_is_triggered
 
 .. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_is_triggered
 
-.. _cracker-f1-func-osc_get_analog_wave:
+.. _cracker-f1-func-osc_get_wave:
 
-osc_get_analog_wave
-~~~~~~~~~~~~~~~~~~~
+osc_get_wave
+~~~~~~~~~~~~
 
-.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_get_analog_wave
-
-.. _cracker-f1-func-osc_get_digital_wave:
-
-osc_get_digital_wave
-~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_get_digital_wave
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.osc_get_wave
 
 .. _cracker-f1-func-osc_channel_enable:
 
@@ -583,10 +577,8 @@ uart_receive_fifo_clear
 GPIO
 ----
 
-The GPIO methods require a connected F1 with firmware that exposes the shared
-S1/F1 GPIO register map. Pin names are case-insensitive. Supported pins are
-``PL00`` through ``PL09``, ``GP02``, ``GP03``, and ``CFG01`` through ``CFG03``.
-These methods operate directly on the device.
+The GPIO methods require a connected F1. Pin names are case-insensitive.
+Supported pins are ``PL00`` through ``PL07``, ``GP01``, ``GP02``, and ``GP03``.
 
 .. _cracker-f1-func-gpio_read:
 
@@ -609,29 +601,8 @@ gpio_set_mode
 
 .. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_set_mode
 
-.. _cracker-f1-func-gpio_release_outputs:
-
-gpio_release_outputs
-~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.gpio_release_outputs
-
 NutF power sequencing
 ---------------------
-
-.. _cracker-f1-func-nutf_apply_power_sequence:
-
-nutf_apply_power_sequence
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_apply_power_sequence
-
-.. _cracker-f1-func-nutf_update_power_sequence:
-
-nutf_update_power_sequence
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_update_power_sequence
 
 .. _cracker-f1-func-nutf_config_power_sequence:
 
@@ -681,3 +652,20 @@ nutf_set_pudc_b
 ~~~~~~~~~~~~~~~
 
 .. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.nutf_set_pudc_b
+
+NutF C2C
+--------
+
+.. _cracker-f1-func-c2c_read:
+
+c2c_read
+~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.c2c_read
+
+.. _cracker-f1-func-c2c_write:
+
+c2c_write
+~~~~~~~~~
+
+.. automethod:: cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.c2c_write

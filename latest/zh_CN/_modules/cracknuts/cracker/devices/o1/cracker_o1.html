@@ -127,16 +127,16 @@ data-aria-dark="切换到自动模式">
 </span><span data-line="14"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.gpio.config_gpio</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigGpio</span>
 </span><span data-line="15"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.pwm.config_pwm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigPwm</span>
 </span><span data-line="16"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.awg.config_waveform</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigWaveform</span>
-</span><span data-line="17"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.gpio.gpio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gpio</span><span class="p">,</span> <span class="n">GpioMixin</span>
-</span><span data-line="18"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.hub75</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hub75LEDMatrix</span><span class="p">,</span> <span class="n">Hub75LEDMatrixMixin</span>
-</span><span data-line="19"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.i2c.i2c</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2c</span><span class="p">,</span> <span class="n">I2cMixin</span>
-</span><span data-line="20"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.oscilloscope.oscilloscope</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oscilloscope</span><span class="p">,</span> <span class="n">OscilloscopeMixin</span>
-</span><span data-line="21"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.pwm.pwm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pwm</span><span class="p">,</span> <span class="n">PwmMixin</span>
-</span><span data-line="22"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.spi.spi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spi</span><span class="p">,</span> <span class="n">SpiMixin</span>
-</span><span data-line="23"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.switch_input</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwitchInput</span><span class="p">,</span> <span class="n">SwitchInputMixin</span>
-</span><span data-line="24"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.uart.uart</span><span class="w"> </span><span class="kn">import</span> <span class="n">Uart</span><span class="p">,</span> <span class="n">UartMixin</span>
-</span><span data-line="25"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.devices.o1.config_o1</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigChangesO1</span><span class="p">,</span> <span class="n">ConfigO1</span>
-</span><span data-line="26"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.gpio._pins</span><span class="w"> </span><span class="kn">import</span> <span class="n">O1_GPIO_PINS</span>
+</span><span data-line="17"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.gpio.gpio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gpio</span>
+</span><span data-line="18"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.gpio.gpio_o1</span><span class="w"> </span><span class="kn">import</span> <span class="n">O1_GPIO_PINS</span><span class="p">,</span> <span class="n">O1GpioMixin</span>
+</span><span data-line="19"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.hub75</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hub75LEDMatrix</span><span class="p">,</span> <span class="n">Hub75LEDMatrixMixin</span>
+</span><span data-line="20"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.i2c.i2c</span><span class="w"> </span><span class="kn">import</span> <span class="n">I2c</span><span class="p">,</span> <span class="n">I2cMixin</span>
+</span><span data-line="21"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.oscilloscope.oscilloscope</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oscilloscope</span><span class="p">,</span> <span class="n">OscilloscopeMixin</span>
+</span><span data-line="22"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.pwm.pwm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pwm</span><span class="p">,</span> <span class="n">PwmMixin</span>
+</span><span data-line="23"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.spi.spi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spi</span><span class="p">,</span> <span class="n">SpiMixin</span>
+</span><span data-line="24"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.switch_input</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwitchInput</span><span class="p">,</span> <span class="n">SwitchInputMixin</span>
+</span><span data-line="25"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.features.uart.uart</span><span class="w"> </span><span class="kn">import</span> <span class="n">Uart</span><span class="p">,</span> <span class="n">UartMixin</span>
+</span><span data-line="26"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.devices.o1.config_o1</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigChangesO1</span><span class="p">,</span> <span class="n">ConfigO1</span>
 </span><span data-line="27">
 </span><span data-line="28">
 </span><span data-line="29"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerO1</span><span class="p">(</span>
@@ -146,7 +146,7 @@ data-aria-dark="切换到自动模式">
 </span><span data-line="33">    <span class="n">I2cMixin</span><span class="p">,</span>
 </span><span data-line="34">    <span class="n">AwgMixin</span><span class="p">,</span>
 </span><span data-line="35">    <span class="n">PwmMixin</span><span class="p">,</span>
-</span><span data-line="36">    <span class="n">GpioMixin</span><span class="p">,</span>
+</span><span data-line="36">    <span class="n">O1GpioMixin</span><span class="p">,</span>
 </span><span data-line="37">    <span class="n">AnalogInputMixin</span><span class="p">,</span>
 </span><span data-line="38">    <span class="n">Hub75LEDMatrixMixin</span><span class="p">,</span>
 </span><span data-line="39">    <span class="n">SwitchInputMixin</span><span class="p">,</span>
@@ -338,7 +338,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="../../../../../_static/documentation_options.js?v=b0ad8c14"></script>
+      <script src="../../../../../_static/documentation_options.js?v=87e7c83a"></script>
       <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../../_static/translations.js?v=beaddf03"></script>
@@ -810,7 +810,7 @@ window.runMermaid = runMermaid;</script>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.1</span>
+      <span class="docs-badge-version">0.32.0-beta.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>cracknuts.cracker.core.exception - CrackNuts API Documentation</title><link rel="shortcut icon" href="../../../../_static/favicon.ico"/><link rel="index" title="Index" href="../../../../genindex.html" /><link rel="search" title="Search" href="../../../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="cracknuts.cracker.core.exception"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../../../index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../firmware_versioning.html">Device firmware checks and upgrades</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../../../index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../../index.html"><span itemprop="name">Module code</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">cracknuts.cracker.core.exception</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <h1>Source code for cracknuts.cracker.core.exception</h1><div class="highlight"><pre>
+<span></span><span data-line="1"><span class="c1"># Copyright 2024 CrackNuts. All rights reserved.</span>
+</span><span data-line="2">
+</span><span data-line="3">
+<div class="viewcode-block" id="DatasetFormatError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.DatasetFormatError">[docs]</a>
+</span><span data-line="4"><span class="k">class</span><span class="w"> </span><span class="nc">DatasetFormatError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+</span><span data-line="5"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="6"><span class="sd">    A trace store uses an unsupported schema or invalid dataset structure.</span>
+</span><span data-line="7"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="8">
+</span><span data-line="9">
+<div class="viewcode-block" id="IncompleteDatasetError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.IncompleteDatasetError">[docs]</a>
+</span><span data-line="10"><span class="k">class</span><span class="w"> </span><span class="nc">IncompleteDatasetError</span><span class="p">(</span><span class="n">DatasetFormatError</span><span class="p">):</span>
+</span><span data-line="11"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="12"><span class="sd">    A trace group is unfinished or disagrees with its committed record count.</span>
+</span><span data-line="13"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="14">
+</span><span data-line="15">
+<div class="viewcode-block" id="CrackerError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerError">[docs]</a>
+</span><span data-line="16"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span data-line="17"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="18"><span class="sd">    Base class for all exceptions raised by the cracker.</span>
+</span><span data-line="19"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="20">
+</span><span data-line="21">
+<div class="viewcode-block" id="CrackerBusinessError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerBusinessError">[docs]</a>
+</span><span data-line="22"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerBusinessError</span><span class="p">(</span><span class="n">CrackerError</span><span class="p">):</span>
+</span><span data-line="23"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="24"><span class="sd">    A device operation does not satisfy the business rules.</span>
+</span><span data-line="25"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="26">
+</span><span data-line="27">
+<div class="viewcode-block" id="CrackerModelMismatchError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerModelMismatchError">[docs]</a>
+</span><span data-line="28"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerModelMismatchError</span><span class="p">(</span><span class="n">CrackerBusinessError</span><span class="p">):</span>
+</span><span data-line="29"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="30"><span class="sd">    Raised when the cracker model does not match the expected model.</span>
+</span><span data-line="31"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="32">
+</span><span data-line="33">
+<div class="viewcode-block" id="CrackerInfrastructureError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerInfrastructureError">[docs]</a>
+</span><span data-line="34"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerInfrastructureError</span><span class="p">(</span><span class="n">CrackerError</span><span class="p">):</span>
+</span><span data-line="35"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="36"><span class="sd">    A device operation failed because of an infrastructure problem.</span>
+</span><span data-line="37"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="38">
+</span><span data-line="39">
+<div class="viewcode-block" id="CrackerSSHError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerSSHError">[docs]</a>
+</span><span data-line="40"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerSSHError</span><span class="p">(</span><span class="n">CrackerInfrastructureError</span><span class="p">):</span>
+</span><span data-line="41"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="42"><span class="sd">    An expected failure while accessing a Cracker device over SSH.</span>
+</span><span data-line="43"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="44">
+</span><span data-line="45">
+<div class="viewcode-block" id="CrackerSSHConnectionError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerSSHConnectionError">[docs]</a>
+</span><span data-line="46"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerSSHConnectionError</span><span class="p">(</span><span class="n">CrackerSSHError</span><span class="p">):</span>
+</span><span data-line="47"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="48"><span class="sd">    The SSH session could not be established.</span>
+</span><span data-line="49"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="50">
+</span><span data-line="51">
+<div class="viewcode-block" id="DeviceInspectionError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.DeviceInspectionError">[docs]</a>
+</span><span data-line="52"><span class="k">class</span><span class="w"> </span><span class="nc">DeviceInspectionError</span><span class="p">(</span><span class="n">CrackerInfrastructureError</span><span class="p">):</span>
+</span><span data-line="53"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="54"><span class="sd">    Device installation state could not be inspected reliably.</span>
+</span><span data-line="55"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="56">
+</span><span data-line="57">
+<div class="viewcode-block" id="DeviceIdentityError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.DeviceIdentityError">[docs]</a>
+</span><span data-line="58"><span class="k">class</span><span class="w"> </span><span class="nc">DeviceIdentityError</span><span class="p">(</span><span class="n">CrackerInfrastructureError</span><span class="p">):</span>
+</span><span data-line="59"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="60"><span class="sd">    Required device identification data could not be read.</span>
+</span><span data-line="61"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="62">
+</span><span data-line="63">
+<div class="viewcode-block" id="CrackerConnectionError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerConnectionError">[docs]</a>
+</span><span data-line="64"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerConnectionError</span><span class="p">(</span><span class="n">CrackerInfrastructureError</span><span class="p">):</span>
+</span><span data-line="65"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="66"><span class="sd">    Base class for connection and transport failures.</span>
+</span><span data-line="67"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="68">
+</span><span data-line="69">
+<div class="viewcode-block" id="CrackerNotConnectedError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerNotConnectedError">[docs]</a>
+</span><span data-line="70"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerNotConnectedError</span><span class="p">(</span><span class="n">CrackerConnectionError</span><span class="p">):</span>
+</span><span data-line="71"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="72"><span class="sd">    Raised when an operation requires a connected cracker device.</span>
+</span><span data-line="73"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="74">
+</span><span data-line="75">
+<div class="viewcode-block" id="CrackerCommunicationError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerCommunicationError">[docs]</a>
+</span><span data-line="76"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerCommunicationError</span><span class="p">(</span><span class="n">CrackerConnectionError</span><span class="p">):</span>
+</span><span data-line="77"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="78"><span class="sd">    Raised when data cannot be sent to or received from the device.</span>
+</span><span data-line="79"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="80">
+</span><span data-line="81">
+<div class="viewcode-block" id="CrackerProtocolError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerProtocolError">[docs]</a>
+</span><span data-line="82"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerProtocolError</span><span class="p">(</span><span class="n">CrackerError</span><span class="p">):</span>
+</span><span data-line="83"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="84"><span class="sd">    Raised when a response violates the protocol or reports an error.</span>
+</span><span data-line="85">
+</span><span data-line="86"><span class="sd">    :param message: Human-readable description of the failure.</span>
+</span><span data-line="87"><span class="sd">    :param status: Raw device status code, if a response was received.</span>
+</span><span data-line="88"><span class="sd">    :param command: Command that caused the failure, if known.</span>
+</span><span data-line="89"><span class="sd">    :param payload: Raw response payload, if one was received.</span>
+</span><span data-line="90"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="91">
+<div class="viewcode-block" id="CrackerProtocolError.__init__">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerProtocolError.__init__">[docs]</a>
+</span><span data-line="92">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="93">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="94">        <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span data-line="95">        <span class="o">*</span><span class="p">,</span>
+</span><span data-line="96">        <span class="n">status</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="97">        <span class="n">command</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="98">        <span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="99">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="100">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span><span data-line="101">        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span>
+</span><span data-line="102">        <span class="bp">self</span><span class="o">.</span><span class="n">command</span> <span class="o">=</span> <span class="n">command</span>
+</span><span data-line="103">        <span class="bp">self</span><span class="o">.</span><span class="n">payload</span> <span class="o">=</span> <span class="n">payload</span></div>
+</div>
+
+</span><span data-line="104">
+</span><span data-line="105">
+<div class="viewcode-block" id="CrackerInvalidResponseError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerInvalidResponseError">[docs]</a>
+</span><span data-line="106"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerInvalidResponseError</span><span class="p">(</span><span class="n">CrackerProtocolError</span><span class="p">):</span>
+</span><span data-line="107"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="108"><span class="sd">    Raised when a device response is incomplete, malformed, or invalid.</span>
+</span><span data-line="109"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="110">
+</span><span data-line="111">
+<div class="viewcode-block" id="CrackerDeviceError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerDeviceError">[docs]</a>
+</span><span data-line="112"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerDeviceError</span><span class="p">(</span><span class="n">CrackerProtocolError</span><span class="p">):</span>
+</span><span data-line="113"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="114"><span class="sd">    Base class for non-success status codes returned by the device.</span>
+</span><span data-line="115"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="116">
+</span><span data-line="117">
+<div class="viewcode-block" id="CrackerDeviceBusyError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerDeviceBusyError">[docs]</a>
+</span><span data-line="118"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerDeviceBusyError</span><span class="p">(</span><span class="n">CrackerDeviceError</span><span class="p">):</span>
+</span><span data-line="119"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="120"><span class="sd">    Raised when the device reports that it is busy.</span>
+</span><span data-line="121"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="122">
+</span><span data-line="123">
+<div class="viewcode-block" id="CrackerCommandUnsupportedError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerCommandUnsupportedError">[docs]</a>
+</span><span data-line="124"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerCommandUnsupportedError</span><span class="p">(</span><span class="n">CrackerDeviceError</span><span class="p">):</span>
+</span><span data-line="125"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="126"><span class="sd">    Raised when the device does not support the requested command.</span>
+</span><span data-line="127"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="128">
+</span><span data-line="129">
+<div class="viewcode-block" id="CrackerNutTimeoutError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerNutTimeoutError">[docs]</a>
+</span><span data-line="130"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerNutTimeoutError</span><span class="p">(</span><span class="n">CrackerDeviceError</span><span class="p">):</span>
+</span><span data-line="131"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="132"><span class="sd">    Raised when execution on the connected NUT times out.</span>
+</span><span data-line="133"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="134">
+</span><span data-line="135">
+<div class="viewcode-block" id="CrackerNoDataError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerNoDataError">[docs]</a>
+</span><span data-line="136"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerNoDataError</span><span class="p">(</span><span class="n">CrackerDeviceError</span><span class="p">):</span>
+</span><span data-line="137"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="138"><span class="sd">    Base class for acquisition commands that produced no data.</span>
+</span><span data-line="139"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="140">
+</span><span data-line="141">
+<div class="viewcode-block" id="CrackerAnalogChannelNoDataError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerAnalogChannelNoDataError">[docs]</a>
+</span><span data-line="142"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerAnalogChannelNoDataError</span><span class="p">(</span><span class="n">CrackerNoDataError</span><span class="p">):</span>
+</span><span data-line="143"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="144"><span class="sd">    Raised when an analog acquisition channel has no data.</span>
+</span><span data-line="145"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="146">
+</span><span data-line="147">
+<div class="viewcode-block" id="CrackerDigitalChannelNoDataError">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.CrackerDigitalChannelNoDataError">[docs]</a>
+</span><span data-line="148"><span class="k">class</span><span class="w"> </span><span class="nc">CrackerDigitalChannelNoDataError</span><span class="p">(</span><span class="n">CrackerNoDataError</span><span class="p">):</span>
+</span><span data-line="149"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="150"><span class="sd">    Raised when a digital acquisition channel has no data.</span>
+</span><span data-line="151"><span class="sd">    &quot;&quot;&quot;</span></div>
+
+</span><span data-line="152">
+</span><span data-line="153">
+<div class="viewcode-block" id="exception_from_status">
+<a class="viewcode-back" href="../../../../cracker.html#cracknuts.cracker.core.exception.exception_from_status">[docs]</a>
+</span><span data-line="154"><span class="k">def</span><span class="w"> </span><span class="nf">exception_from_status</span><span class="p">(</span>
+</span><span data-line="155">    <span class="n">status</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span data-line="156">    <span class="o">*</span><span class="p">,</span>
+</span><span data-line="157">    <span class="n">command</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="158">    <span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="159"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CrackerDeviceError</span><span class="p">:</span>
+</span><span data-line="160"><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="161"><span class="sd">    Map a non-OK CNP status to an exception, preserving unknown codes.</span>
+</span><span data-line="162">
+</span><span data-line="163"><span class="sd">    Both operation timeout (0x0002) and NUT execution timeout (0x8002)</span>
+</span><span data-line="164"><span class="sd">    map to CrackerNutTimeoutError without changing the raw response status.</span>
+</span><span data-line="165">
+</span><span data-line="166"><span class="sd">    :param status: Non-success status received from the device.</span>
+</span><span data-line="167"><span class="sd">    :type status: int</span>
+</span><span data-line="168"><span class="sd">    :param command: Command associated with the response, if known.</span>
+</span><span data-line="169"><span class="sd">    :type command: int | None</span>
+</span><span data-line="170"><span class="sd">    :param payload: Response payload, including partial data when supplied.</span>
+</span><span data-line="171"><span class="sd">    :type payload: bytes | None</span>
+</span><span data-line="172"><span class="sd">    :return: The matching device exception with its original response context.</span>
+</span><span data-line="173"><span class="sd">    :rtype: CrackerDeviceError</span>
+</span><span data-line="174"><span class="sd">    :raises ValueError: If status indicates success.</span>
+</span><span data-line="175"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="176">    <span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">protocol</span>
+</span><span data-line="177">
+</span><span data-line="178">    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_OK</span><span class="p">:</span>
+</span><span data-line="179">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;A successful status has no exception&quot;</span><span class="p">)</span>
+</span><span data-line="180">    <span class="n">errors</span> <span class="o">=</span> <span class="p">{</span>
+</span><span data-line="181">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_BUSY</span><span class="p">:</span> <span class="n">CrackerDeviceBusyError</span><span class="p">,</span>
+</span><span data-line="182">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_TIMEOUT</span><span class="p">:</span> <span class="n">CrackerNutTimeoutError</span><span class="p">,</span>
+</span><span data-line="183">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_ERROR</span><span class="p">:</span> <span class="n">CrackerDeviceError</span><span class="p">,</span>
+</span><span data-line="184">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_COMMAND_UNSUPPORTED</span><span class="p">:</span> <span class="n">CrackerCommandUnsupportedError</span><span class="p">,</span>
+</span><span data-line="185">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_NUT_TIMEOUT</span><span class="p">:</span> <span class="n">CrackerNutTimeoutError</span><span class="p">,</span>
+</span><span data-line="186">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_ANALOG_CHANNEL_NONE_DATA</span><span class="p">:</span> <span class="n">CrackerAnalogChannelNoDataError</span><span class="p">,</span>
+</span><span data-line="187">        <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_DIGITAL_CHANNEL_NONE_DATA</span><span class="p">:</span> <span class="n">CrackerDigitalChannelNoDataError</span><span class="p">,</span>
+</span><span data-line="188">    <span class="p">}</span>
+</span><span data-line="189">    <span class="n">error_type</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">CrackerDeviceError</span><span class="p">)</span>
+</span><span data-line="190">    <span class="n">description</span> <span class="o">=</span> <span class="n">protocol</span><span class="o">.</span><span class="n">STATUS_DESCRIPTION</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="s2">&quot;UNKNOWN STATUS&quot;</span><span class="p">)</span>
+</span><span data-line="191">    <span class="k">return</span> <span class="n">error_type</span><span class="p">(</span>
+</span><span data-line="192">        <span class="sa">f</span><span class="s2">&quot;Cracker command failed: </span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="s2"> (0x</span><span class="si">{</span><span class="n">status</span><span class="si">:</span><span class="s2">04X</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span>
+</span><span data-line="193">        <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+</span><span data-line="194">        <span class="n">command</span><span class="o">=</span><span class="n">command</span><span class="p">,</span>
+</span><span data-line="195">        <span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+</span><span data-line="196">    <span class="p">)</span></div>
+
+</span></pre></div>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="../../../../_static/documentation_options.js?v=f581a5b4"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/shibuya.js?v=50760d75"></script>
+      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 650px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("True" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll(".mermaid svg");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("True" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+      <script src="../../../../_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.2"
+     data-language="en" data-root="../../../../">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-beta.2</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

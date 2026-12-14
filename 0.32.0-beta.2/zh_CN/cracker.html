@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cracker API 使用指南 - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="Cracker 网络发现与配置" href="cracker_manager.html" /><link rel="prev" title="CrackNuts API 文档" href="index.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Cracker API 使用指南"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="搜索" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="切换到亮色模式"
+data-aria-light="切换到暗色模式"
+data-aria-dark="切换到自动模式">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Cracker API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC 摄像头 RTSP 浏览器预览</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
+<li><a class="reference internal" href="#connection-and-firmware">&#36830;&#25509;&#19982;&#22266;&#20214;</a></li>
+<li><a class="reference internal" href="#results-and-errors">&#36820;&#22238;&#20540;&#19982;&#24322;&#24120;</a></li>
+<li><a class="reference internal" href="#configuration-ownership">&#37197;&#32622;&#25152;&#26377;&#26435;</a></li>
+<li><a class="reference internal" href="#configuration-notifications">&#37197;&#32622;&#36890;&#30693;</a></li>
+<li><a class="reference internal" href="#core-types">&#26680;&#24515;&#31867;&#22411;</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Cracker API 使用指南</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="cracker-api-guide">
+<h1>Cracker API 使用指南<a class="headerlink" href="#cracker-api-guide" title="Link to this heading">#</a></h1>
+<p>从 <code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code> 导入与实际设备对应的具体类：<code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerG1</span></code>、<code class="docutils literal notranslate"><span class="pre">CrackerO1</span></code> 或 <code class="docutils literal notranslate"><span class="pre">CrackerF1</span></code>。使用该类文档中列出的方法配置设备、控制目标供电并捕获波形。</p>
+<p>先查看相应型号页面，确认方法签名、单位、可选值、返回类型及异常。同名 API 可能具有不同的型号限制。接线与电气限制也必须符合实际设备和目标板要求。</p>
+<section id="connection-and-firmware">
+<h2>连接与固件<a class="headerlink" href="#connection-and-firmware" title="Link to this heading">#</a></h2>
+<p>构造设备时必须提供地址；构造本身不建立连接。<code class="docutils literal notranslate"><span class="pre">connect()</span></code> 检查硬件型号及固件；固件安装须显式调用 <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code>。固件检查或 Server 连接失败可能不抛异常而保持断开，因此必须检查 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code>。检查结果、修复及自定义固件见 <a class="reference internal" href="firmware_versioning.html"><span class="doc">设备固件检查与升级</span></a>。</p>
+<p>一个实例在整个生命周期内对应一台物理设备。同一设备 IP 变化后可通过 <code class="docutils literal notranslate"><span class="pre">set_address()</span></code> 更新本地地址。操作另一台物理设备必须新建实例。修改真实网络配置是独立的、按 MAC 寻址的操作，见 <a class="reference internal" href="cracker_manager.html"><span class="doc">Cracker 网络发现与配置</span></a>。</p>
+</section>
+<section id="results-and-errors">
+<h2>返回值与异常<a class="headerlink" href="#results-and-errors" title="Link to this heading">#</a></h2>
+<p>公共命令方法直接返回数据，或在写入得到确认后返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。例如，<code class="docutils literal notranslate"><span class="pre">uart_receive()</span></code> 按其说明返回字节或 <code class="docutils literal notranslate"><span class="pre">None</span></code>，不要从中解包协议状态。CAN 操作的返回类型由具体方法决定，请查阅对应条目。</p>
+<p>受连接保护的方法在 Server 未连接时抛出 <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>。传输及设备/协议异常继承自 <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code>。<code class="docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code> 在可用时保留 <code class="docutils literal notranslate"><span class="pre">status</span></code>、<code class="docutils literal notranslate"><span class="pre">command</span></code> 和 <code class="docutils literal notranslate"><span class="pre">payload</span></code>。已知设备错误包括忙、不支持命令、目标执行超时及无波形数据。协议超时码 <code class="docutils literal notranslate"><span class="pre">0x0002</span></code> 和 <code class="docutils literal notranslate"><span class="pre">0x8002</span></code> 均映射为 <code class="docutils literal notranslate"><span class="pre">CrackerNutTimeoutError</span></code>，同时保留原始状态码。参数校验还可能抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> 等 Python 异常。部分读回和固件检查通过 <code class="docutils literal notranslate"><span class="pre">None</span></code> 或结果对象报告失败，应遵循各方法契约。</p>
+</section>
+<section id="configuration-ownership">
+<h2>配置所有权<a class="headerlink" href="#configuration-ownership" title="Link to this heading">#</a></h2>
+<p>配置使用按功能分组的嵌套 dataclass。例如，S1 的 <code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> 选择示波器记录长度。<code class="docutils literal notranslate"><span class="pre">get_default_config()</span></code> 创建独立请求，默认值不能证明设备的实际状态。<code class="docutils literal notranslate"><span class="pre">get_current_config()</span></code> 读取硬件并生成独立快照；未知设置保持为 <code class="docutils literal notranslate"><span class="pre">None</span></code>。修改任一对象都只影响本地，直到调用 <code class="docutils literal notranslate"><span class="pre">write_config_to_cracker()</span></code>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># cracker is already connected.</span>
+</span><span data-line="2"><span class="n">request</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_default_config</span><span class="p">()</span>
+</span><span data-line="3"><span class="n">request</span><span class="o">.</span><span class="n">osc</span><span class="o">.</span><span class="n">sample_length</span> <span class="o">=</span> <span class="mi">4096</span>
+</span><span data-line="4"><span class="c1"># This applies every non-None field in the request, including other defaults.</span>
+</span><span data-line="5"><span class="n">cracker</span><span class="o">.</span><span class="n">write_config_to_cracker</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>只修改一个字段时，优先使用 <code class="docutils literal notranslate"><span class="pre">cracker.osc_sample_length(4096)</span></code> 等专用命令。批量写入按型号规定顺序执行；后续失败不会回滚之前成功的写入。恢复前应重新读取硬件。JSON 加载同样是在应用请求，而不是更新权威的本地设备缓存。四种型号都只接受嵌套 JSON；扁平字段和主机通道标志会被拒绝。</p>
+<p><code class="docutils literal notranslate"><span class="pre">capture_config</span></code> 是独立的主机侧偏好配置。其 <code class="docutils literal notranslate"><span class="pre">channels</span></code> 元组选择要获取的模拟通道，默认为通道 1。通道启用和禁用方法修改此选择。它不会作为设备配置进行序列化。硬件记录长度、主机读取窗口和通道选择是三项独立设置，详见 <a class="reference internal" href="acquisition.html"><span class="doc">采集 API</span></a>。</p>
+</section>
+<section id="configuration-notifications">
+<h2>配置通知<a class="headerlink" href="#configuration-notifications" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">on_config_changed(listener)</span></code> 订阅带类型的配置事件。<code class="docutils literal notranslate"><span class="pre">changed</span></code> 包含已确认的补丁，<code class="docutils literal notranslate"><span class="pre">refreshed</span></code> 表示读回结果，<code class="docutils literal notranslate"><span class="pre">invalidated</span></code> 表示之前显示的状态已失效。补丁可能省略分组或字段，只能合并实际存在的部分。每个监听器获得独立副本。回调同步执行，应尽快返回；销毁消费者时调用可重复安全执行的取消订阅函数。</p>
+<p>主机通道选择使用独立的 <code class="docutils literal notranslate"><span class="pre">capture_config.subscribe()</span></code>；修改它不会发布设备配置事件。</p>
+</section>
+<section id="core-types">
+<h2>核心类型<a class="headerlink" href="#core-types" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.cracker_basic.</span></span><span class="sig-name descname"><span class="pre">CrackerBasic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
+<p>提供设备控制、配置与固件维护功能。</p>
+<p>一个实例在整个生命周期内始终对应同一台物理 Cracker，断开及重连也不例外。操作另一台设备时，即使型号相同，也必须新建实例。</p>
+<p>修改已有实例的地址时，必须仍指向同一台物理设备，例如在修改其网络设置之后。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DISCONNECTED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-2</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">NON_PROTOCOL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>创建设备基础对象。</p>
+<p>只创建 Python 对象并记录设备地址，不建立连接。创建后需调用 <code class="docutils literal notranslate"><span class="pre">connect()</span></code>。</p>
+<p><strong>示例：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Configure the device address when creating the object.</span>
+</span><span data-line="4"><span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.10&#39;</span><span class="p">)</span>
+</span><span data-line="5"><span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><strong>参数与返回值：</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>address</strong> (<em>str</em><em> | </em><em>tuple</em>) -- Cracker 设备地址，形式为 (ip, port) 或 &quot;[cnp://]&lt;ip&gt;[:port]&quot;。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_upgrade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">artifacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.check_upgrade"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>检查目标设备是否需要升级固件。</p>
+<p>按设备型号比较已安装组件与 SDK 自带组件的版本。<code class="docutils literal notranslate"><span class="pre">artifacts</span></code> 指定的组件则与相应自定义固件版本比较。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+</span><span data-line="7"><span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">update_required</span><span class="p">:</span>
+</span><span data-line="8">    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>以下 <code class="docutils literal notranslate"><span class="pre">UpgradeCheckResult</span></code> 示例仅包含 server 检查项，其 <code class="docutils literal notranslate"><span class="pre">update_required</span></code> 属性为 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">UpgradeCheckResult</span><span class="p">(</span>
+</span><span data-line="2">    <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="3">    <span class="n">hardware_model</span><span class="o">=</span><span class="s2">&quot;cracker_s1d_v1.2&quot;</span><span class="p">,</span>
+</span><span data-line="4">    <span class="n">components</span><span class="o">=</span><span class="p">(</span>
+</span><span data-line="5">        <span class="n">ComponentUpgradeCheck</span><span class="p">(</span>
+</span><span data-line="6">            <span class="n">component</span><span class="o">=</span><span class="s2">&quot;server&quot;</span><span class="p">,</span>
+</span><span data-line="7">            <span class="n">installed_version</span><span class="o">=</span><span class="s2">&quot;0.8.0&quot;</span><span class="p">,</span>
+</span><span data-line="8">            <span class="n">target_version</span><span class="o">=</span><span class="s2">&quot;0.9.0&quot;</span><span class="p">,</span>
+</span><span data-line="9">            <span class="n">status</span><span class="o">=</span><span class="s2">&quot;upgrade_available&quot;</span><span class="p">,</span>
+</span><span data-line="10">            <span class="n">reason</span><span class="o">=</span><span class="s2">&quot;installed version is older than the target&quot;</span><span class="p">,</span>
+</span><span data-line="11">            <span class="n">artifact_needs_install</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="12">        <span class="p">),</span>
+</span><span data-line="13">    <span class="p">),</span>
+</span><span data-line="14">    <span class="n">error</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span data-line="15"><span class="p">)</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>artifacts</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em> | </em><em>FirmwareArtifact</em><em> | </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>] </em><em>| </em><em>None</em>) -- 按组件名指定的可选覆盖值：带版本的文件路径、<code class="xref py py-class docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code>，或含 <code class="docutils literal notranslate"><span class="pre">path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">version</span></code> 的字典。未覆盖的组件使用该型号的 SDK 自带固件。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>各组件检查结果及检查错误。<code class="docutils literal notranslate"><span class="pre">success</span></code> 表示检查是否完成；<code class="docutils literal notranslate"><span class="pre">update_required</span></code> 表示需要更新或修复；<code class="docutils literal notranslate"><span class="pre">host_outdated</span></code> 表示设备组件新于目标版本。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UpgradeCheckResult</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.connect"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>检查型号和固件后连接目标 Cracker 设备。</p>
+<p>目标设备必须已上电，且可通过构造对象时提供的地址访问。已有连接会被复用。</p>
+<p>建立新连接前，先确认设备报告的硬件型号与当前设备类匹配，再比较设备已安装组件与 SDK 为该型号提供的组件。组件缺失、过旧或不可读，位流文件名或哈希不符，以及受管理文件缺失或变化都需要修复。此时连接会停止，应运行 <code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code>，成功后再次调用 <code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code>。</p>
+<p>任何已安装组件新于 SDK 对应版本时，应先更新 SDK。固件检查失败时，应解决报告的问题后再重试连接。</p>
+<p>固件检查通过后连接设备 Server；必要时尝试恢复 Server 服务。连接成功后即可配置设备和采集数据。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="5"><span class="n">connected</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_connection_status</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>连接过程提示需要更新或修复时，必须显式执行，成功后再连接。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="2"><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="3">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。通过 <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> 判断连接是否建立。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CrackerModelMismatchError</strong> -- 硬件型号未登记或属于其他设备类。</p></li>
+<li><p><strong>CrackerInfrastructureError</strong> -- 无法读取硬件型号。</p></li>
+<li><p><strong>OSError</strong> -- 无法读取固件清单。</p></li>
+<li><p><strong>ValueError</strong> -- 固件清单无效。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.disconnect"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>断开 Cracker 设备连接。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">discover_devices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">broadcast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'255.255.255.255'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scan_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offline_grace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.discover_devices"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>执行一次局域网设备发现。</p>
+<p>此类方法发送 UDP 广播并返回所有应答的 Cracker 设备，只扫描一次，不启动持续后台监控。</p>
+<p><strong>前置条件：</strong></p>
+<blockquote>
+<div><p>主机与目标设备必须位于同一局域网网段，使 UDP 广播能够到达设备。</p>
+</div></blockquote>
+<p><strong>返回字典字段：</strong></p>
+<p>返回列表中的每个字典包含以下字段：</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p>int</p></td>
+<td><p>设备返回的数字状态码</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msg</span></code></p></td>
+<td><p>str</p></td>
+<td><p>便于阅读的消息</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span></code></p></td>
+<td><p>str</p></td>
+<td><p>设备 IP 地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mac</span></code></p></td>
+<td><p>str</p></td>
+<td><p>设备 MAC 地址</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
+<td><p>str</p></td>
+<td><p>设备主机名</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from</span></code></p></td>
+<td><p>str</p></td>
+<td><p>响应的源 IP 地址</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>示例：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Discover all devices on the local network.</span>
+</span><span data-line="4"><span class="n">devices</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="o">.</span><span class="n">discover_devices</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">devices</span><span class="p">:</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found cracker at </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.10&#39;</span><span class="p">)</span>
+</span><span data-line="9"><span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><strong>参数与返回值：</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>broadcast</strong> (<em>str</em>) -- 设备发现使用的广播地址。</p></li>
+<li><p><strong>scan_interval</strong> (<em>float</em>) -- 共享管理器缓存的扫描间隔。</p></li>
+<li><p><strong>offline_grace</strong> (<em>float</em>) -- 共享管理器缓存的离线宽限时间。</p></li>
+<li><p><strong>device_timeout</strong> (<em>float</em>) -- 共享管理器缓存的设备移除超时。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>已发现设备的信息字典列表。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.dump_config"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定路径时将当前配置写入 JSON 文件，否则返回 JSON 字符串。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>None</em>) -- JSON 文件路径。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>未指定路径时返回 JSON 字符串；写入文件后或配置读取失败时返回 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_address</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_address"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>以元组形式返回设备地址。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>形式为 (ip, port) 的地址元组。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[str, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_bitstream_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_bitstream_version"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>通过设备 Server 查询原始 FPGA 位流版本。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>原始版本载荷；成功响应为空时返回 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>bytes | None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CrackerError</strong> -- Server 通信失败。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_connection_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_connection_status"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>获取连接状态。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>已连接为 True，未连接为 False。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_current_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_current_config"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>读取设备当前值并构造对应型号的配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>型号配置对象；未连接、读取失败或解码失败时为 <code class="docutils literal notranslate"><span class="pre">None</span></code>。不会代入默认请求值。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>ConfigT | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_default_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_default_config"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>获取默认配置。具体设备类必须实现此方法，因为不同设备具有不同默认配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>默认配置对象，即 CommonConfig 的具体子类。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>ConfigBasic</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_firmware_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_firmware_version"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>查询 Server 版本和原始 FPGA 位流版本。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>包含两个版本值的文本。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CrackerError</strong> -- 位流查询或 SSH 访问失败。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_firmware_versions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_firmware_versions"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>返回设备各固件组件的已安装版本。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_hardware_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_hardware_model"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>获取设备硬件型号。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_sn"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>获取设备序列号。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>设备序列号。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_uri</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_uri"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>以 URI 形式返回设备地址。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>设备 URI；未指定 Cracker 地址时返回 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.load_config_from_file"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 文件加载配置并立即写入设备。</p>
+<p>工作区文件可以包含连接及采集设置；只有其中的 <code class="docutils literal notranslate"><span class="pre">cracker</span></code> 部分会应用到设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) -- JSON 文件路径。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.load_config_from_str"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 字符串加载配置并立即写入设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) -- JSON 字符串。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_config_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.on_config_changed"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅配置补丁，并返回可重复安全调用的取消订阅函数。</p>
+<p>回调在操作成功后同步执行，每个监听器收到独立副本。监听器异常只记录日志，不改变命令结果。关闭控件时必须取消订阅。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>ConfigChange</em><em>[</em><em>ChangesT</em><em>]</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收带类型配置事件的回调；事件值遵循该设备的 <code class="docutils literal notranslate"><span class="pre">ChangesT</span></code> 结构。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>取消此订阅的函数；重复调用不产生额外影响。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">reconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.reconnect"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>重新连接 Cracker 设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">register_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.register_read"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>读取设备寄存器的原始内容。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_address</strong> (<em>int</em>) -- 寄存器组基地址。</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) -- 寄存器组内偏移。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>响应字节；成功响应为空时为 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> -- 通信失败或设备拒绝读取。</p></li>
+<li><p><strong>struct.error</strong> -- 地址或偏移无法编码。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">register_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.register_write"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>写入设备寄存器并等待确认。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_address</strong> (<em>int</em>) -- 寄存器组基地址。</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) -- 寄存器组内偏移。</p></li>
+<li><p><strong>data</strong> (<em>bytes</em><em> | </em><em>int</em><em> | </em><em>str</em>) -- 原始字节、无符号 32 位整数或十六进制文本。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>收到确认后返回 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> -- 通信失败或设备拒绝写入。</p></li>
+<li><p><strong>ValueError</strong> -- 十六进制文本无效。</p></li>
+<li><p><strong>struct.error</strong> -- 数值字段无法编码。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_and_receive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.send_and_receive"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>发送已编码的 CNP 请求并返回成功响应。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>bytes</em>) -- 要发送的字节消息。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>响应载荷；成功响应为空时为 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>CrackerError</strong> -- 发生传输、帧格式或设备错误。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_with_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rfu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.send_with_command"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>编码并发送 CNP 命令；通信失败时抛出异常。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<em>int</em>) -- 无符号 16 位协议命令。</p></li>
+<li><p><strong>rfu</strong> (<em>int</em>) -- 无符号 16 位保留字段。</p></li>
+<li><p><strong>payload</strong> (<em>str</em><em> | </em><em>bytes</em><em> | </em><em>None</em>) -- 请求字节、十六进制文本或 None。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>响应载荷；成功响应为空时为 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> -- 发生传输、帧格式或设备错误。</p></li>
+<li><p><strong>ValueError</strong> -- 十六进制文本无效。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_address"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在未连接时修改对象的目标端点，不建立连接。</p>
+<p>设备对象保持身份不变，实验回调和界面控制器仍引用同一实例。此操作仅修改主机侧目标地址，不修改物理设备网络地址。端点变化会使原先确认的配置状态失效。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>address</strong> (<em>str</em><em> | </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em>) -- 目标主机及可选 CNP 端口，或主机/端口元组。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> -- 设备仍连接，必须先断开。</p></li>
+<li><p><strong>TypeError</strong> -- 不支持该端点表示方式。</p></li>
+<li><p><strong>ValueError</strong> -- 主机名为空或端口无效。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_device_ip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">broadcast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'255.255.255.255'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_device_ip"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>根据 MAC 地址修改设备的网络地址。</p>
+<p>这是一个**类方法**，直接向目标设备发送 IP 修改请求，不会修改任何 <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code> 实例的本地目标地址。调用成功后，应使用新地址创建设备对象。</p>
+<p><strong>前置条件：</strong></p>
+<blockquote>
+<div><p>目标设备必须可达，且与主机处于同一局域网网段，使广播能够到达设备。</p>
+</div></blockquote>
+<p><strong>示例：</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Change the selected device to a new IP.</span>
+</span><span data-line="4"><span class="n">ack</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="o">.</span><span class="n">set_device_ip</span><span class="p">(</span>
+</span><span data-line="5">    <span class="n">target_mac</span><span class="o">=</span><span class="s1">&#39;AA:BB:CC:DD:EE:FF&#39;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">new_ip</span><span class="o">=</span><span class="s1">&#39;192.168.0.20&#39;</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">mask</span><span class="o">=</span><span class="s1">&#39;255.255.255.0&#39;</span><span class="p">,</span>
+</span><span data-line="8"><span class="p">)</span>
+</span><span data-line="9"><span class="k">if</span> <span class="n">ack</span> <span class="ow">and</span> <span class="n">ack</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;status&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="10">    <span class="c1"># Update the instance&#39;s local address to match.</span>
+</span><span data-line="11">    <span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.20&#39;</span><span class="p">)</span>
+</span><span data-line="12">    <span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="c1"># Switch the device to DHCP.</span>
+</span><span data-line="15"><span class="n">CrackerS1</span><span class="o">.</span><span class="n">set_device_ip</span><span class="p">(</span><span class="n">target_mac</span><span class="o">=</span><span class="s1">&#39;AA:BB:CC:DD:EE:FF&#39;</span><span class="p">,</span> <span class="n">new_ip</span><span class="o">=</span><span class="s1">&#39;dhcp&#39;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p><strong>参数与返回值：</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target_mac</strong> (<em>str</em>) -- 目标设备的 MAC 地址。</p></li>
+<li><p><strong>new_ip</strong> (<em>str</em>) -- 新的设备 IP 地址；<code class="docutils literal notranslate"><span class="pre">&quot;dhcp&quot;</span></code> 表示启用 DHCP。</p></li>
+<li><p><strong>mask</strong> (<em>str</em>) -- 子网掩码；省略时由设备端管理器处理。</p></li>
+<li><p><strong>gateway</strong> (<em>str</em>) -- 默认网关；省略时由设备端管理器处理。</p></li>
+<li><p><strong>delay_ms</strong> (<em>int</em>) -- 设备应用修改前的延迟。</p></li>
+<li><p><strong>broadcast</strong> (<em>str</em>) -- 共享管理器缓存的广播地址。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>设备的 ACK 信息；超时返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logger_debug_payload_max_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logger_debug_payload_max_length"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logger_info_payload_max_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logger_info_payload_max_length"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logging_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logging_level"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>设置 Cracker 设备上 Server 程序的日志级别。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>level</strong> (<em>str</em>) -- 日志级别：<code class="docutils literal notranslate"><span class="pre">debug</span></code>、<code class="docutils literal notranslate"><span class="pre">info</span></code>、<code class="docutils literal notranslate"><span class="pre">warning</span></code> 或 <code class="docutils literal notranslate"><span class="pre">error</span></code>。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">upgrade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">artifacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_downgrade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.upgrade"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>升级 Cracker 设备上安装的软件和固件。</p>
+<p>此操作通过 SSH 执行，可在 <code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code> 之前调用。未指定覆盖文件的组件使用 SDK 为该型号提供的固件。</p>
+<p><strong>示例</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="6">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="c1"># Reinstall even if the installed versions match.</span>
+</span><span data-line="9"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="c1"># Select a bundled raw bitstream explicitly.</span>
+</span><span data-line="12"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span>
+</span><span data-line="13">    <span class="n">artifacts</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="s2">&quot;s1d_20261025_1112.bit.bin&quot;</span><span class="p">}</span>
+</span><span data-line="14"><span class="p">)</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="c1"># Allow replacement of newer installed versions with the targets.</span>
+</span><span data-line="17"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">allow_downgrade</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>自定义文件名可通过 <code class="xref py py-class docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code> 显式指定版本；该版本描述所提供的文件。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.upgrade</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirmwareArtifact</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">bitstream</span> <span class="o">=</span> <span class="n">FirmwareArtifact</span><span class="p">(</span>
+</span><span data-line="6">    <span class="n">component</span><span class="o">=</span><span class="s2">&quot;bitstream&quot;</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;custom.bit.bin&quot;</span><span class="p">),</span>
+</span><span data-line="8">    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.1.0a18&quot;</span><span class="p">,</span>
+</span><span data-line="9"><span class="p">)</span>
+</span><span data-line="10"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="n">bitstream</span><span class="p">})</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>force</strong> (<em>bool</em>) -- 即使设备看起来已是最新，也执行升级。</p></li>
+<li><p><strong>artifacts</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em> | </em><em>FirmwareArtifact</em><em> | </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>] </em><em>| </em><em>None</em>) -- 可选的组件固件覆盖值。标准版本化文件名可直接传路径；非标准文件名必须同时提供 <code class="docutils literal notranslate"><span class="pre">path</span></code> 和 <code class="docutils literal notranslate"><span class="pre">version</span></code>，例如 <code class="docutils literal notranslate"><span class="pre">{&quot;bitstream&quot;:</span> <span class="pre">{&quot;path&quot;:</span> <span class="pre">&quot;/tmp/test.bit.bin&quot;,</span> <span class="pre">&quot;version&quot;:</span> <span class="pre">&quot;0.1.0a7&quot;}}</span></code>。</p></li>
+<li><p><strong>allow_downgrade</strong> (<em>bool</em>) -- 显式允许用主机目标版本替换高于主机清单版本的设备组件；默认 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>升级状态、固件或服务是否发生变化，以及各组件升级前后的 <code class="docutils literal notranslate"><span class="pre">before</span></code>、<code class="docutils literal notranslate"><span class="pre">after</span></code> 检查结果。最终状态在升级尝试后从设备读取；不可读组件标记为 <code class="docutils literal notranslate"><span class="pre">unknown</span></code>。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UpgradeResult</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">write_config_to_cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.write_config_to_cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>按型号规定的操作顺序应用设备配置。</p>
+<p>具体实现将功能字段委托给对应组件。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<em>ConfigT</em>) -- 该设备型号的配置请求。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None；此接口不汇总各次写入结果。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_basic.</span></span><span class="sig-name descname"><span class="pre">ConfigBasic</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>为显式组合的型号配置提供公共序列化功能。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.dump_to_json"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>将配置导出为 JSON 字符串。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>配置的 JSON 字符串表示。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.load_from_json"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 字符串加载配置。JSON 值为 null 时跳过该值并使用默认配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) -- 用于加载配置的 JSON 字符串。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>已使用 JSON 值更新的当前配置实例。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Self</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.to_dict"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>返回独立的配置字典。</p>
+<p>嵌套数据类转为字典；枚举值保持不变，供调用方按自己的映射序列化。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>包含已声明配置字段的新字典。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping[str, object]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.features.oscilloscope.config_capture.</span></span><span class="sig-name descname"><span class="pre">ConfigCapture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>用于选择读取通道的共享主机偏好。</p>
+<p>独立于传输连接代次和设备配置通知。PowerAcquisition、示波器对象及面板可以共享此对象。</p>
+<dl class="field-list simple">
+<dt class="field-odd">变量<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) -- 所选模拟通道索引，与设备状态无关。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>创建主机侧通道选择。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) -- 由 <code class="docutils literal notranslate"><span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">1</span></code> 组成的无重复索引；空元组表示不选通道。默认选择通道 1。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 索引无效或重复。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">channels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em></dt>
+<dd><p>返回所选通道，不查询设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>按保存顺序排列的已选通道索引。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, ...]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.set_enabled"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>修改单个模拟通道的主机选择，不执行设备 I/O。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>channel</strong> (<em>int</em><em> | </em><em>str</em>) -- 通道索引 <code class="docutils literal notranslate"><span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">1</span></code>，或名称 <code class="docutils literal notranslate"><span class="pre">&quot;A&quot;</span></code>、<code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>；名称不区分大小写。</p></li>
+<li><p><strong>enabled</strong> (<em>bool</em>) -- 是否选择该通道用于读取。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 无法识别通道。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">subscribe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.subscribe"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅后续主机通道选择变化。</p>
+<p>注册时不会立即调用监听器。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收已选通道元组的回调。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>取消当前订阅的幂等函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p>独立于 Notebook 控件的设备配置通知。</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_events.</span></span><span class="sig-name descname"><span class="pre">ConfigChange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_events.html#ConfigChange"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
+<p>遵循型号配置结构的独立补丁。</p>
+<p>所有设备型号都按功能分组字段，与各自的配置 dataclass 一致。主机捕获偏好使用独立通知。<code class="docutils literal notranslate"><span class="pre">changed</span></code> 包含已确认的设置，但不表示硬件回读；<code class="docutils literal notranslate"><span class="pre">refreshed</span></code> 携带型号对应的回读结果，其中可以有未知字段；<code class="docutils literal notranslate"><span class="pre">invalidated</span></code> 不携带数值。</p>
+<dl class="field-list simple">
+<dt class="field-odd">变量<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<em>ChangesT</em>) -- 型号专用变更。每个监听器收到独立深拷贝；失效事件携带空字典。</p></li>
+<li><p><strong>kind</strong> (<em>ConfigChangeKind</em>) -- <code class="docutils literal notranslate"><span class="pre">&quot;changed&quot;</span></code> 表示已确认变更，<code class="docutils literal notranslate"><span class="pre">&quot;refreshed&quot;</span></code> 表示读回，<code class="docutils literal notranslate"><span class="pre">&quot;invalidated&quot;</span></code> 表示设备状态失效。</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">kind</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeAliasType</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'changed'</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">values</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code><span class="pre">(</span><code class="docutils literal notranslate"><span class="pre">ChangesT</span></code><span class="pre">)</span></em></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerAnalogChannelNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerAnalogChannelNoDataError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerNoDataError</span></code></p>
+<p>模拟采集通道无数据时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerBusinessError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerBusinessError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>设备操作不符合业务规则。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerCommandUnsupportedError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerCommandUnsupportedError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>设备不支持所请求的命令时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerCommunicationError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerCommunicationError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerConnectionError</span></code></p>
+<p>无法向设备发送或从设备接收数据时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerConnectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerConnectionError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>连接和传输失败的基类。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDeviceBusyError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDeviceBusyError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>设备报告忙时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDeviceError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDeviceError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code></p>
+<p>设备返回非成功状态码时的异常基类。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDigitalChannelNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDigitalChannelNoDataError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerNoDataError</span></code></p>
+<p>数字采集通道无数据时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>所有 Cracker 异常的基类。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerInfrastructureError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerInfrastructureError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>设备操作因基础设施问题失败。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerInvalidResponseError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerInvalidResponseError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code></p>
+<p>设备响应不完整、格式错误或无效时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerModelMismatchError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerModelMismatchError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerBusinessError</span></code></p>
+<p>Cracker 型号与预期型号不符时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNoDataError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>采集命令未产生数据时的异常基类。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNotConnectedError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNotConnectedError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerConnectionError</span></code></p>
+<p>操作要求 Cracker 已连接时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNutTimeoutError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNutTimeoutError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>已连接 NUT 执行超时时抛出。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerProtocolError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerProtocolError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>响应违反协议或报告错误时抛出。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) -- 便于阅读的错误说明。</p></li>
+<li><p><strong>status</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- 设备原始状态码，未收到响应时为 None。</p></li>
+<li><p><strong>command</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- 导致失败的命令，未知时为 None。</p></li>
+<li><p><strong>payload</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- 原始响应载荷，未收到响应时为 None。</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerProtocolError.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerSSHConnectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerSSHConnectionError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerSSHError</span></code></p>
+<p>无法建立 SSH 会话。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerSSHError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerSSHError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>通过 SSH 访问 Cracker 时可预期的失败。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DatasetFormatError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DatasetFormatError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>轨迹存储使用了不支持的模式或无效的数据集结构。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DeviceIdentityError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DeviceIdentityError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>无法读取所需的设备标识数据。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DeviceInspectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DeviceInspectionError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>无法可靠检查设备安装状态。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">IncompleteDatasetError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#IncompleteDatasetError"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetFormatError</span></code></p>
+<p>轨迹分组未完成，或与已提交记录数不一致。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">exception_from_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#exception_from_status"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>将非成功 CNP 状态转换为异常，保留未知状态码。</p>
+<p>操作超时 (0x0002) 和 NUT 执行超时 (0x8002) 都映射为 CrackerNutTimeoutError，原始状态码保持不变。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>status</strong> (<em>int</em>) -- 设备返回的非成功状态码。</p></li>
+<li><p><strong>command</strong> (<em>int</em><em> | </em><em>None</em>) -- 与响应关联的命令，未知时为 None。</p></li>
+<li><p><strong>payload</strong> (<em>bytes</em><em> | </em><em>None</em>) -- 响应载荷，可包含部分数据。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>匹配的设备异常，保留原始响应上下文。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>CrackerDeviceError</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 状态码表示成功。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>回到顶部</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="index.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>上一章</span><div class="title">首页</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="cracker_manager.html">
+      <div class="page-info">
+        <span>下一章</span>
+        <div class="title">Cracker 网络发现与配置</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=87e7c83a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.2"
+     data-language="zh_CN" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="语言">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">简体中文</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">语言</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="版本">
+      
+      <span class="docs-badge-version">0.32.0-beta.2</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">版本</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

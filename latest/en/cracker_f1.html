@@ -121,8 +121,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#osc-arm">osc_arm</a></li>
 <li><a class="reference internal" href="#osc-force">osc_force</a></li>
 <li><a class="reference internal" href="#osc-is-triggered">osc_is_triggered</a></li>
-<li><a class="reference internal" href="#osc-get-analog-wave">osc_get_analog_wave</a></li>
-<li><a class="reference internal" href="#osc-get-digital-wave">osc_get_digital_wave</a></li>
+<li><a class="reference internal" href="#osc-get-wave">osc_get_wave</a></li>
 <li><a class="reference internal" href="#osc-channel-enable">osc_channel_enable</a></li>
 <li><a class="reference internal" href="#osc-channel-disable">osc_channel_disable</a></li>
 <li><a class="reference internal" href="#osc-trigger-mode">osc_trigger_mode</a></li>
@@ -153,12 +152,9 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#gpio-read">gpio_read</a></li>
 <li><a class="reference internal" href="#gpio-write">gpio_write</a></li>
 <li><a class="reference internal" href="#gpio-set-mode">gpio_set_mode</a></li>
-<li><a class="reference internal" href="#gpio-release-outputs">gpio_release_outputs</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#nutf-power-sequencing">NutF power sequencing</a><ul>
-<li><a class="reference internal" href="#nutf-apply-power-sequence">nutf_apply_power_sequence</a></li>
-<li><a class="reference internal" href="#nutf-update-power-sequence">nutf_update_power_sequence</a></li>
 <li><a class="reference internal" href="#nutf-config-power-sequence">nutf_config_power_sequence</a></li>
 <li><a class="reference internal" href="#nutf-power-on">nutf_power_on</a></li>
 <li><a class="reference internal" href="#nutf-power-off">nutf_power_off</a></li>
@@ -166,6 +162,11 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#nutf-soft-reboot">nutf_soft_reboot</a></li>
 <li><a class="reference internal" href="#nutf-reset">nutf_reset</a></li>
 <li><a class="reference internal" href="#nutf-set-pudc-b">nutf_set_pudc_b</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nutf-c2c">NutF C2C</a><ul>
+<li><a class="reference internal" href="#c2c-read">c2c_read</a></li>
+<li><a class="reference internal" href="#c2c-write">c2c_write</a></li>
 </ul>
 </li>
 </ul>
@@ -307,8 +308,7 @@ callbacks short. Host capture selection has its own subscription mechanism.</p>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-arm"><span class="std std-ref">osc_arm</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-force"><span class="std std-ref">osc_force</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-is-triggered"><span class="std std-ref">osc_is_triggered</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-f1-func-osc-get-analog-wave"><span class="std std-ref">osc_get_analog_wave</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-f1-func-osc-get-digital-wave"><span class="std std-ref">osc_get_digital_wave</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-f1-func-osc-get-wave"><span class="std std-ref">osc_get_wave</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-channel-enable"><span class="std std-ref">osc_channel_enable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-channel-disable"><span class="std std-ref">osc_channel_disable</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-osc-trigger-mode"><span class="std std-ref">osc_trigger_mode</span></a></p></li>
@@ -339,12 +339,9 @@ callbacks short. Host capture selection has its own subscription mechanism.</p>
 <li><p><a class="reference internal" href="#cracker-f1-func-gpio-read"><span class="std std-ref">gpio_read</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-gpio-write"><span class="std std-ref">gpio_write</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-gpio-set-mode"><span class="std std-ref">gpio_set_mode</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-f1-func-gpio-release-outputs"><span class="std std-ref">gpio_release_outputs</span></a></p></li>
 </ul>
 <p><strong>NutF power sequencing</strong></p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#cracker-f1-func-nutf-apply-power-sequence"><span class="std std-ref">nutf_apply_power_sequence</span></a></p></li>
-<li><p><a class="reference internal" href="#cracker-f1-func-nutf-update-power-sequence"><span class="std std-ref">nutf_update_power_sequence</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-config-power-sequence"><span class="std std-ref">nutf_config_power_sequence</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-power-on"><span class="std std-ref">nutf_power_on</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-power-off"><span class="std std-ref">nutf_power_off</span></a></p></li>
@@ -352,6 +349,11 @@ callbacks short. Host capture selection has its own subscription mechanism.</p>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-soft-reboot"><span class="std std-ref">nutf_soft_reboot</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-reset"><span class="std std-ref">nutf_reset</span></a></p></li>
 <li><p><a class="reference internal" href="#cracker-f1-func-nutf-set-pudc-b"><span class="std std-ref">nutf_set_pudc_b</span></a></p></li>
+</ul>
+<p><strong>NutF C2C</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#cracker-f1-func-c2c-read"><span class="std std-ref">c2c_read</span></a></p></li>
+<li><p><a class="reference internal" href="#cracker-f1-func-c2c-write"><span class="std std-ref">c2c_write</span></a></p></li>
 </ul>
 </section>
 <section id="model-configuration">
@@ -1369,39 +1371,36 @@ existing hardware trigger source, mode, edge and level remain in effect.</p>
 </dd></dl>
 
 </section>
-<section id="osc-get-analog-wave">
-<span id="cracker-f1-func-osc-get-analog-wave"></span><h3>osc_get_analog_wave<a class="headerlink" href="#osc-get-analog-wave" title="Link to this heading">#</a></h3>
+<section id="osc-get-wave">
+<span id="cracker-f1-func-osc-get-wave"></span><h3>osc_get_wave<a class="headerlink" href="#osc-get-wave" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">osc_get_analog_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Get the analog wave.</p>
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">osc_get_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Read signed 16-bit samples from a captured waveform.</p>
+<p>The device must be connected and a capture must be available.
+The returned array contains all complete samples in the reply.
+Check its length if an exact sample count is required.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>channel</strong> (<em>int</em><em>|</em><em>str</em>) – The channel of the analog wave. It can be either 0, 1, or ‘A’, ‘B’.</p></li>
-<li><p><strong>offset</strong> (<em>int</em>) – the offset of the analog wave.</p></li>
-<li><p><strong>sample_count</strong> (<em>int</em>) – the sample count of the analog wave.</p></li>
+<li><p><strong>channel</strong> (<em>int</em><em> | </em><em>str</em>) – Channel 0 or 1, also accepted as “A” or “B”.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Zero-based index of the first sample to read.</p></li>
+<li><p><strong>sample_count</strong> (<em>int</em>) – Number of samples to request.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Decoded samples as a NumPy array. Device failures raise exceptions.</p>
+<dd class="field-even"><p>One-dimensional array of decoded samples with dtype numpy.int16.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
+<dd class="field-odd"><p>numpy.ndarray</p>
 </dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="osc-get-digital-wave">
-<span id="cracker-f1-func-osc-get-digital-wave"></span><h3>osc_get_digital_wave<a class="headerlink" href="#osc-get-digital-wave" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">osc_get_digital_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Read a digital waveform using the shared server session.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code></span></p>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the channel is unsupported.</p></li>
+<li><p><strong>struct.error</strong> – If the offset or count cannot be encoded as an unsigned 32-bit integer.</p></li>
+<li><p><strong>CrackerInvalidResponseError</strong> – If the reply has no payload or contains an incomplete sample.</p></li>
+<li><p><strong>CrackerError</strong> – If the device is disconnected or rejects the request.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1541,20 +1540,24 @@ for pattern trigger mode.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">osc_trigger_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Set the capture trigger source for the assembled model.</p>
-<p>S1/G1/O1 accept N/A/B/P/R/V, NUT/CHA/CHB/PROTOCOL/RESET/VOLTAGE,
-or indexes 0 through 5, using the existing server command.
-F1 accepts N/A/B/P, NUTF_GPIO/CHA/CHB/PROTOCOL, or register codes
-0 through 7. F1 writes register 0x001C at base 0x43C20000.</p>
+<dd><p>Select the F1 oscilloscope trigger source.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>source</strong> (<em>int</em><em> | </em><em>str</em>) – Trigger source name or numeric code.</p>
+<dd class="field-odd"><p><strong>source</strong> (<em>int</em><em> | </em><em>str</em>) – Case-insensitive alias <code class="docutils literal notranslate"><span class="pre">N</span></code>/<code class="docutils literal notranslate"><span class="pre">NUTF_GPIO</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code>/<code class="docutils literal notranslate"><span class="pre">CHA</span></code>,
+<code class="docutils literal notranslate"><span class="pre">B</span></code>/<code class="docutils literal notranslate"><span class="pre">CHB</span></code> or <code class="docutils literal notranslate"><span class="pre">P</span></code>/<code class="docutils literal notranslate"><span class="pre">PROTOCOL</span></code>, corresponding to codes 0 through 3.
+Numeric codes 0 through 7 are accepted.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None on success. Failures raise exceptions.</p>
+<dd class="field-even"><p>None after the F1 acknowledges the change.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the source is unsupported.</p></li>
+<li><p><strong>CrackerError</strong> – If the register write fails.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1781,39 +1784,23 @@ Gain must be in the range 1 to 50.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">osc_sample_clock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clock</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Set the oscilloscope sample clock.</p>
-<p>The sample clock controls the waveform sampling rate.</p>
-<p><strong>Prerequisites:</strong></p>
-<blockquote>
-<div><p>The cracker device must be connected before calling this method.</p>
-<p>Choose one of the supported sample clocks.</p>
-</div></blockquote>
-<p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
-</span><span data-line="2">
-</span><span data-line="3"><span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.10&#39;</span><span class="p">)</span>
-</span><span data-line="4"><span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
-</span><span data-line="5">
-</span><span data-line="6"><span class="c1"># Set the sample clock to 48 MHz.</span>
-</span><span data-line="7"><span class="n">s1</span><span class="o">.</span><span class="n">osc_sample_clock</span><span class="p">(</span><span class="s1">&#39;48M&#39;</span><span class="p">)</span>
-</span><span data-line="8">
-</span><span data-line="9"><span class="c1"># Set the sample clock using the numeric kHz value.</span>
-</span><span data-line="10"><span class="n">s1</span><span class="o">.</span><span class="n">osc_sample_clock</span><span class="p">(</span><span class="mi">24000</span><span class="p">)</span>
-</span></pre></div>
-</div>
-<p><strong>Parameters and returns:</strong></p>
+<dd><p>Set the F1 waveform sampling frequency.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>clock</strong> (<em>int</em><em> | </em><em>str</em>) – Sampling rate as an integer in kHz or a supported MHz alias.
-S1 supports 65000, 64000, 48000, 40000, 24000, 12000 and 8000 kHz,
-or “65M”, “64M”, “48M”, “40M”, “24M”, “12M” and “8M”.
-Other models use their configured sampling clock limits.</p>
+<dd class="field-odd"><p><strong>clock</strong> (<em>int</em><em> | </em><em>str</em>) – 120000, 100000 or 80000 kHz as an integer or numeric string,
+or the corresponding case-insensitive alias <code class="docutils literal notranslate"><span class="pre">&quot;120M&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;100M&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;80M&quot;</span></code>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None on success. Failures raise exceptions.</p>
+<dd class="field-even"><p>None after the F1 acknowledges the change.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> – If the clock is unsupported.</p></li>
+<li><p><strong>CrackerError</strong> – If the session is disconnected or the command fails.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -2325,10 +2312,8 @@ UART IO should be enabled.</p>
 </section>
 <section id="gpio">
 <h2>GPIO<a class="headerlink" href="#gpio" title="Link to this heading">#</a></h2>
-<p>The GPIO methods require a connected F1 with firmware that exposes the shared
-S1/F1 GPIO register map. Pin names are case-insensitive. Supported pins are
-<code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL09</span></code>, <code class="docutils literal notranslate"><span class="pre">GP02</span></code>, <code class="docutils literal notranslate"><span class="pre">GP03</span></code>, and <code class="docutils literal notranslate"><span class="pre">CFG01</span></code> through <code class="docutils literal notranslate"><span class="pre">CFG03</span></code>.
-These methods operate directly on the device.</p>
+<p>The GPIO methods require a connected F1. Pin names are case-insensitive.
+Supported pins are <code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL07</span></code>, <code class="docutils literal notranslate"><span class="pre">GP01</span></code>, <code class="docutils literal notranslate"><span class="pre">GP02</span></code>, and <code class="docutils literal notranslate"><span class="pre">GP03</span></code>.</p>
 <section id="gpio-read">
 <span id="cracker-f1-func-gpio-read"></span><h3>gpio_read<a class="headerlink" href="#gpio-read" title="Link to this heading">#</a></h3>
 <dl class="py method">
@@ -2337,7 +2322,8 @@ These methods operate directly on the device.</p>
 <dd><p>Read the level state of a digital IO pin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p>
+<dd class="field-odd"><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive F1 pin name. Supported pins are <code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL07</span></code>, <code class="docutils literal notranslate"><span class="pre">GP01</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GP02</span></code>, and <code class="docutils literal notranslate"><span class="pre">GP03</span></code>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The pin level, zero or one.</p>
@@ -2366,7 +2352,8 @@ These methods operate directly on the device.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p></li>
+<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive F1 pin name. Supported pins are <code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL07</span></code>, <code class="docutils literal notranslate"><span class="pre">GP01</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GP02</span></code>, and <code class="docutils literal notranslate"><span class="pre">GP03</span></code>.</p></li>
 <li><p><strong>value</strong> (<em>int</em>) – Pin level state: <code class="docutils literal notranslate"><span class="pre">1</span></code> for high, <code class="docutils literal notranslate"><span class="pre">0</span></code> for low.</p></li>
 </ul>
 </dd>
@@ -2397,7 +2384,8 @@ These methods operate directly on the device.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive pin name defined by the device model.</p></li>
+<li><p><strong>pin_id</strong> (<em>str</em>) – Case-insensitive F1 pin name. Supported pins are <code class="docutils literal notranslate"><span class="pre">PL00</span></code> through <code class="docutils literal notranslate"><span class="pre">PL07</span></code>, <code class="docutils literal notranslate"><span class="pre">GP01</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GP02</span></code>, and <code class="docutils literal notranslate"><span class="pre">GP03</span></code>.</p></li>
 <li><p><strong>mode</strong> (<em>int</em><em> | </em><em>str</em>) – Pin operating mode: <code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;INPUT&quot;</span></code> for input mode, <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;OUTPUT&quot;</span></code> for output mode.</p></li>
 </ul>
 </dd>
@@ -2419,101 +2407,20 @@ These methods operate directly on the device.</p>
 </dd></dl>
 
 </section>
-<section id="gpio-release-outputs">
-<span id="cracker-f1-func-gpio-release-outputs"></span><h3>gpio_release_outputs<a class="headerlink" href="#gpio-release-outputs" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">gpio_release_outputs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
-<dd><p>Release every mapped GPIO output by setting its direction to input.</p>
-<p>Retain output latch values and unrelated direction bits. Stop at the
-first failed register operation, leaving earlier pin changes applied.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None after all mapped outputs have been released.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>CrackerError</strong> – A register or connection operation fails.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
 </section>
 <section id="nutf-power-sequencing">
 <h2>NutF power sequencing<a class="headerlink" href="#nutf-power-sequencing" title="Link to this heading">#</a></h2>
-<section id="nutf-apply-power-sequence">
-<span id="cracker-f1-func-nutf-apply-power-sequence"></span><h3>nutf_apply_power_sequence<a class="headerlink" href="#nutf-apply-power-sequence" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_apply_power_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">configuration</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Validate and apply a typed NutF sequence without powering on the target.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>configuration</strong> (<em>ConfigNutF</em>) – Enabled rail voltages and delays. An empty sequence performs no writes.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None after successful application.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If the sequence is invalid.</p></li>
-<li><p><strong>CrackerError</strong> – If connection or writes fail. Earlier writes may remain applied.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
-<section id="nutf-update-power-sequence">
-<span id="cracker-f1-func-nutf-update-power-sequence"></span><h3>nutf_update_power_sequence<a class="headerlink" href="#nutf-update-power-sequence" title="Link to this heading">#</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_update_power_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">voltage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_v_int_not_first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Update selected NutF sequence fields while retaining current hardware settings.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>rail</strong> (<em>str</em><em> | </em><em>None</em>) – Rail key, or None when changing only the host ordering option.</p></li>
-<li><p><strong>voltage</strong> (<em>float</em><em> | </em><em>None</em>) – New rail voltage in volts, if supplied.</p></li>
-<li><p><strong>delay</strong> (<em>int</em><em> | </em><em>None</em>) – New power-on delay in microseconds, if supplied.</p></li>
-<li><p><strong>enabled</strong> (<em>bool</em><em> | </em><em>None</em>) – New rail enable state, if supplied.</p></li>
-<li><p><strong>allow_v_int_not_first</strong> (<em>bool</em><em> | </em><em>None</em>) – False requires VINT to be earliest or tied
-for earliest; True permits any position, including last. None keeps
-the current host ordering preference.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None after applying the patch. This does not power on the target.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If the request or resulting order is invalid.</p></li>
-<li><p><strong>CrackerError</strong> – If a required read or write fails; earlier writes may remain applied.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
 <section id="nutf-config-power-sequence">
 <span id="cracker-f1-func-nutf-config-power-sequence"></span><h3>nutf_config_power_sequence<a class="headerlink" href="#nutf-config-power-sequence" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_config_power_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nutf_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_int</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_int_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_ddr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_ddr_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_aux</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_aux_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_io</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_io_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_bak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_bak_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_v_int_not_first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Replace the enabled NutF rail set after validating the entire request.</p>
-<p>Omitted rails are disabled. A preset and manual rail settings are
-mutually exclusive. Empty requests are rejected. All values are
-validated and encoded before the first write. Device failures can
-leave earlier writes applied; no rollback is attempted.</p>
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_config_power_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nutf_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_int</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_int_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_ddr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_ddr_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_aux</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_aux_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_io</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_io_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_bak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_bak_delay_us</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_v_int_not_first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">patch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Configure the NutF power sequence without powering on the target.</p>
+<p>A preset or a complete manual request replaces the enabled rail set.
+Omitted rails are disabled in a replacement. A patch preserves fields
+that it omits and merges its changes with fresh device settings.
+All values are validated before writing. Device failures can leave
+earlier writes applied.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2531,19 +2438,22 @@ leave earlier writes applied; no rollback is attempted.</p>
 <li><p><strong>allow_v_int_not_first</strong> (<em>bool</em>) – False requires VINT to be earliest or tied
 for earliest. True permits any VINT delay, including the latest.
 Ordering is checked only when VINT and another rail are configured.</p></li>
+<li><p><strong>patch</strong> (<em>NutFPowerSequencePatch</em><em> | </em><em>None</em>) – Partial update to one rail or the ordering policy. Set
+ordering changes inside the patch when using this mode. Leave the
+preset and full-sequence settings at their defaults.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>None after the enable mask is acknowledged.</p>
+<dd class="field-even"><p>None after applying the requested changes.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>ValueError</strong> – If a preset, pair, value, or ordering is invalid,
-or no rails are supplied.</p></li>
-<li><p><strong>CrackerError</strong> – If a write fails; earlier writes may remain applied.</p></li>
+<li><p><strong>TypeError</strong> – If the patch is not a dictionary or contains unsupported fields.</p></li>
+<li><p><strong>ValueError</strong> – If the request is empty, mixes modes, or contains invalid settings.</p></li>
+<li><p><strong>CrackerError</strong> – If a required read or write fails.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2690,11 +2600,11 @@ earlier changes may remain applied, with no rollback.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asserted</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Hold or release NutF’s active-low logic reset at 0x43C10068.</p>
-<p>NUT_RST[0] holds a level: 0 asserts reset and 1 releases it. The
-NutF design must use f1d_rst_n. Power and the loaded bitstream are
+<dd><p>Hold or release NutF’s active-low logic reset.</p>
+<p>The NutF design must use f1d_rst_n. Power and the loaded bitstream are
 preserved. For a pulse, assert reset, wait for the design’s required
-duration, then release it. AXI reset and UART_RST restore 1 (released).
+duration, then release it. Resetting the Cracker’s logic or UART releases
+this NutF reset signal.
 Failed exchanges may leave the hardware state uncertain; no retry or
 rollback is performed.</p>
 <dl class="field-list simple">
@@ -2710,7 +2620,7 @@ rollback is performed.</p>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>ValueError</strong> – If asserted is not a boolean.</p></li>
-<li><p><strong>CrackerError</strong> – If disconnected or the register write fails.</p></li>
+<li><p><strong>CrackerError</strong> – If the device is disconnected or rejects the request.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2722,16 +2632,14 @@ rollback is performed.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_set_pudc_b</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">high</span></span></em><span class="sig-paren">)</span></dt>
-<dd><p>Set NutF’s PUDC_B output through bit 0 at 0x43C10230.</p>
+<dd><p>Set NutF’s PUDC_B output level.</p>
 <p>Set this level before power-on or reconfiguration. Low enables weak
 SelectIO user-I/O pull-ups during configuration; high disables them.
-Actual user-I/O levels also depend on external circuitry. AXI reset
-and QSPI_RST restore low; explicitly set the level again afterwards.
-The requested level is not cached or automatically restored.</p>
-<p>The 7A35T reference design’s PUDC_IN_STATUS at 0x43C12000 requires
-configuration and a ready Chip2Chip link, so this method does not
-read it. Failed exchanges may leave the hardware state uncertain;
-no retry or rollback is performed.</p>
+Actual user-I/O levels also depend on external circuitry. Resetting
+the Cracker’s logic or QSPI interface restores PUDC_B low. Set the
+desired level again after either reset.</p>
+<p>Failed exchanges may leave the hardware state uncertain; no retry or
+rollback is performed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>high</strong> (<em>bool</em>) – True drives PUDC_B high; False drives it low.</p>
@@ -2745,7 +2653,70 @@ no retry or rollback is performed.</p>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>ValueError</strong> – If high is not a boolean.</p></li>
-<li><p><strong>CrackerError</strong> – If disconnected or the register write fails.</p></li>
+<li><p><strong>CrackerError</strong> – If the device is disconnected or rejects the request.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="nutf-c2c">
+<h2>NutF C2C<a class="headerlink" href="#nutf-c2c" title="Link to this heading">#</a></h2>
+<section id="c2c-read">
+<span id="cracker-f1-func-c2c-read"></span><h3>c2c_read<a class="headerlink" href="#c2c-read" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">c2c_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Read raw data through the NutF Chip2Chip link.</p>
+<p>The device must be connected and the Chip2Chip link must be ready.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>int</em>) – 4-byte-aligned byte offset within the C2C window (0x0000 through 0x0FFF).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response bytes, or None for an empty successful reply.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If the offset is not an integer or is a boolean.</p></li>
+<li><p><strong>ValueError</strong> – If the offset is out of range or is not aligned to a 4-byte boundary.</p></li>
+<li><p><strong>CrackerError</strong> – If communication fails or the device rejects the read.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="c2c-write">
+<span id="cracker-f1-func-c2c-write"></span><h3>c2c_write<a class="headerlink" href="#c2c-write" title="Link to this heading">#</a></h3>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">c2c_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Write data through the NutF Chip2Chip link.</p>
+<p>The device must be connected and the Chip2Chip link must be ready.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>offset</strong> (<em>int</em>) – 4-byte-aligned byte offset within the C2C window (0x0000 through 0x0FFF).</p></li>
+<li><p><strong>data</strong> (<em>bytes</em><em> | </em><em>int</em><em> | </em><em>str</em>) – Raw bytes, an unsigned 32-bit integer, or hexadecimal text.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None after the device acknowledges the write.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If the offset is not an integer or is a boolean.</p></li>
+<li><p><strong>ValueError</strong> – If the offset is out of range or misaligned, or the hexadecimal text is malformed.</p></li>
+<li><p><strong>struct.error</strong> – If integer data cannot be encoded as an unsigned 32-bit value.</p></li>
+<li><p><strong>CrackerError</strong> – If communication fails or the device rejects the write.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2796,7 +2767,7 @@ no retry or rollback is performed.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=c2792fde"></script>
+      <script src="_static/documentation_options.js?v=f581a5b4"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -2831,7 +2802,7 @@ no retry or rollback is performed.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.1</span>
+      <span class="docs-badge-version">0.32.0-beta.2</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>
