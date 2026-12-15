@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Device firmware checks and upgrades - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Acquisition API" href="acquisition.html" /><link rel="prev" title="Cracker Network Discovery and Configuration" href="cracker_manager.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Device firmware checks and upgrades"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Device firmware checks and upgrades</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#inspect-hardware-and-installed-versions">Inspect hardware and installed versions</a></li>
+<li><a class="reference internal" href="#check-whether-an-upgrade-is-needed">Check whether an upgrade is needed</a></li>
+<li><a class="reference internal" href="#install-the-sdk-s-firmware">Install the SDK&#8217;s firmware</a></li>
+<li><a class="reference internal" href="#recover-after-an-unsuccessful-upgrade">Recover after an unsuccessful upgrade</a></li>
+<li><a class="reference internal" href="#use-a-custom-firmware-file">Use a custom firmware file</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Device firmware checks and upgrades</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="device-firmware-checks-and-upgrades">
+<h1>Device firmware checks and upgrades<a class="headerlink" href="#device-firmware-checks-and-upgrades" title="Link to this heading">#</a></h1>
+<p>Use this guide to inspect device firmware, decide whether an update is needed,
+and install firmware with the CrackNuts SDK. The same workflow applies to
+CrackerS1, CrackerS1Legacy, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
+physical device.</p>
+<section id="inspect-hardware-and-installed-versions">
+<h2>Inspect hardware and installed versions<a class="headerlink" href="#inspect-hardware-and-installed-versions" title="Link to this heading">#</a></h2>
+<p>The device must be powered on and reachable over the network. Firmware
+inspection uses SSH and can run before <code class="docutils literal notranslate"><span class="pre">connect()</span></code>. Keep the device address
+and hardware identifier when reporting a connection or upgrade problem.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="nb">print</span><span class="p">(</span><span class="n">cracker</span><span class="o">.</span><span class="n">get_hardware_model</span><span class="p">())</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">cracker</span><span class="o">.</span><span class="n">get_firmware_versions</span><span class="p">())</span>
+</span><span data-line="7"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="8">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">get_firmware_versions()</span></code> returns the installed versions of the components
+supported by your model, such as daemon, server, bitstream and XVC. A <code class="docutils literal notranslate"><span class="pre">None</span></code>
+value means that the version could not be read; it does not confirm that the
+component is absent. You do not need to query each component separately.</p>
+</section>
+<section id="check-whether-an-upgrade-is-needed">
+<h2>Check whether an upgrade is needed<a class="headerlink" href="#check-whether-an-upgrade-is-needed" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">connect()</span></code> checks the hardware model and installed firmware before opening
+the device connection. Pass <code class="docutils literal notranslate"><span class="pre">auto_upgrade=True</span></code> to apply required updates
+or repairs using the SDK’s selected firmware for that model. By default, you
+can inspect <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code> and call <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> before reconnecting.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+</span><span data-line="7">    <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">check</span><span class="o">.</span><span class="n">components</span><span class="p">:</span>
+</span><span data-line="8">        <span class="nb">print</span><span class="p">(</span><span class="n">component</span><span class="o">.</span><span class="n">component</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">installed_version</span><span class="p">,</span>
+</span><span data-line="9">              <span class="n">component</span><span class="o">.</span><span class="n">target_version</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">component</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+</span><span data-line="10"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="11">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>The check compares installed firmware with the firmware bundled in your SDK
+for the device’s hardware model. Read these results before installing anything:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">success=False</span></code>: the assessment could not be completed. Read <code class="docutils literal notranslate"><span class="pre">error</span></code> and
+resolve the reported connection, file or inspection problem first.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">host_outdated=True</span></code>: at least one installed component is newer than the
+SDK’s selected version. Update the SDK before retrying the connection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_required=True</span></code>: at least one component needs an update or repair.
+This can include an older version, a missing component or damaged managed files.</p></li>
+<li><p>A successful check with neither flag set means that the checked components
+match the selected firmware and do not require an update.</p></li>
+</ul>
+<p>A successful assessment is not itself an upgrade. Always check
+<code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code> after <code class="docutils literal notranslate"><span class="pre">connect()</span></code>; an unsuccessful connection can
+leave the object disconnected without raising an exception.</p>
+</section>
+<section id="install-the-sdk-s-firmware">
+<h2>Install the SDK’s firmware<a class="headerlink" href="#install-the-sdk-s-firmware" title="Link to this heading">#</a></h2>
+<p>Stop acquisitions and other operations using the device before upgrading.
+Keep device power and the network connection stable throughout the operation.
+An upgrade can restart device services and invalidate an existing SDK connection.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="5">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="6">    <span class="k">if</span> <span class="ow">not</span> <span class="n">check</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="7">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">check</span><span class="o">.</span><span class="n">error</span> <span class="ow">or</span> <span class="s2">&quot;Firmware check failed&quot;</span><span class="p">)</span>
+</span><span data-line="8">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">host_outdated</span><span class="p">:</span>
+</span><span data-line="9">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Update the CrackNuts SDK before connecting&quot;</span><span class="p">)</span>
+</span><span data-line="10">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">update_required</span><span class="p">:</span>
+</span><span data-line="11">        <span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="12">        <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="13">            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">error</span> <span class="ow">or</span> <span class="s2">&quot;Firmware upgrade failed&quot;</span><span class="p">)</span>
+</span><span data-line="14">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="15">    <span class="k">if</span> <span class="ow">not</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_connection_status</span><span class="p">():</span>
+</span><span data-line="16">        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Connection failed; inspect the device logs&quot;</span><span class="p">)</span>
+</span><span data-line="17">    <span class="c1"># The connected device is ready for configuration and acquisition.</span>
+</span><span data-line="18"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="19">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> returns an <code class="docutils literal notranslate"><span class="pre">UpgradeResult</span></code>. Inspect <code class="docutils literal notranslate"><span class="pre">success</span></code> before connecting,
+<code class="docutils literal notranslate"><span class="pre">changed</span></code> to see whether device files or services changed, and <code class="docutils literal notranslate"><span class="pre">before</span></code> and
+<code class="docutils literal notranslate"><span class="pre">after</span></code> for the component assessments. For a failure, retain <code class="docutils literal notranslate"><span class="pre">failed_component</span></code>,
+<code class="docutils literal notranslate"><span class="pre">failed_stage</span></code> and <code class="docutils literal notranslate"><span class="pre">error</span></code> for troubleshooting.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">upgrade(force=True)</span></code> only when you deliberately want to reinstall the
+selected firmware even when its versions already match. Components newer than
+the selected targets are protected from replacement unless you explicitly pass
+<code class="docutils literal notranslate"><span class="pre">allow_downgrade=True</span></code>. Confirm hardware compatibility before allowing a downgrade.</p>
+</section>
+<section id="recover-after-an-unsuccessful-upgrade">
+<h2>Recover after an unsuccessful upgrade<a class="headerlink" href="#recover-after-an-unsuccessful-upgrade" title="Link to this heading">#</a></h2>
+<p>An upgrade is not an all-or-nothing operation. If a later component fails,
+earlier component or service changes can remain applied. Do not assume the
+previous device state has been restored.</p>
+<p>Read the returned error, restore network access or replace the problematic
+firmware file as appropriate, then call <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code> again. Retry
+<code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> when the reported problem has been resolved. Reconnect only after
+a successful result. If the device remains unreachable, retain the error and
+hardware details when requesting support.</p>
+</section>
+<section id="use-a-custom-firmware-file">
+<h2>Use a custom firmware file<a class="headerlink" href="#use-a-custom-firmware-file" title="Link to this heading">#</a></h2>
+<p>Normally, let the SDK select the firmware bundled for your hardware model.
+Supply <code class="docutils literal notranslate"><span class="pre">artifacts</span></code> only when you have a compatible custom file and know its
+component and version. A versioned filename can be passed directly; a filename
+without a recognized version must include an explicit version.</p>
+<p>Model-specific artifacts use <code class="docutils literal notranslate"><span class="pre">&lt;component&gt;_&lt;hardware-model&gt;_&lt;firmware-version&gt;</span></code>.
+For F1D v1.0, use names such as <code class="docutils literal notranslate"><span class="pre">server_f1d-v1.0_0.10.4a3.bin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bitstream_f1d-v1.0_0.1.0a18.bit.bin</span></code>. Common server builds use
+<code class="docutils literal notranslate"><span class="pre">server_&lt;version&gt;.bin</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.upgrade</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirmwareArtifact</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="6"><span class="n">bitstream</span> <span class="o">=</span> <span class="n">FirmwareArtifact</span><span class="p">(</span>
+</span><span data-line="7">    <span class="n">component</span><span class="o">=</span><span class="s2">&quot;bitstream&quot;</span><span class="p">,</span>
+</span><span data-line="8">    <span class="n">path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;custom.bit.bin&quot;</span><span class="p">),</span>
+</span><span data-line="9">    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.1.0a18&quot;</span><span class="p">,</span>
+</span><span data-line="10"><span class="p">)</span>
+</span><span data-line="11"><span class="k">try</span><span class="p">:</span>
+</span><span data-line="12">    <span class="n">artifacts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="n">bitstream</span><span class="p">}</span>
+</span><span data-line="13">    <span class="n">check</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="n">artifacts</span><span class="p">)</span>
+</span><span data-line="14">    <span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+</span><span data-line="15">    <span class="c1"># After reviewing compatibility and the assessment:</span>
+</span><span data-line="16">    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">success</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">check</span><span class="o">.</span><span class="n">host_outdated</span><span class="p">:</span>
+</span><span data-line="17">        <span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="n">artifacts</span><span class="p">)</span>
+</span><span data-line="18">        <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span><span data-line="19"><span class="k">finally</span><span class="p">:</span>
+</span><span data-line="20">    <span class="n">cracker</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>A dictionary such as <code class="docutils literal notranslate"><span class="pre">{&quot;path&quot;:</span> <span class="pre">&quot;/path/custom.bit.bin&quot;,</span> <span class="pre">&quot;version&quot;:</span> <span class="pre">&quot;0.1.0a18&quot;}</span></code>
+can be used instead of <code class="docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code>. Only specified components are
+overridden; other components still use the SDK’s bundled firmware. The version
+must describe the supplied file; encrypted bitstream content is not inspected
+to infer a version.</p>
+<p>For raw bitstreams, retain the <code class="docutils literal notranslate"><span class="pre">.bit.bin</span></code> suffix so the correct loader is
+selected. A readable version string does not establish hardware compatibility.
+Do not rename an incompatible file to make it appear suitable for another model.</p>
+<p>A custom override applies only to the check or upgrade call receiving it.
+A later <code class="docutils literal notranslate"><span class="pre">connect()</span></code> still checks against the SDK’s bundled firmware; the
+override is not saved as a new connection target. A different custom version
+or file can therefore prevent normal connection.</p>
+<p>Packaged firmware is checked against its expected SHA-256 digest before use,
+and uploaded files are checked on the device before activation. A mismatch is
+an error to resolve, not a reason to disable verification. Obtain a fresh copy
+of the SDK package or the correct custom file, then repeat the check.</p>
+<p>See your model’s API reference for the complete signatures and return types:
+<a class="reference internal" href="cracker_s1.html"><span class="doc">CrackerS1 API</span></a>, <a class="reference internal" href="cracker_g1.html"><span class="doc">CrackerG1 API</span></a>, <a class="reference internal" href="cracker_o1.html"><span class="doc">CrackerO1 API</span></a> and <a class="reference internal" href="cracker_f1.html"><span class="doc">CrackerF1 API</span></a>.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="cracker_manager.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Cracker Network Discovery and Configuration</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="acquisition.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Acquisition API</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=51f921ad"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.3"
+     data-language="en" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-beta.3</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

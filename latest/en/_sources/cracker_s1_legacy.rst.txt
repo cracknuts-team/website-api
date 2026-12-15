@@ -1,0 +1,72 @@
+CrackerS1Legacy
+===============
+
+Use ``CrackerS1Legacy`` for the original ``cracker_s1_v1.0`` hardware with
+the supported PetaLinux image. ``CrackerS1`` continues to serve the S1D
+models. Both are independent concrete compositions of shared features.
+Using the wrong class raises ``CrackerModelMismatchError`` before firmware
+upgrade or Server connection.
+
+Create and connect
+------------------
+
+.. code-block:: python
+
+   import cracknuts as cn
+
+   device = cn.cracker_s1_legacy("192.168.0.180")
+   device.connect(auto_upgrade=True)
+   if not device.get_connection_status():
+       raise RuntimeError("Legacy S1 connection failed; inspect the SDK logs")
+
+The equivalent constructor is ``CrackerS1Legacy(address)`` imported from
+``cracknuts.cracker``. Both entry points accept an IP string, a CNP URI or
+an ``(ip, port)`` tuple. Construction performs no device IO. Each instance
+represents one physical device throughout its lifetime.
+
+The image's RAM-backed root filesystem can lose uploaded firmware after
+reboot. ``connect(auto_upgrade=True)`` installs or repairs the SDK-selected
+firmware before connecting. By default, inspect ``check_upgrade()``, run
+``upgrade()`` and reconnect after success. Automatic downgrades are refused;
+failed checks or upgrades leave the device disconnected. See
+:doc:`firmware_versioning`.
+
+Features and configuration
+--------------------------
+
+The device composes oscilloscope, NUT power/clock/reset, UART, SPI, I2C, CAN
+and S1 GPIO features. It exposes no ``openocd_start()``, ``openocd_stop()``
+or ``openocd_flash()`` methods. External ST-Link debugging is separate.
+
+CAN requires the currently mapped CAN-capable legacy bitstream; older
+bitstreams are not assumed to support it. The oscilloscope supports edge
+triggering only and uses the shared S1 sample clocks. The workbench
+explicitly registers this class with the shared S1 controls.
+
+The class reuses ``ConfigS1`` for its identical configuration wire schema:
+``osc``, ``nut``, ``uart``, ``spi`` and ``i2c``. CAN is configured separately.
+Readback, setters and waveform operations follow :doc:`cracker_s1`.
+Unknown readback values remain ``None``; editing a returned configuration
+does not write device state.
+
+Power lifecycle
+---------------
+
+``nut_power_on()`` enables the configured supply and retains clock and IO
+states. ``nut_power_off()`` disables UART, SPI, I2C and CAN IO, releases
+RESET and GPIO outputs, stops the clock and disables the supply, in that
+order. It sends no OpenOCD command. The sequence stops on the first failure
+without rolling back earlier changes. ``nut_voltage_disable()`` changes
+only the supply.
+
+Upgrade composition
+-------------------
+
+``CrackerS1Legacy`` directly selects ``PetaLinuxUpgradeAdapter``. The adapter
+inspects systemd's selected unit fragment and reuses equivalent image units.
+The daemon template is ``daemon-s1.service``; its installed service is still
+named ``daemon.service``. ``CrackerS1`` selects the Debian adapter and standard
+templates.
+
+The firmware catalog maps ``cracker_s1_v1.0`` to ``CrackerS1Legacy``. This
+changes SDK class selection without rewriting the factory hardware model.

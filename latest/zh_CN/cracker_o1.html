@@ -62,6 +62,7 @@ data-aria-dark="切换到自动模式">
 <li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">CrackerO1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
@@ -874,10 +875,18 @@ data-aria-dark="切换到自动模式">
 <span id="cracker-o1-func-connect"></span><h3>connect<a class="headerlink" href="#connect" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerO1.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<span class="sig-prename descclassname"><span class="pre">CrackerO1.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_upgrade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>检查型号和固件后连接目标 Cracker 设备。</p>
 <p>目标设备必须已上电，且可通过构造对象时提供的地址访问。已有连接会被复用。</p>
-<p>建立新连接前，先确认设备报告的硬件型号与当前设备类匹配，再比较设备已安装组件与 SDK 为该型号提供的组件。组件缺失、过旧或不可读，位流文件名或哈希不符，以及受管理文件缺失或变化都需要修复。此时连接会停止，应运行 <code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code>，成功后再次调用 <code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code>。</p>
+<p>Before establishing a new connection, verify that the reported hardware
+model belongs to this device class. After verification, compare the
+device's installed firmware components with those bundled in the SDK
+for its model.
+Missing, older or unreadable components, a bitstream filename or hash
+mismatch, or missing or changed managed files require repair. In these
+cases, pass <code class="docutils literal notranslate"><span class="pre">auto_upgrade=True</span></code> to install the SDK's selected
+components before connecting. With the default setting, call
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code> and reconnect after it succeeds.</p>
 <p>任何已安装组件新于 SDK 对应版本时，应先更新 SDK。固件检查失败时，应解决报告的问题后再重试连接。</p>
 <p>固件检查通过后连接设备 Server；必要时尝试恢复 Server 服务。连接成功后即可配置设备和采集数据。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
@@ -894,14 +903,19 @@ data-aria-dark="切换到自动模式">
 </span></pre></div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None。通过 <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> 判断连接是否建立。</p>
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>auto_upgrade</strong> (<em>bool</em>) -- Install or repair the firmware during connection
+when the verified model requires it. Defaults to
+False. An upgrade failure leaves the device disconnected.</p>
 </dd>
-<dt class="field-even">返回类型<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。通过 <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> 判断连接是否建立。</p>
 </dd>
-<dt class="field-odd">抛出<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>CrackerModelMismatchError</strong> -- 硬件型号未登记或属于其他设备类。</p></li>
 <li><p><strong>CrackerInfrastructureError</strong> -- 无法读取硬件型号。</p></li>
 <li><p><strong>OSError</strong> -- 无法读取固件清单。</p></li>
@@ -3651,7 +3665,7 @@ or indexes 0 through 5.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=87e7c83a"></script>
+      <script src="_static/documentation_options.js?v=9521f420"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -3687,7 +3701,7 @@ or indexes 0 through 5.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.2</span>
+      <span class="docs-badge-version">0.32.0-beta.3</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

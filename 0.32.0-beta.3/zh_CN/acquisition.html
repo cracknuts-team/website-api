@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>采集 API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="CrackerS1 API" href="cracker_s1.html" /><link rel="prev" title="设备固件检查与升级" href="firmware_versioning.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="采集 API"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="搜索" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="切换到亮色模式"
+data-aria-light="切换到暗色模式"
+data-aria-dark="切换到自动模式">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">采集 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC 摄像头 RTSP 浏览器预览</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
+<li><a class="reference internal" href="#connection-ownership-and-execution">&#36830;&#25509;&#25152;&#26377;&#26435;&#19982;&#25191;&#34892;&#26041;&#24335;</a></li>
+<li><a class="reference internal" href="#experiment-hooks-and-capture-order">&#23454;&#39564;&#38057;&#23376;&#19982;&#37319;&#38598;&#39034;&#24207;</a></li>
+<li><a class="reference internal" href="#batch-storage-and-saved-record-counts">&#25209;&#37327;&#23384;&#20648;&#19982;&#24050;&#20445;&#23384;&#35760;&#24405;&#25968;</a></li>
+<li><a class="reference internal" href="#waveform-read-window-and-output-paths">&#27874;&#24418;&#35835;&#21462;&#31383;&#21475;&#19982;&#36755;&#20986;&#36335;&#24452;</a></li>
+<li><a class="reference internal" href="#public-api">&#20844;&#20849; API</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">采集 API</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="acquisition-api">
+<h1>采集 API<a class="headerlink" href="#acquisition-api" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">Acquisition</span></code> 负责共享采集循环与任务生命周期。<code class="docutils literal notranslate"><span class="pre">ScopeAcquisition</span></code> 用于观察波形，不管理实验回调或数据集。<code class="docutils literal notranslate"><span class="pre">PowerAcquisition</span></code> 增加目标操作和 Zarr 存储；<code class="docutils literal notranslate"><span class="pre">GlitchAcquisition</span></code> 增加参数扫描与注入结果。使用 <code class="docutils literal notranslate"><span class="pre">PowerAcquisitionBuilder</span></code> 或 <code class="docutils literal notranslate"><span class="pre">cracknuts.simple_power_acq()</span></code> 绑定普通功耗实验的回调。</p>
+<section id="connection-ownership-and-execution">
+<h2>连接所有权与执行方式<a class="headerlink" href="#connection-ownership-and-execution" title="Link to this heading">#</a></h2>
+<p>调用方在启动采集前连接设备，并始终拥有该连接。构造采集对象不会连接设备。任务运行及清理期间会占用设备；将设备交给另一个采集任务前，必须等待当前任务结束。</p>
+<p><code class="docutils literal notranslate"><span class="pre">run()</span></code> 在后台启动持久化功耗采集；<code class="docutils literal notranslate"><span class="pre">test()</span></code> 启动调试而不写入数据集。调试不依赖 Jupyter 界面。<code class="docutils literal notranslate"><span class="pre">run_sync()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">test_sync()</span></code> 同步执行。正式采集在初始化后冻结采集设置，调试则在采集边界重新读取当前设置。正式实验运行期间，不应通过独立设备调用重新配置硬件。</p>
+<p><code class="docutils literal notranslate"><span class="pre">stop()</span></code> 请求取消。<code class="docutils literal notranslate"><span class="pre">wait(timeout)</span></code> 等待任务、清理、设备释放及最终状态发布完成，并返回是否已结束。后台任务应在等待后检查 <code class="docutils literal notranslate"><span class="pre">last_error</span></code>，或通过 <code class="docutils literal notranslate"><span class="pre">on_error()</span></code> 订阅错误。同步执行的异常会在清理后向上传播。观察者在事件发布线程中执行，应尽快返回；销毁消费者时应调用保存的取消订阅函数。</p>
+</section>
+<section id="experiment-hooks-and-capture-order">
+<h2>实验钩子与采集顺序<a class="headerlink" href="#experiment-hooks-and-capture-order" title="Link to this heading">#</a></h2>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">init()</span></code> 设置实验，通过 <code class="docutils literal notranslate"><span class="pre">do(count)</span></code> 执行每次目标操作，通过 <code class="docutils literal notranslate"><span class="pre">finish()</span></code> 清理资源。构建器回调接收 Cracker 实例，操作回调还接收采集索引。<code class="docutils literal notranslate"><span class="pre">do()</span></code> 返回 PowerAcquisition 所规定的元数据字典；波形由采集引擎读取。</p>
+<p>每次尝试依次准备实验、布防设备、执行目标操作、等待触发并读取所选通道的波形。示波器观察还支持直接强制触发分支。只有通过校验的当前采集结果才能更新最新波形快照。尝试次数、有效波形数和已提交记录数彼此独立；失败的尝试不算已保存轨迹。即使初始化未完成或采集失败，也会尝试收尾。清理失败可能在磁盘留下数据，需要检查。</p>
+</section>
+<section id="batch-storage-and-saved-record-counts">
+<h2>批量存储与已保存记录数<a class="headerlink" href="#batch-storage-and-saved-record-counts" title="Link to this heading">#</a></h2>
+<p>持久功耗采集使用 Zarr 格式 3，并采用有界缓冲和分片存储。每条曲线仍是一个逻辑块（特别长的波形会按采样点上限分割）。最多 64 条记录共用一个分片，以减少小文件数量并分摊元数据更新开销。数组按计划记录数预分配稀疏行；尚未写入的块不占用波形存储空间。</p>
+<p>写入器根据全部通道和定长字节字段选择批量大小，输入缓冲区目标上限为 8 MiB。单条记录超过该大小时会独立成批写入。波形会复制到写入器拥有的内存中，因此 append 返回后，生产者即可复用输入数组。压缩和存储所需的其他工作内存不计入这个输入缓冲区预算。</p>
+<p>有效捕获记录与已提交记录含义不同：<code class="docutils literal notranslate"><span class="pre">wave_count</span></code> 和进度字段 <code class="docutils literal notranslate"><span class="pre">finished</span></code> 统计有效捕获数；<code class="docutils literal notranslate"><span class="pre">committed_count</span></code> 和进度字段 <code class="docutils literal notranslate"><span class="pre">committed</span></code> 统计整批数据已写入且提交边界已更新的记录数。仍在缓冲区中的记录尚未保存。采集较慢时，最多可能有 63 条记录保留在内存中，直到批次填满或任务结束。正常停止会先写入最后一个不完整批次，再完成数据集并报告最终保存数。捕获操作失败时也会尝试清理。存储失败会停用写入器并留下未完成的数据集；恢复时只保留已经提交的前缀。进程崩溃可能丢失尚未提交的批次。这些是应用层保证，不代表多数组事务，也不保证 fsync 或断电后的持久性。</p>
+<p>直接使用存储 API 时，通过 <code class="docutils literal notranslate"><span class="pre">TraceDataset.create(...,</span> <span class="pre">buffered=True)</span></code> 启用此行为。<code class="docutils literal notranslate"><span class="pre">writer.accepted_count</span></code> 包括缓冲中的记录，<code class="docutils literal notranslate"><span class="pre">writer.pending_count</span></code> 是尚未保存的尾部记录数，<code class="docutils literal notranslate"><span class="pre">writer.record_count</span></code> 是已提交记录数。读取前应调用 <code class="docutils literal notranslate"><span class="pre">finish()</span></code> 或正常退出上下文。直接创建默认使用 <code class="docutils literal notranslate"><span class="pre">buffered=False</span></code>，逐条立即提交；处理结果写入器也保持立即提交。新数据集使用格式 3；现有格式 2 和格式 3 数据集仍可直接读取，无需转换。</p>
+</section>
+<section id="waveform-read-window-and-output-paths">
+<h2>波形读取窗口与输出路径<a class="headerlink" href="#waveform-read-window-and-output-paths" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sample_length</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sample_offset</span></code> 配置的是主机读取窗口，而不是硬件采样。<code class="docutils literal notranslate"><span class="pre">sample_length</span></code> 是每通道读取的采样点数；<code class="docutils literal notranslate"><span class="pre">-1</span></code> 表示在实验初始化后读取设备记录长度。<code class="docutils literal notranslate"><span class="pre">sample_offset</span></code> 是记录内从零开始的读取位置，不是硬件采样延迟或触发时间。请求的窗口必须位于可用记录范围内。非零偏移不会自动缩短 <code class="docutils literal notranslate"><span class="pre">-1</span></code> 所代表的读取长度。读取完整记录时使用 <code class="docutils literal notranslate"><span class="pre">sample_length=-1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sample_offset=0</span></code>。硬件记录长度应另行通过 <code class="docutils literal notranslate"><span class="pre">osc_sample_length()</span></code> 设置。</p>
+<p><code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code> 指定输出目录。未指定 <code class="docutils literal notranslate"><span class="pre">data_path</span></code> 时，每次持久化采集都会在该目录下创建以时间戳命名的 <code class="docutils literal notranslate"><span class="pre">.zarr</span></code> 数据集。<code class="docutils literal notranslate"><span class="pre">data_path</span></code> 用显式数据集路径覆盖目录设置。初始化前会拒绝已存在的路径，排他创建还能防止检查之后路径被占用。初始化钩子即使修改输出路径，也必须满足排他创建要求。执行失败时仍运行清理钩子。不会自动覆盖或重命名已有数据。</p>
+<p>工作台将这些设置显示为保存目录和可选数据集名称，后缀固定为 <code class="docutils literal notranslate"><span class="pre">.zarr</span></code>。名称为空时清除 <code class="docutils literal notranslate"><span class="pre">data_path</span></code>。工作台在当前会话内保存成功采集的绝对路径及完成时间。每次采集完成后添加一条记录，与波形数量无关。只有写入及生命周期清理均成功后，才可通过数字徽标打开列表。路径可完整复制。清空列表仅删除界面元数据，不删除数据集文件。共享上下文的视图共用列表；新上下文的列表为空。调试、取消及失败任务不会添加记录。创建文件不代表任务成功，后续失败仍可能留下数据。目录浏览访问的是 Python 所在主机，包括远程 Notebook 内核主机。</p>
+</section>
+<section id="public-api">
+<h2>公共 API<a class="headerlink" href="#public-api" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.acquisition.</span></span><span class="sig-name descname"><span class="pre">Acquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>运行共享采集循环，并将场景专用操作委托给钩子。</p>
+<p>连接归调用方所有。每个任务只初始化和收尾一次。准备步骤先于布防，可选操作在布防后执行。CaptureEngine 保留独立的直接强制触发分支。只有通过校验的当前采集才能更新最新波形快照。观察者在发布线程运行，必须尽快返回。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>绑定设备并创建空闲的任务及事件服务，不执行设备 I/O。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CaptureDevice</em>) -- 实现公共采集协议的设备。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_last_wave</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.get_last_wave"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>返回最新有效采集结果的独立映射。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>按设备通道索引的只读数组，初始为 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[int, numpy.ndarray] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">is_running</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.is_running"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>判断任务执行或清理是否仍处于活动状态。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>任务运行器回到空闲状态之前始终为 True。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">last_error</span></span></dt>
+<dd><p>返回最近的任务异常；启动新任务时清除。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>最近一次异常，没有异常时为 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>BaseException | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_error"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅操作与清理错误。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>BaseException</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 在发布线程调用的非阻塞观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_status_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_status_changed"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅场景专用的任务状态通知。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em>) -- 非阻塞状态观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_wave_loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.on_wave_loaded"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅最新通过校验的只读波形数组。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>dict</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 非阻塞波形观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.start"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>占用设备并执行采集，包含全部清理步骤。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>background</strong> (<em>bool</em>) -- 是否在工作线程中执行。</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) -- 子类专用的初始化选项。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> -- 任务已在运行，或无法安全交接设备。</p></li>
+<li><p><strong>Exception</strong> -- 同步任务异常在清理后向上传播。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.stop"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>请求取消；通过 wait() 观察任务是否完成。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/acquisition.html#Acquisition.wait"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>等待执行、清理、设备释放及最终状态发布完成。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) -- 最长等待秒数；None 表示不限制。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>任务是否已结束。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> -- 工作线程尝试等待自身。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.scope.scope_acquisition.</span></span><span class="sig-name descname"><span class="pre">ScopeAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">Acquisition</span></code></p>
+<p>调度示波器采集，不执行用户操作，也不管理数据集。</p>
+<dl class="field-list simple">
+<dt class="field-odd">变量<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sample_clocks</strong> (<em>list</em><em>[</em><em>int</em><em>] </em><em>| </em><em>None</em>) -- 主机可选声明的采样时钟列表，单位 kHz。None 使用内置型号注册信息；空列表表示由设备验证输入，不虚构可选界面项。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>将示波器任务绑定到已有设备连接。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CaptureDevice</em>) -- 提供公共 osc_* API 的设备。</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) -- 最短采集周期间隔，单位为秒；未指定 refresh_interval 时，与 trace_fetch_interval 一起确定间隔。</p></li>
+<li><p><strong>repeat_interval</strong> (<em>float</em>) -- 自动触发的初始超时秒数；普通和单次模式忽略此值。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 采集周期间隔，单位为秒；未指定 refresh_interval 时，与 interval 一起确定间隔。</p></li>
+<li><p><strong>refresh_interval</strong> (<em>float</em><em> | </em><em>None</em>) -- 期望的相邻采集起始时间间隔，单位秒；设备操作可能超过此间隔。</p></li>
+<li><p><strong>force_timeout</strong> (<em>float</em>) -- 强制触发后等待完成的最长秒数。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 刷新间隔或自动触发超时不是正有限值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">auto_trigger_timeout</span></span></dt>
+<dd><p>返回自动触发等待上限。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>正数超时秒数，仅用于自动模式。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_capture_channels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_capture_channels"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>读取主机通道选择，不查询硬件配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>所选设备通道索引；设备未提供主机采集偏好时为 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, ...] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sample_clock</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_sample_clock"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>按设备公共 API 的 kHz 单位读取采样时钟。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>采样时钟，单位 kHz；不可用时为 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int | None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Exception</strong> -- 设备读取异常向上传播。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sample_length</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.get_sample_length"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>读取实际硬件记录长度，不代入默认值。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>设备采样点数，可能包含未配置时的零；不可用时为 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int | None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Exception</strong> -- 设备读取异常向上传播。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">refresh_interval</span></span></dt>
+<dd><p>返回所请求的相邻采集起始时间间隔。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>正数间隔，单位秒；实际速率受采集及读取耗时限制。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.run"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动或切换示波器模式，并等待前一任务结束。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<em>int</em>) -- 0 停止、1 无触发自由运行、2 单次、3 自动、4 普通触发。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 不支持指定模式。</p></li>
+<li><p><strong>RuntimeError</strong> -- 当前工作线程内尝试切换模式。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_capture_channels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_capture_channels"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>设置下一采集边界使用的通道，与显示可见性无关。</p>
+<p>此操作修改共享主机偏好，不发送增益、电源或其他硬件设置。正在进行的尝试保持原计划。清空通道选择会保留运行模式，但暂停启动新采集。重新启用通道后，同一任务自动继续。已有采集可能完成，但所有通道禁用时不会发布结果。正式采集期间调用方必须禁止修改；调试会在下一采集边界重新读取共享选择。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>) -- 互不重复的索引 0/A、1/B；空选择禁用所有通道。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>NotImplementedError</strong> -- 设备未提供主机通道选择功能。</p></li>
+<li><p><strong>ValueError</strong> -- 通道选择重复或无效。</p></li>
+<li><p><strong>Exception</strong> -- 设备通道修改异常向上传播。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_offset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_offset"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>设置下一采集边界使用的波形读取偏移。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>int</em>) -- 非负的起始采样点。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 偏移为负数。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_sample_clock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clock</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_sample_clock"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>停止采集，通过设备 API 修改采样时钟，然后恢复。</p>
+<p>调用方必须排除正在运行的实验。写入失败时示波器保持停止。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>clock</strong> (<em>int</em>) -- 设备时钟，单位 kHz；不是波形刷新速率。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 时钟非正数或不在已声明的能力范围内。</p></li>
+<li><p><strong>Exception</strong> -- 设备或生命周期异常向上传播。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_sample_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.set_sample_length"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>先停止示波器任务，再写入硬件记录长度，最后恢复原模式。</p>
+<p>写入失败后示波器保持停止。调用方必须排除正在运行的实验。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>length</strong> (<em>int</em>) -- 设备无符号寄存器支持的正数采样点数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 长度不是 1 到 4294967295 之间的整数。</p></li>
+<li><p><strong>Exception</strong> -- 停止、设备写入或重启异常向上传播。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_normal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_normal"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动自由运行示波器模式。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_repeat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_repeat"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动自动触发，在自动触发等待超时后强制捕获。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_single</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_single"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>等待一次硬件触发波形。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">start_triggered</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.start_triggered"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动持续普通触发，不在超时后强制触发。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> -- 当前示波器工作线程尝试切换模式。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/scope/scope_acquisition.html#ScopeAcquisition.stop"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>请求停止，但不表示清理已经完成。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
+<dd><p>返回所请求的相邻采集起始时间间隔。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>请求的采集间隔，单位秒；不是读取结束后的睡眠时间。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.power_acquisition.</span></span><span class="sig-name descname"><span class="pre">PowerAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">Acquisition</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>在公共采集循环上提供实验回调、存储和重试策略。</p>
+<p>示波器与实验采集共享同一个基础循环。配置修改会通知观察者；每个实验在 init 后冻结读取窗口。触发超时抛出异常，正常停止会完成已提交记录；部分写入失败需要显式恢复。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DO_ERROR_HANDLER_STRATEGY_CONTINUE_UNTIL_MAX_ERROR_COUNT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DO_ERROR_HANDLER_STRATEGY_EXIT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">MAX_WAVE_LENGTH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32000000</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_GLITCH_TEST_RUNNING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_RUNNING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_STOPPED</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">STATUS_TESTING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>绑定回调和主机偏好，不连接设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerBasic</em>) -- 受控的 Cracker 对象。</p></li>
+<li><p><strong>trace_count</strong> (<em>int</em>) -- 要采集的轨迹数量。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 每通道从设备记录读取的采样点数，不修改硬件记录长度。-1 在 init 后使用设备记录长度；与 sample_offset 共同定义主机读取窗口。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 设备记录内从零开始的读取位置，不是采样延迟或触发时间。读取窗口必须位于记录范围内。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 判断触发的超时秒数。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 查询触发状态之间的等待秒数。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) -- 操作异常处理策略：0 表示立即退出，1 表示超过允许错误次数后退出。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许的最大错误次数。<cite>do_error_handler_strategy</cite> 为 0 时此设置无效。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) -- 轨迹数据集格式，仅支持 &quot;zarr&quot;。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) -- 时间戳命名的 .zarr 数据集的父目录，data_path 可覆盖它。构造时 &quot;auto&quot; 或 None 选择默认目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 覆盖 dataset_dir 的显式数据集路径。绝不覆盖已有存储；初始化前拒绝已有路径，排他创建防止检查后的并发占用。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定明文字节长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密文字节长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密钥字节长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定扩展字段字节长度。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试模式各次尝试之间的等待秒数。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">connect_cracker</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.connect_cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>连接 Cracker 设备。:return: None。:rtype: None</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">data_path</span></span></dt>
+<dd><p>覆盖 dataset_dir 的显式数据集路径，或 None。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>覆盖 dataset_dir 的显式数据集路径，或 None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">dataset_dir</span></span></dt>
+<dd><p>自动命名 Zarr 数据集的保存目录。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>自动命名 Zarr 数据集的保存目录。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.do"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>用户应在子类中实现的 <code class="docutils literal notranslate"><span class="pre">do</span></code> 操作逻辑。</p>
+<p>返回字典可包含 <code class="docutils literal notranslate"><span class="pre">plaintext</span></code>、<code class="docutils literal notranslate"><span class="pre">ciphertext</span></code>、<code class="docutils literal notranslate"><span class="pre">key</span></code>、<code class="docutils literal notranslate"><span class="pre">extended</span></code> 或其他固定长度字节字段。已声明字段必须提供；未声明字段时可返回空字典。plaintext 是待加密数据，ciphertext 是加密结果，key 是加密密钥，extended 用于自定义附加数据。预期结构为 <code class="docutils literal notranslate"><span class="pre">{&quot;plaintext&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;ciphertext&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;key&quot;:</span> <span class="pre">bytes,</span> <span class="pre">&quot;extended&quot;:</span> <span class="pre">bytes}</span></code>。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> (<em>int</em>) -- 从零开始的尝试索引；失败尝试也占用索引。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>要保存的字典格式数据。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, bytes]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">do_error_max_count</span></span></dt>
+<dd><p>累计目标操作错误额度；继续模式下 -1 表示不限制。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>累计目标操作错误额度；继续模式下 -1 表示不限制。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.dump_config"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定路径时将当前配置写入 JSON 文件，否则返回 JSON 字符串。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>None</em>) -- JSON 文件路径。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON 字符串；指定输出文件时为 None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">file_format</span></span></dt>
+<dd><p>数据集格式，仅支持 zarr。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>数据集格式，仅支持 zarr。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.finish"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>释放用户实验资源；初始化失败后也会调用。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.get_status"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>读取当前任务模式；清理结束后发布零值。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>任务模式代码；零表示已停止，负值表示已暂停。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.init"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>用户应在子类中实现的 <cite>init</cite> 初始化逻辑。:return: None。:rtype: None</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_file"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 文件加载配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) -- JSON 文件路径。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_json"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 对象加载配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<em>dict</em>) -- 包含配置值的 JSON 对象。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.load_config_from_str"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>从 JSON 字符串加载配置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) -- JSON 字符串。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_config_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.on_config_changed"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅主机偏好变化；观察者异常不影响任务。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收字段名和值的配置观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_run_progress_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.on_run_progress_changed"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅场景进度，分别报告尝试次数与已保存记录数。</p>
+<p>普通采集进度统计有效波形。Glitch 扫描进度统计参数位置，同时单独报告采集波形数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em>) -- 在发布线程调用的非阻塞事件观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pause"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在下一个操作边界暂停。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_do</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_do"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在引擎布防前准备实验专用设置。</p>
+<p>引擎负责布防。重写方法可在此配置硬件，但必须在当前用户操作执行前返回。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在 init 之前准备实验资源；默认不执行任何操作。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">resume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.resume"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>恢复执行，但不清除待处理的停止请求。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.run"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在后台启动正式采集。此处参数覆盖 <cite>__init__</cite> 中的设置。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) -- 要采集的轨迹数量。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 主机每通道读取点数，不是硬件记录长度。-1 在 init 后使用设备记录长度；None 保留当前偏好。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 设备记录内从零开始的读取位置，不是采样延迟或触发时间。None 保留当前偏好。窗口必须位于记录范围内。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 查询触发状态之间的等待秒数。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 判断触发的超时秒数。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许的最大错误次数。<cite>do_error_handler_strategy</cite> 为 0 时此设置无效。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) -- 操作异常处理策略：0 表示立即退出，1 表示超过允许错误次数后退出。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) -- 轨迹数据集格式，仅支持 &quot;zarr&quot;。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) -- 时间戳命名的 .zarr 数据集父目录，data_path 可覆盖它。正式采集参数为 None 时保留已配置目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 覆盖 dataset_dir 的显式数据集路径。绝不覆盖已有存储；初始化前拒绝已有路径，排他创建防止检查后的并发占用。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定明文字节长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密文字节长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密钥字节长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定扩展字段字节长度。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.run_sync"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在前台启动正式采集并阻塞等待。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) -- 要采集的轨迹数量。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 主机每通道读取点数，不是硬件记录长度。-1 在 init 后使用设备记录长度；None 保留当前偏好。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 设备记录内从零开始的读取位置，不是采样延迟或触发时间。None 保留当前偏好。窗口必须位于记录范围内。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 查询触发状态之间的等待秒数。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 判断触发的超时秒数。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许的最大错误次数。<cite>do_error_handler_strategy</cite> 为 0 时此设置无效。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) -- 操作异常处理策略：0 表示立即退出，1 表示超过允许错误次数后退出。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) -- 轨迹数据集格式，仅支持 &quot;zarr&quot;。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) -- 时间戳命名的 .zarr 数据集父目录，data_path 可覆盖它。正式采集参数为 None 时保留已配置目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 覆盖 dataset_dir 的显式数据集路径。绝不覆盖已有存储；初始化前拒绝已有路径，排他创建防止检查后的并发占用。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_length</span></span></dt>
+<dd><p>返回主机读取点数，不修改硬件记录长度。</p>
+<p>读取窗口从 sample_offset 开始。-1 在每次调试尝试时解析设备完整记录长度，正式采集则在初始化后解析一次。非零读取偏移不会自动触发裁剪。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>请求的每通道采样点数；-1 表示使用设备记录长度。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_offset</span></span></dt>
+<dd><p>返回每条设备记录中从零开始的主机读取位置。</p>
+<p>此值不修改硬件采样延迟、触发时间或绘图视口；它与 sample_length 共同定义读取窗口。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>用于读取波形的非负起始采样点索引。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.set_cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>仅在采集空闲时替换设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CaptureDevice</em>) -- 原样传递给用户回调的真实设备，必须支持公共 osc_* API。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> -- 任务执行或清理正在进行。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.test"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在后台启动调试模式。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 主机每通道读取点数，不是硬件记录长度。-1 在 init 后使用设备记录长度；None 保留当前偏好。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 设备记录内从零开始的读取位置，不是采样延迟或触发时间。None 保留当前偏好。窗口必须位于记录范围内。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 查询触发状态之间的等待秒数。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 判断触发的超时秒数。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许的最大错误次数。<cite>do_error_handler_strategy</cite> 为 0 时此设置无效。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- 操作异常处理策略：0 表示立即退出，1 表示超过允许错误次数后退出。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试模式各次尝试之间的等待秒数。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisition.test_sync"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在前台启动调试模式并阻塞等待。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) -- 要采集的轨迹数；通常应设置为 -1。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 主机每通道读取点数，不是硬件记录长度。-1 在 init 后使用设备记录长度；None 保留当前偏好。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 设备记录内从零开始的读取位置，不是采样延迟或触发时间。None 保留当前偏好。窗口必须位于记录范围内。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 查询触发状态之间的等待秒数。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 判断触发的超时秒数。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许的最大错误次数。<cite>do_error_handler_strategy</cite> 为 0 时此设置无效。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) -- 操作异常处理策略：0 表示立即退出，1 表示超过允许错误次数后退出。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_count</span></span></dt>
+<dd><p>返回当前采集场景解释的正式采集目标。</p>
+<p>普通采集统计有效波形。Glitch 扫描在启动时将此偏好绑定到全部参数尝试次数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>配置的正式采集目标。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trace_fetch_interval</span></span></dt>
+<dd><p>调试尝试之间的等待秒数，不限制普通数据保存速率。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>调试尝试之间的等待秒数，不限制普通数据保存速率。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trigger_judge_timeout</span></span></dt>
+<dd><p>正数触发等待上限，单位秒；超时终止任务。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>正数触发等待上限，单位秒；超时终止任务。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">trigger_judge_wait_time</span></span></dt>
+<dd><p>触发完成状态查询之间的正数等待秒数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>触发完成状态查询之间的正数等待秒数。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.power_acquisition.</span></span><span class="sig-name descname"><span class="pre">PowerAcquisitionBuilder</span></span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>用于创建采集子类的辅助构建器。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>初始化回调及配置门面，不连接设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.build"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>构造绑定回调的采集对象，不连接设备。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) -- 传递给 PowerAcquisition 的关键字构造参数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>已配置的采集门面对象。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisition</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 尚未配置设备。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.cracker"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定采集所用的 Cracker。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cracker</strong> (<em>CrackerBasic</em>) -- Cracker 设备对象。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>用于链式调用的当前构建器。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">do_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.do"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定采集操作函数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>do_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>, </em><em>int</em><em>]</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>bytes</em><em>]</em><em>]</em>) -- 采集操作函数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>'PowerAcquisitionBuilder'</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">finish_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.finish"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定采集清理函数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>finish_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 采集清理函数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>用于链式调用的当前构建器。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">init_function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/power_acquisition.html#PowerAcquisitionBuilder.init"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>指定采集初始化函数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>init_function</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerBasic</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 采集初始化函数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>用于链式调用的当前构建器。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisitionBuilder</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.glitch_acquisition.</span></span><span class="sig-name descname"><span class="pre">GlitchAcquisition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">PowerAcquisition</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>扩展普通实验，支持有限参数矩阵扫描和逐次尝试结果。</p>
+<p>每个尝试的参数组合占用一个扫描位置，包括重试策略允许的用户操作失败。设备、触发和存储失败会尽可能记录结果后终止任务。有效波形数、尝试数和已保存数分别统计。当前注入后端实现了 VCC 与 GND 参数矩阵。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shadow_trace_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.__init__"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>绑定普通实验，并初始化空闲的 Glitch 扫描偏好。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerG1</em>) -- 供目标操作与波形采集共用的 G1 设备。</p></li>
+<li><p><strong>trace_count</strong> (<em>int</em>) -- 默认普通采集目标数。</p></li>
+<li><p><strong>shadow_trace_count</strong> (<em>int</em>) -- 未指定运行次数时的完整矩阵遍历次数。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em>) -- 正数读取长度；-1 表示使用设备配置。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em>) -- 非负采样读取偏移。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定明文字节长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密文字节长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定密钥字节长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 可选的固定扩展字段字节长度。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em>) -- 触发轮询间隔，单位秒。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em>) -- 触发完成超时，单位秒。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em>) -- 立即退出，或在错误额度内继续。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em>) -- 允许累计的操作失败次数；-1 表示不限制。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em>) -- 数据集格式，目前为 zarr。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em>) -- 生成的数据集及扫描结果文件的父目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 覆盖 dataset_dir 的显式波形数据集路径。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试模式延迟，单位秒。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 普通采集配置无效。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">do</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.do"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在布防后执行目标操作，并返回注入结果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> (<em>int</em>) -- 从零开始的尝试编号，包含失败尝试。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>目标响应和注入状态。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchDoData</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_glitch_test_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.get_glitch_test_params"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">glitch_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.glitch_run"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>通过普通采集生命周期服务启动有限电压故障参数矩阵扫描。</p>
+<p>每轮遍历全部参数组合一次。允许的用户操作错误也占用扫描位置并记录结果；设备及存储失败会终止任务。每次新扫描都从头遍历参数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em><em> | </em><em>None</em>) -- 完整矩阵遍历次数，默认使用 shadow_trace_count。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 正数波形长度；-1 表示使用设备配置。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) -- 非负读取偏移。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定明文字段长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密文字段长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密钥字段长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定扩展字段长度。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发轮询间隔，单位秒。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发完成超时，单位秒。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) -- 允许的用户操作错误数；-1 表示不限制。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) -- 立即退出或有限继续策略。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) -- zarr 数据集格式。</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 已弃用的父目录参数，请改用 <code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code>。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试延迟偏好，单位秒。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) -- 数据集与扫描结果文件的父目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 显式输出数据集路径。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None；通过 wait() 和 last_error 检查是否结束。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 遍历次数或矩阵为空或无效。</p></li>
+<li><p><strong>RuntimeError</strong> -- 任务已在运行。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">glitch_test_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zarr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.glitch_test_sync"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>同步运行有限且不保存波形的 Glitch 扫描，并保存试验结果。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 正数读取长度，或 -1 表示使用设备配置。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) -- 非负采样读取偏移。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定明文字节长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密文字节长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密钥字节长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定扩展字段字节长度。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发轮询间隔，单位秒。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发超时，单位秒。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) -- 允许的操作错误次数；-1 表示不限制。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) -- 立即退出或有限继续。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) -- 数据集格式偏好，zarr。</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 已弃用的父目录参数，请改用 <code class="docutils literal notranslate"><span class="pre">dataset_dir</span></code>。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试间隔偏好，单位秒。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) -- 数据集与扫描结果文件的父目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 显式输出数据集路径。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>完成 trace_count 次参数尝试后返回 None；不保存波形。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 尚未选择非空参数矩阵。</p></li>
+<li><p><strong>Exception</strong> -- 采集、目标操作或结果存储异常在清理后向上传播。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_glitch_result_added</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.on_glitch_result_added"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>订阅已提交的扫描结果，不阻塞采集工作线程。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> (<em>Callable</em><em>[</em><em>[</em><em>GlitchWorkItem</em><em>, </em><em>GlitchDoData</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收扫描工作项和目标结果的观察者。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>可重复安全调用的取消订阅函数。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">pre_init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.pre_init"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>重置有限电压故障扫描，并在用户初始化前创建结果存储。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">抛出<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> -- 尚未选择非空参数矩阵。</p></li>
+<li><p><strong>FileExistsError</strong> -- 结果存储路径已存在。</p></li>
+<li><p><strong>Exception</strong> -- 创建结果目录或数据库失败。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_plaintext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_ciphertext_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_key_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_extended_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.run"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动普通持久化采集，不遍历 Glitch 参数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em><em> | </em><em>None</em>) -- 本次采集的有效波形目标数。</p></li>
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 正数读取长度，或 -1 表示使用设备配置。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) -- 非负读取偏移。</p></li>
+<li><p><strong>data_plaintext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定明文字节长度。</p></li>
+<li><p><strong>data_ciphertext_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密文字节长度。</p></li>
+<li><p><strong>data_key_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定密钥字节长度。</p></li>
+<li><p><strong>data_extended_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 固定扩展字段字节长度。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发轮询间隔，单位秒。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发完成超时，单位秒。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) -- 允许的操作错误次数；-1 表示不限制。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) -- 立即退出或有限继续策略。</p></li>
+<li><p><strong>file_format</strong> (<em>str</em><em> | </em><em>None</em>) -- 数据集格式，目前为 zarr。</p></li>
+<li><p><strong>dataset_dir</strong> (<em>str</em><em> | </em><em>None</em>) -- 生成的数据集的父目录。</p></li>
+<li><p><strong>data_path</strong> (<em>str</em><em> | </em><em>None</em>) -- 覆盖 dataset_dir 的显式数据集路径。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。通过 last_error 和 on_error() 观察异常。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> -- 当前任务无法启动或恢复。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_glitch_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_generator</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.set_glitch_params"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>在空闲时选择后续扫描使用的参数矩阵。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>param_generator</strong> (<em>AbstractGlitchParamGenerator</em>) -- 每次扫描启动时重置的参数生成器。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> -- 实验正在运行。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_glitch_test_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.set_glitch_test_params"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">shadow_trace_count</span></span></dt>
+<dd><p>返回默认的完整参数矩阵遍历次数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">返回<span class="colon">:</span></dt>
+<dd class="field-odd"><p>配置的扫描重复次数。</p>
+</dd>
+<dt class="field-even">返回类型<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">simple</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finish_func=&lt;function</span> <span class="pre">GlitchAcquisition.&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.simple"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>创建绑定回调的 GlitchAcquisition，不连接或启动设备。</p>
+<p>设备连接归调用方所有。初始化先于采集循环；即使设置未完成或执行失败，也会尝试收尾。启动 Glitch 扫描前需另行配置扫描参数。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CrackerG1</em>) -- 实验回调共用的 G1 设备。</p></li>
+<li><p><strong>init_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收 G1 设备的一次性设置回调。</p></li>
+<li><p><strong>do_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>, </em><em>int</em><em>]</em><em>, </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>bytes</em><em>]</em><em>]</em>) -- 每次尝试执行的回调，接收设备和从零开始的尝试索引，返回明文或密文等字节字段。</p></li>
+<li><p><strong>finish_func</strong> (<em>Callable</em><em>[</em><em>[</em><em>CrackerG1</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- 接收设备的清理回调，初始化未完成或采集失败后也会执行。</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) -- 传递给 GlitchAcquisition 构造函数的偏好。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>已将回调绑定到钩子的空闲实验对象。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchAcquisition</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> -- 构造偏好包含不支持的参数。</p></li>
+<li><p><strong>ValueError</strong> -- 构造偏好无效。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger_judge_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_max_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_error_handler_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_fetch_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisition.test"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>启动带目标回调的普通实时调试，不遍历参数矩阵。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sample_length</strong> (<em>int</em><em> | </em><em>None</em>) -- 读取长度；-1 表示使用当前设备设置。</p></li>
+<li><p><strong>sample_offset</strong> (<em>int</em><em> | </em><em>None</em>) -- 非负读取偏移。</p></li>
+<li><p><strong>trigger_judge_wait_time</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发轮询间隔，单位秒。</p></li>
+<li><p><strong>trigger_judge_timeout</strong> (<em>float</em><em> | </em><em>None</em>) -- 触发完成超时，单位秒。</p></li>
+<li><p><strong>do_error_max_count</strong> (<em>int</em><em> | </em><em>None</em>) -- 允许累计的操作错误数；-1 表示不限制。</p></li>
+<li><p><strong>do_error_handler_strategy</strong> (<em>int</em><em> | </em><em>None</em>) -- 立即退出或有限继续策略。</p></li>
+<li><p><strong>trace_fetch_interval</strong> (<em>float</em>) -- 调试尝试之间可中断的等待时间。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>None。通过 wait() 和 last_error 观察完成状态及错误。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> -- 当前任务无法启动或恢复。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.acquisition.glitch_acquisition.</span></span><span class="sig-name descname"><span class="pre">GlitchAcquisitionBuilder</span></span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisitionBuilder"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>基类：<code class="xref py py-class docutils literal notranslate"><span class="pre">PowerAcquisitionBuilder</span></code></p>
+<p>扩展功耗采集回调构建器，支持 Glitch 扫描。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">build</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition/glitch_acquisition.html#GlitchAcquisitionBuilder.build"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>构建采集对象。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> (<em>dict</em>) -- PowerAcquisition 的其他关键字参数。</p>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>使用已配置回调的 Glitch 采集对象。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GlitchAcquisition</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 尚未配置设备。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">cracknuts.</span></span><span class="sig-name descname"><span class="pre">simple_power_acq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cracker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">do_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finish_func=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/acquisition.html#simple_power_acq"><span class="viewcode-link"><span class="pre">[源代码]</span></span></a></dt>
+<dd><p>创建绑定回调的 PowerAcquisition，不连接或启动设备。</p>
+<p>初始化回调在解析采集设置之前执行一次。操作回调在 osc_arm() 之后执行，并接收从零开始的尝试编号，失败尝试也计数。初始化未完成或执行失败后也会尝试调用清理回调。设备连接归调用方所有。</p>
+<p><code class="docutils literal notranslate"><span class="pre">simple_acq</span></code> 是此函数的别名。不要求 NUT 控制接口：默认回调仅布防并等待触发，不发送目标命令。</p>
+<dl class="field-list simple">
+<dt class="field-odd">参数<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cracker</strong> (<em>CaptureDevice</em>) -- 原样传递给各回调的真实设备。</p></li>
+<li><p><strong>init_func</strong> (<em>Callable</em>) -- 接收设备的一次性目标初始化回调。</p></li>
+<li><p><strong>do_func</strong> (<em>Callable</em>) -- 接收设备和尝试编号、返回目标数据的逐次操作回调。</p></li>
+<li><p><strong>finish_func</strong> (<em>Callable</em>) -- 接收设备的清理回调，初始化未完成时也会调用。</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>) -- 构造偏好，例如 trace_count、sample_length 和 dataset_dir。</p></li>
+</ul>
+</dd>
+<dt class="field-even">返回<span class="colon">:</span></dt>
+<dd class="field-even"><p>与指定设备共享连接的空闲回调实验对象。</p>
+</dd>
+<dt class="field-odd">返回类型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PowerAcquisition</p>
+</dd>
+<dt class="field-even">抛出<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> -- 构造偏好无效。</p>
+</dd>
+</dl>
+<p>定义好目标专用回调后，可在 Notebook 中创建功耗实验:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cn</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">acq</span> <span class="o">=</span> <span class="n">cn</span><span class="o">.</span><span class="n">simple_power_acq</span><span class="p">(</span>
+</span><span data-line="4">    <span class="n">s1</span><span class="p">,</span> <span class="n">init_func</span><span class="o">=</span><span class="n">init</span><span class="p">,</span> <span class="n">do_func</span><span class="o">=</span><span class="n">do</span><span class="p">,</span> <span class="n">finish_func</span><span class="o">=</span><span class="n">finish</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">trace_count</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">sample_length</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dataset_dir</span><span class="o">=</span><span class="s2">&quot;./datasets&quot;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">data_plaintext_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">data_ciphertext_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">data_key_length</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+</span><span data-line="7"><span class="p">)</span>
+</span><span data-line="8"><span class="n">cn</span><span class="o">.</span><span class="n">workbench_power_acquisition</span><span class="p">(</span><span class="n">acq</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">cracknuts.ui.panels.workbench_power_acquisition()</span></code> 包含完整的 STM32F103 Golden 固件 AES 回调和一次性设备设置。不需要关联数据字段时，do_func 可返回空字典。</p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>回到顶部</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="firmware_versioning.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>上一章</span><div class="title">设备固件检查与升级</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="cracker_s1.html">
+      <div class="page-info">
+        <span>下一章</span>
+        <div class="title">CrackerS1 API</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=9521f420"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.3"
+     data-language="zh_CN" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="语言">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">简体中文</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">语言</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="版本">
+      
+      <span class="docs-badge-version">0.32.0-beta.3</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">版本</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

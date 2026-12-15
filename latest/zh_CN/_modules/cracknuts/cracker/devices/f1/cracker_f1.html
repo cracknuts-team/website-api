@@ -62,6 +62,7 @@ data-aria-dark="切换到自动模式">
 <li class="toctree-l1"><a class="reference internal" href="../../../../../firmware_versioning.html">设备固件检查与升级</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../acquisition.html">采集 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cracker_s1_legacy.html">CrackerS1Legacy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../cracker_g1.html">CrackerG1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../cracker_o1.html">CrackerO1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../../cracker_f1.html">CrackerF1 API</a></li>
@@ -212,197 +213,199 @@ data-aria-dark="切换到自动模式">
 </span><span data-line="96">        <span class="k">if</span> <span class="ow">not</span> <span class="n">service_file</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
 </span><span data-line="97">            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;XVC service resource is missing: </span><span class="si">%s</span><span class="s2">.&quot;</span><span class="p">,</span> <span class="n">service_file</span><span class="p">)</span>
 </span><span data-line="98">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="99">        <span class="n">xvc</span> <span class="o">=</span> <span class="n">XvcComponent</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cracker_ssh</span><span class="p">,</span> <span class="n">artifact</span><span class="p">,</span> <span class="n">service_file</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">)</span>
-</span><span data-line="100">        <span class="k">if</span> <span class="n">xvc</span><span class="o">.</span><span class="n">get_target_version</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="101">            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-</span><span data-line="102">                <span class="s2">&quot;Cannot determine xvc version from non-standard artifact filename </span><span class="si">%r</span><span class="s2">; provide both path and version.&quot;</span><span class="p">,</span>
-</span><span data-line="103">                <span class="n">artifact</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span>
-</span><span data-line="104">            <span class="p">)</span>
-</span><span data-line="105">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="106">        <span class="k">return</span> <span class="p">[</span><span class="o">*</span><span class="n">components</span><span class="p">,</span> <span class="n">xvc</span><span class="p">]</span>
-</span><span data-line="107">
+</span><span data-line="99">        <span class="n">xvc</span> <span class="o">=</span> <span class="n">XvcComponent</span><span class="p">(</span>
+</span><span data-line="100">            <span class="bp">self</span><span class="o">.</span><span class="n">_cracker_ssh</span><span class="p">,</span> <span class="n">artifact</span><span class="p">,</span> <span class="n">service_file</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">,</span> <span class="n">system_adapter</span><span class="o">=</span><span class="n">components</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">system_adapter</span>
+</span><span data-line="101">        <span class="p">)</span>
+</span><span data-line="102">        <span class="k">if</span> <span class="n">xvc</span><span class="o">.</span><span class="n">get_target_version</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="103">            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+</span><span data-line="104">                <span class="s2">&quot;Cannot determine xvc version from non-standard artifact filename </span><span class="si">%r</span><span class="s2">; provide both path and version.&quot;</span><span class="p">,</span>
+</span><span data-line="105">                <span class="n">artifact</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span>
+</span><span data-line="106">            <span class="p">)</span>
+</span><span data-line="107">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="108">        <span class="k">return</span> <span class="p">[</span><span class="o">*</span><span class="n">components</span><span class="p">,</span> <span class="n">xvc</span><span class="p">]</span>
+</span><span data-line="109">
 <div class="viewcode-block" id="CrackerF1.get_default_config">
 <a class="viewcode-back" href="../../../../../cracker_f1.html#cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_default_config">[文档]</a>
-</span><span data-line="108">    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span><span class="p">:</span>
-</span><span data-line="109"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="110"><span class="sd">        Create an independent nested F1 request.</span>
-</span><span data-line="111">
-</span><span data-line="112"><span class="sd">        :return: New default settings for F1.</span>
-</span><span data-line="113"><span class="sd">        :rtype: ConfigF1</span>
-</span><span data-line="114"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="115">        <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">()</span></div>
+</span><span data-line="110">    <span class="k">def</span><span class="w"> </span><span class="nf">get_default_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span><span class="p">:</span>
+</span><span data-line="111"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="112"><span class="sd">        Create an independent nested F1 request.</span>
+</span><span data-line="113">
+</span><span data-line="114"><span class="sd">        :return: New default settings for F1.</span>
+</span><span data-line="115"><span class="sd">        :rtype: ConfigF1</span>
+</span><span data-line="116"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="117">        <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">()</span></div>
 
-</span><span data-line="116">
-</span><span data-line="117">    <span class="k">def</span><span class="w"> </span><span class="nf">_build_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">RawConfig</span> <span class="o">|</span> <span class="n">ConfigOscilloscope</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="118"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="119"><span class="sd">        Assemble an independent F1 snapshot from decoded settings.</span>
-</span><span data-line="120">
-</span><span data-line="121"><span class="sd">        :param values: F1 register settings or an already available common configuration response.</span>
-</span><span data-line="122"><span class="sd">        :type values: RawConfig | ConfigOscilloscope</span>
-</span><span data-line="123"><span class="sd">        :return: Detached F1 settings, or None if common fields cannot be decoded.</span>
-</span><span data-line="124"><span class="sd">        :rtype: ConfigF1 | None</span>
-</span><span data-line="125"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="126">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ConfigOscilloscope</span><span class="p">):</span>
-</span><span data-line="127">            <span class="n">uart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">read_config</span><span class="p">()</span> <span class="ow">or</span> <span class="n">ConfigUart</span><span class="p">()</span>
-</span><span data-line="128">            <span class="k">try</span><span class="p">:</span>
-</span><span data-line="129">                <span class="n">nutf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nutf</span><span class="o">.</span><span class="n">read_power_sequence</span><span class="p">()</span>
-</span><span data-line="130">            <span class="k">except</span> <span class="n">CrackerError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-</span><span data-line="131">                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;NutF power sequence readback unavailable: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-</span><span data-line="132">                <span class="n">nutf</span> <span class="o">=</span> <span class="n">ConfigNutF</span><span class="p">()</span>
-</span><span data-line="133">            <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">(</span><span class="n">osc</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">nutf</span><span class="o">=</span><span class="n">nutf</span><span class="p">)</span>
-</span><span data-line="134">        <span class="n">osc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_osc</span><span class="o">.</span><span class="n">decode_config</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-</span><span data-line="135">        <span class="n">uart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">decode_config</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-</span><span data-line="136">        <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">(</span><span class="n">osc</span><span class="o">=</span><span class="n">osc</span><span class="p">,</span> <span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">)</span> <span class="k">if</span> <span class="n">osc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uart</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
-</span><span data-line="137">
+</span><span data-line="118">
+</span><span data-line="119">    <span class="k">def</span><span class="w"> </span><span class="nf">_build_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">RawConfig</span> <span class="o">|</span> <span class="n">ConfigOscilloscope</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="120"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="121"><span class="sd">        Assemble an independent F1 snapshot from decoded settings.</span>
+</span><span data-line="122">
+</span><span data-line="123"><span class="sd">        :param values: F1 register settings or an already available common configuration response.</span>
+</span><span data-line="124"><span class="sd">        :type values: RawConfig | ConfigOscilloscope</span>
+</span><span data-line="125"><span class="sd">        :return: Detached F1 settings, or None if common fields cannot be decoded.</span>
+</span><span data-line="126"><span class="sd">        :rtype: ConfigF1 | None</span>
+</span><span data-line="127"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="128">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ConfigOscilloscope</span><span class="p">):</span>
+</span><span data-line="129">            <span class="n">uart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">read_config</span><span class="p">()</span> <span class="ow">or</span> <span class="n">ConfigUart</span><span class="p">()</span>
+</span><span data-line="130">            <span class="k">try</span><span class="p">:</span>
+</span><span data-line="131">                <span class="n">nutf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_nutf</span><span class="o">.</span><span class="n">read_power_sequence</span><span class="p">()</span>
+</span><span data-line="132">            <span class="k">except</span> <span class="n">CrackerError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span data-line="133">                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;NutF power sequence readback unavailable: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</span><span data-line="134">                <span class="n">nutf</span> <span class="o">=</span> <span class="n">ConfigNutF</span><span class="p">()</span>
+</span><span data-line="135">            <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">(</span><span class="n">osc</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">,</span> <span class="n">nutf</span><span class="o">=</span><span class="n">nutf</span><span class="p">)</span>
+</span><span data-line="136">        <span class="n">osc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_osc</span><span class="o">.</span><span class="n">decode_config</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</span><span data-line="137">        <span class="n">uart</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">decode_config</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</span><span data-line="138">        <span class="k">return</span> <span class="n">ConfigF1</span><span class="p">(</span><span class="n">osc</span><span class="o">=</span><span class="n">osc</span><span class="p">,</span> <span class="n">uart</span><span class="o">=</span><span class="n">uart</span><span class="p">)</span> <span class="k">if</span> <span class="n">osc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">uart</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="139">
 <div class="viewcode-block" id="CrackerF1.get_current_config">
 <a class="viewcode-back" href="../../../../../cracker_f1.html#cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.get_current_config">[文档]</a>
-</span><span data-line="138">    <span class="nd">@device_ready_check</span>
-</span><span data-line="139">    <span class="k">def</span><span class="w"> </span><span class="nf">get_current_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="140"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="141"><span class="sd">        Read F1 oscilloscope, UART and NutF settings from their registers.</span>
-</span><span data-line="142">
-</span><span data-line="143"><span class="sd">        Sampling clock and phase remain unknown. Missing UART or NutF readback</span>
-</span><span data-line="144"><span class="sd">        leaves the corresponding settings unknown.</span>
-</span><span data-line="145"><span class="sd">        Host capture channels are available separately through capture_config.</span>
-</span><span data-line="146">
-</span><span data-line="147"><span class="sd">        :return: Detached settings, or None if a required oscilloscope register read fails.</span>
-</span><span data-line="148"><span class="sd">        :rtype: ConfigF1 | None</span>
-</span><span data-line="149"><span class="sd">        :raises CrackerNotConnectedError: The server session is disconnected.</span>
-</span><span data-line="150"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="151">        <span class="n">gain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_osc_channel_gain</span><span class="p">()</span>
-</span><span data-line="152">        <span class="k">if</span> <span class="n">gain</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="153">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="154">        <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span>
-</span><span data-line="155">            <span class="p">(</span><span class="s2">&quot;sample_length&quot;</span><span class="p">,</span> <span class="mh">0x0014</span><span class="p">),</span>
-</span><span data-line="156">            <span class="p">(</span><span class="s2">&quot;sample_delay&quot;</span><span class="p">,</span> <span class="mh">0x0018</span><span class="p">),</span>
-</span><span data-line="157">            <span class="p">(</span><span class="s2">&quot;trigger_source&quot;</span><span class="p">,</span> <span class="mh">0x001C</span><span class="p">),</span>
-</span><span data-line="158">            <span class="p">(</span><span class="s2">&quot;trigger_mode&quot;</span><span class="p">,</span> <span class="mh">0x0020</span><span class="p">),</span>
-</span><span data-line="159">            <span class="p">(</span><span class="s2">&quot;trigger_edge&quot;</span><span class="p">,</span> <span class="mh">0x0024</span><span class="p">),</span>
-</span><span data-line="160">        <span class="p">)</span>
-</span><span data-line="161">        <span class="n">values</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span data-line="162">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">offset</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
-</span><span data-line="163">            <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">OSC_REGISTER_BASE</span><span class="p">,</span> <span class="n">offset</span><span class="p">)</span>
-</span><span data-line="164">            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="165">                <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="166">            <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-</span><span data-line="167">        <span class="n">level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_i16_from_u32</span><span class="p">(</span><span class="n">OSC_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x0028</span><span class="p">)</span>
-</span><span data-line="168">        <span class="k">if</span> <span class="n">level</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="169">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="170">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_config</span><span class="p">(</span>
-</span><span data-line="171">            <span class="n">ConfigOscilloscope</span><span class="p">(</span>
-</span><span data-line="172">                <span class="n">channel_0_gain</span><span class="o">=</span><span class="n">gain</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-</span><span data-line="173">                <span class="n">channel_1_gain</span><span class="o">=</span><span class="n">gain</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-</span><span data-line="174">                <span class="n">sample_clock</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span data-line="175">                <span class="n">sample_phase</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span data-line="176">                <span class="n">trigger_edge_level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
-</span><span data-line="177">                <span class="o">**</span><span class="n">values</span><span class="p">,</span>
-</span><span data-line="178">            <span class="p">)</span>
-</span><span data-line="179">        <span class="p">)</span></div>
+</span><span data-line="140">    <span class="nd">@device_ready_check</span>
+</span><span data-line="141">    <span class="k">def</span><span class="w"> </span><span class="nf">get_current_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigF1</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="142"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="143"><span class="sd">        Read F1 oscilloscope, UART and NutF settings from their registers.</span>
+</span><span data-line="144">
+</span><span data-line="145"><span class="sd">        Sampling clock and phase remain unknown. Missing UART or NutF readback</span>
+</span><span data-line="146"><span class="sd">        leaves the corresponding settings unknown.</span>
+</span><span data-line="147"><span class="sd">        Host capture channels are available separately through capture_config.</span>
+</span><span data-line="148">
+</span><span data-line="149"><span class="sd">        :return: Detached settings, or None if a required oscilloscope register read fails.</span>
+</span><span data-line="150"><span class="sd">        :rtype: ConfigF1 | None</span>
+</span><span data-line="151"><span class="sd">        :raises CrackerNotConnectedError: The server session is disconnected.</span>
+</span><span data-line="152"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="153">        <span class="n">gain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_osc_channel_gain</span><span class="p">()</span>
+</span><span data-line="154">        <span class="k">if</span> <span class="n">gain</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="155">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="156">        <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span>
+</span><span data-line="157">            <span class="p">(</span><span class="s2">&quot;sample_length&quot;</span><span class="p">,</span> <span class="mh">0x0014</span><span class="p">),</span>
+</span><span data-line="158">            <span class="p">(</span><span class="s2">&quot;sample_delay&quot;</span><span class="p">,</span> <span class="mh">0x0018</span><span class="p">),</span>
+</span><span data-line="159">            <span class="p">(</span><span class="s2">&quot;trigger_source&quot;</span><span class="p">,</span> <span class="mh">0x001C</span><span class="p">),</span>
+</span><span data-line="160">            <span class="p">(</span><span class="s2">&quot;trigger_mode&quot;</span><span class="p">,</span> <span class="mh">0x0020</span><span class="p">),</span>
+</span><span data-line="161">            <span class="p">(</span><span class="s2">&quot;trigger_edge&quot;</span><span class="p">,</span> <span class="mh">0x0024</span><span class="p">),</span>
+</span><span data-line="162">        <span class="p">)</span>
+</span><span data-line="163">        <span class="n">values</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span data-line="164">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">offset</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+</span><span data-line="165">            <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">OSC_REGISTER_BASE</span><span class="p">,</span> <span class="n">offset</span><span class="p">)</span>
+</span><span data-line="166">            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="167">                <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="168">            <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+</span><span data-line="169">        <span class="n">level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_i16_from_u32</span><span class="p">(</span><span class="n">OSC_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x0028</span><span class="p">)</span>
+</span><span data-line="170">        <span class="k">if</span> <span class="n">level</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="171">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="172">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_config</span><span class="p">(</span>
+</span><span data-line="173">            <span class="n">ConfigOscilloscope</span><span class="p">(</span>
+</span><span data-line="174">                <span class="n">channel_0_gain</span><span class="o">=</span><span class="n">gain</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+</span><span data-line="175">                <span class="n">channel_1_gain</span><span class="o">=</span><span class="n">gain</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+</span><span data-line="176">                <span class="n">sample_clock</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span data-line="177">                <span class="n">sample_phase</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span data-line="178">                <span class="n">trigger_edge_level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+</span><span data-line="179">                <span class="o">**</span><span class="n">values</span><span class="p">,</span>
+</span><span data-line="180">            <span class="p">)</span>
+</span><span data-line="181">        <span class="p">)</span></div>
 
-</span><span data-line="180">
-</span><span data-line="181">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_uart_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigUart</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="182"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="183"><span class="sd">        Decode F1 UART parameters and enable state from their dedicated registers.</span>
-</span><span data-line="184">
-</span><span data-line="185"><span class="sd">        :return: Typed UART readback, or None if a register or enum value is invalid.</span>
-</span><span data-line="186"><span class="sd">        :rtype: ConfigUart | None</span>
-</span><span data-line="187"><span class="sd">        :raises CrackerError: If a transport error interrupts the read.</span>
-</span><span data-line="188"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="189">        <span class="n">enable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x0044</span><span class="p">)</span>
-</span><span data-line="190">        <span class="n">settings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x004C</span><span class="p">)</span>
-</span><span data-line="191">        <span class="k">if</span> <span class="n">enable</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="192">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="193">        <span class="k">try</span><span class="p">:</span>
-</span><span data-line="194">            <span class="k">return</span> <span class="n">ConfigUart</span><span class="p">(</span>
-</span><span data-line="195">                <span class="n">enable</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">enable</span><span class="p">),</span>
-</span><span data-line="196">                <span class="n">baudrate</span><span class="o">=</span><span class="n">Baudrate</span><span class="p">(</span><span class="n">settings</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">),</span>
-</span><span data-line="197">                <span class="n">bytesize</span><span class="o">=</span><span class="n">Bytesize</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
-</span><span data-line="198">                <span class="n">parity</span><span class="o">=</span><span class="n">Parity</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
-</span><span data-line="199">                <span class="n">stopbits</span><span class="o">=</span><span class="n">Stopbits</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">16</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
-</span><span data-line="200">            <span class="p">)</span>
-</span><span data-line="201">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span data-line="202">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="203">
+</span><span data-line="182">
+</span><span data-line="183">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_uart_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigUart</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="184"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="185"><span class="sd">        Decode F1 UART parameters and enable state from their dedicated registers.</span>
+</span><span data-line="186">
+</span><span data-line="187"><span class="sd">        :return: Typed UART readback, or None if a register or enum value is invalid.</span>
+</span><span data-line="188"><span class="sd">        :rtype: ConfigUart | None</span>
+</span><span data-line="189"><span class="sd">        :raises CrackerError: If a transport error interrupts the read.</span>
+</span><span data-line="190"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="191">        <span class="n">enable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x0044</span><span class="p">)</span>
+</span><span data-line="192">        <span class="n">settings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="mh">0x004C</span><span class="p">)</span>
+</span><span data-line="193">        <span class="k">if</span> <span class="n">enable</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="194">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="195">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="196">            <span class="k">return</span> <span class="n">ConfigUart</span><span class="p">(</span>
+</span><span data-line="197">                <span class="n">enable</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">enable</span><span class="p">),</span>
+</span><span data-line="198">                <span class="n">baudrate</span><span class="o">=</span><span class="n">Baudrate</span><span class="p">(</span><span class="n">settings</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">),</span>
+</span><span data-line="199">                <span class="n">bytesize</span><span class="o">=</span><span class="n">Bytesize</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
+</span><span data-line="200">                <span class="n">parity</span><span class="o">=</span><span class="n">Parity</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
+</span><span data-line="201">                <span class="n">stopbits</span><span class="o">=</span><span class="n">Stopbits</span><span class="p">((</span><span class="n">settings</span> <span class="o">&gt;&gt;</span> <span class="mi">16</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x0F</span><span class="p">),</span>
+</span><span data-line="202">            <span class="p">)</span>
+</span><span data-line="203">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span data-line="204">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="205">
 <div class="viewcode-block" id="CrackerF1.write_config_to_cracker">
 <a class="viewcode-back" href="../../../../../cracker_f1.html#cracknuts.cracker.devices.f1.cracker_f1.CrackerF1.write_config_to_cracker">[文档]</a>
-</span><span data-line="204">    <span class="nd">@device_ready_check</span>
-</span><span data-line="205">    <span class="k">def</span><span class="w"> </span><span class="nf">write_config_to_cracker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ConfigF1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="206"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="207"><span class="sd">        Apply F1 oscilloscope, UART and NutF settings in component order.</span>
-</span><span data-line="208">
-</span><span data-line="209"><span class="sd">        Sampling clock and phase are skipped. Host channel selection is retained.</span>
-</span><span data-line="210"><span class="sd">        Device errors propagate</span>
-</span><span data-line="211"><span class="sd">        without rolling back previous acknowledgements.</span>
-</span><span data-line="212">
-</span><span data-line="213"><span class="sd">        :param config: Nested F1 configuration request.</span>
-</span><span data-line="214"><span class="sd">        :type config: ConfigF1</span>
-</span><span data-line="215"><span class="sd">        :return: None when all settings have been applied.</span>
-</span><span data-line="216"><span class="sd">        :rtype: None</span>
-</span><span data-line="217"><span class="sd">        :raises TypeError: The request is not a ConfigF1.</span>
-</span><span data-line="218"><span class="sd">        :raises CrackerError: A device operation fails or the session is disconnected.</span>
-</span><span data-line="219"><span class="sd">        :raises ValueError: A requested component value is invalid.</span>
-</span><span data-line="220"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="221">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">ConfigF1</span><span class="p">):</span>
-</span><span data-line="222">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;F1 requires a nested ConfigF1 request&quot;</span><span class="p">)</span>
-</span><span data-line="223">        <span class="bp">self</span><span class="o">.</span><span class="n">_f1_osc</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">osc</span><span class="p">)</span>
-</span><span data-line="224">        <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">uart</span><span class="p">)</span>
-</span><span data-line="225">        <span class="bp">self</span><span class="o">.</span><span class="n">_nutf</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">nutf</span><span class="p">)</span></div>
+</span><span data-line="206">    <span class="nd">@device_ready_check</span>
+</span><span data-line="207">    <span class="k">def</span><span class="w"> </span><span class="nf">write_config_to_cracker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">ConfigF1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="208"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="209"><span class="sd">        Apply F1 oscilloscope, UART and NutF settings in component order.</span>
+</span><span data-line="210">
+</span><span data-line="211"><span class="sd">        Sampling clock and phase are skipped. Host channel selection is retained.</span>
+</span><span data-line="212"><span class="sd">        Device errors propagate</span>
+</span><span data-line="213"><span class="sd">        without rolling back previous acknowledgements.</span>
+</span><span data-line="214">
+</span><span data-line="215"><span class="sd">        :param config: Nested F1 configuration request.</span>
+</span><span data-line="216"><span class="sd">        :type config: ConfigF1</span>
+</span><span data-line="217"><span class="sd">        :return: None when all settings have been applied.</span>
+</span><span data-line="218"><span class="sd">        :rtype: None</span>
+</span><span data-line="219"><span class="sd">        :raises TypeError: The request is not a ConfigF1.</span>
+</span><span data-line="220"><span class="sd">        :raises CrackerError: A device operation fails or the session is disconnected.</span>
+</span><span data-line="221"><span class="sd">        :raises ValueError: A requested component value is invalid.</span>
+</span><span data-line="222"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="223">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">ConfigF1</span><span class="p">):</span>
+</span><span data-line="224">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;F1 requires a nested ConfigF1 request&quot;</span><span class="p">)</span>
+</span><span data-line="225">        <span class="bp">self</span><span class="o">.</span><span class="n">_f1_osc</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">osc</span><span class="p">)</span>
+</span><span data-line="226">        <span class="bp">self</span><span class="o">.</span><span class="n">_uart</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">uart</span><span class="p">)</span>
+</span><span data-line="227">        <span class="bp">self</span><span class="o">.</span><span class="n">_nutf</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">nutf</span><span class="p">)</span></div>
 
-</span><span data-line="226">
-</span><span data-line="227">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_register_u32</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_address</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="228"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="229"><span class="sd">        Read a 32-bit unsigned register value from the device.</span>
-</span><span data-line="230">
-</span><span data-line="231"><span class="sd">        :param base_address: Base address of the target register block.</span>
-</span><span data-line="232"><span class="sd">        :type base_address: int</span>
-</span><span data-line="233"><span class="sd">        :param offset: Register offset within the block.</span>
-</span><span data-line="234"><span class="sd">        :type offset: int</span>
-</span><span data-line="235"><span class="sd">        :return: Parsed unsigned 32-bit value, or None for an empty or malformed reply.</span>
-</span><span data-line="236"><span class="sd">        :rtype: int | None</span>
-</span><span data-line="237"><span class="sd">        :raises CrackerError: The register exchange fails.</span>
-</span><span data-line="238"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="239">        <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">register_read</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">base_address</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
-</span><span data-line="240">        <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
-</span><span data-line="241">            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-</span><span data-line="242">                <span class="sa">f</span><span class="s2">&quot;Read register returned invalid payload, base_address=0x</span><span class="si">{</span><span class="n">base_address</span><span class="si">:</span><span class="s2">08X</span><span class="si">}</span><span class="s2">, &quot;</span>
-</span><span data-line="243">                <span class="sa">f</span><span class="s2">&quot;offset=0x</span><span class="si">{</span><span class="n">offset</span><span class="si">:</span><span class="s2">04X</span><span class="si">}</span><span class="s2">, payload=</span><span class="si">{</span><span class="n">res</span><span class="si">!r}</span><span class="s2">&quot;</span>
-</span><span data-line="244">            <span class="p">)</span>
-</span><span data-line="245">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="246">        <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&gt;I&quot;</span><span class="p">,</span> <span class="n">res</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="247">
-</span><span data-line="248">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_register_i16_from_u32</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_address</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="249"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="250"><span class="sd">        Read a register as ``u32`` and interpret its low 16 bits as signed ``i16``.</span>
-</span><span data-line="251">
-</span><span data-line="252"><span class="sd">        This is used for registers whose transport format is 32-bit wide but whose</span>
-</span><span data-line="253"><span class="sd">        semantic value is a signed 16-bit integer.</span>
-</span><span data-line="254">
-</span><span data-line="255"><span class="sd">        :param base_address: Base address of the target register block.</span>
-</span><span data-line="256"><span class="sd">        :type base_address: int</span>
-</span><span data-line="257"><span class="sd">        :param offset: Register offset within the block.</span>
-</span><span data-line="258"><span class="sd">        :type offset: int</span>
-</span><span data-line="259"><span class="sd">        :return: Parsed signed 16-bit value, or ``None`` on read/parse failure.</span>
-</span><span data-line="260"><span class="sd">        :rtype: int | None</span>
-</span><span data-line="261"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="262">        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">base_address</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
-</span><span data-line="263">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="264">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="265">        <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&gt;h&quot;</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&gt;H&quot;</span><span class="p">,</span> <span class="n">value</span> <span class="o">&amp;</span> <span class="mh">0xFFFF</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="266">
-</span><span data-line="267">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_osc_channel_gain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="268"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-</span><span data-line="269"><span class="sd">        Read the packed oscilloscope channel gain register.</span>
-</span><span data-line="270">
-</span><span data-line="271"><span class="sd">        The F1 device stores both analog channel gains in a single register:</span>
-</span><span data-line="272"><span class="sd">        channel 0 in bits ``15:8`` and channel 1 in bits ``7:0``.</span>
-</span><span data-line="273">
-</span><span data-line="274"><span class="sd">        :return: ``(channel_0_gain, channel_1_gain)``, or ``None`` on failure.</span>
-</span><span data-line="275"><span class="sd">        :rtype: tuple[int, int] | None</span>
-</span><span data-line="276"><span class="sd">        &quot;&quot;&quot;</span>
-</span><span data-line="277">        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mh">0x0004</span><span class="p">)</span>
-</span><span data-line="278">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="279">            <span class="k">return</span> <span class="kc">None</span>
-</span><span data-line="280">        <span class="k">return</span> <span class="nb">round</span><span class="p">(((</span><span class="n">value</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.55</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">value</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.55</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+</span><span data-line="228">
+</span><span data-line="229">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_register_u32</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_address</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="230"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="231"><span class="sd">        Read a 32-bit unsigned register value from the device.</span>
+</span><span data-line="232">
+</span><span data-line="233"><span class="sd">        :param base_address: Base address of the target register block.</span>
+</span><span data-line="234"><span class="sd">        :type base_address: int</span>
+</span><span data-line="235"><span class="sd">        :param offset: Register offset within the block.</span>
+</span><span data-line="236"><span class="sd">        :type offset: int</span>
+</span><span data-line="237"><span class="sd">        :return: Parsed unsigned 32-bit value, or None for an empty or malformed reply.</span>
+</span><span data-line="238"><span class="sd">        :rtype: int | None</span>
+</span><span data-line="239"><span class="sd">        :raises CrackerError: The register exchange fails.</span>
+</span><span data-line="240"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="241">        <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">register_read</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">base_address</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+</span><span data-line="242">        <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+</span><span data-line="243">            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+</span><span data-line="244">                <span class="sa">f</span><span class="s2">&quot;Read register returned invalid payload, base_address=0x</span><span class="si">{</span><span class="n">base_address</span><span class="si">:</span><span class="s2">08X</span><span class="si">}</span><span class="s2">, &quot;</span>
+</span><span data-line="245">                <span class="sa">f</span><span class="s2">&quot;offset=0x</span><span class="si">{</span><span class="n">offset</span><span class="si">:</span><span class="s2">04X</span><span class="si">}</span><span class="s2">, payload=</span><span class="si">{</span><span class="n">res</span><span class="si">!r}</span><span class="s2">&quot;</span>
+</span><span data-line="246">            <span class="p">)</span>
+</span><span data-line="247">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="248">        <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&gt;I&quot;</span><span class="p">,</span> <span class="n">res</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="249">
+</span><span data-line="250">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_register_i16_from_u32</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_address</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="251"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="252"><span class="sd">        Read a register as ``u32`` and interpret its low 16 bits as signed ``i16``.</span>
+</span><span data-line="253">
+</span><span data-line="254"><span class="sd">        This is used for registers whose transport format is 32-bit wide but whose</span>
+</span><span data-line="255"><span class="sd">        semantic value is a signed 16-bit integer.</span>
+</span><span data-line="256">
+</span><span data-line="257"><span class="sd">        :param base_address: Base address of the target register block.</span>
+</span><span data-line="258"><span class="sd">        :type base_address: int</span>
+</span><span data-line="259"><span class="sd">        :param offset: Register offset within the block.</span>
+</span><span data-line="260"><span class="sd">        :type offset: int</span>
+</span><span data-line="261"><span class="sd">        :return: Parsed signed 16-bit value, or ``None`` on read/parse failure.</span>
+</span><span data-line="262"><span class="sd">        :rtype: int | None</span>
+</span><span data-line="263"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="264">        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">base_address</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+</span><span data-line="265">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="266">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="267">        <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">&quot;&gt;h&quot;</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&gt;H&quot;</span><span class="p">,</span> <span class="n">value</span> <span class="o">&amp;</span> <span class="mh">0xFFFF</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="268">
+</span><span data-line="269">    <span class="k">def</span><span class="w"> </span><span class="nf">_read_osc_channel_gain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="270"><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="271"><span class="sd">        Read the packed oscilloscope channel gain register.</span>
+</span><span data-line="272">
+</span><span data-line="273"><span class="sd">        The F1 device stores both analog channel gains in a single register:</span>
+</span><span data-line="274"><span class="sd">        channel 0 in bits ``15:8`` and channel 1 in bits ``7:0``.</span>
+</span><span data-line="275">
+</span><span data-line="276"><span class="sd">        :return: ``(channel_0_gain, channel_1_gain)``, or ``None`` on failure.</span>
+</span><span data-line="277"><span class="sd">        :rtype: tuple[int, int] | None</span>
+</span><span data-line="278"><span class="sd">        &quot;&quot;&quot;</span>
+</span><span data-line="279">        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_register_u32</span><span class="p">(</span><span class="n">base_address</span><span class="o">=</span><span class="n">CONTROL_REGISTER_BASE</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mh">0x0004</span><span class="p">)</span>
+</span><span data-line="280">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="281">            <span class="k">return</span> <span class="kc">None</span>
+</span><span data-line="282">        <span class="k">return</span> <span class="nb">round</span><span class="p">(((</span><span class="n">value</span> <span class="o">&gt;&gt;</span> <span class="mi">8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.55</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">value</span> <span class="o">&amp;</span> <span class="mh">0xFF</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.55</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 </span></pre></div>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -431,7 +434,7 @@ data-aria-dark="切换到自动模式">
   </div>
 </footer>
 
-      <script src="../../../../../_static/documentation_options.js?v=87e7c83a"></script>
+      <script src="../../../../../_static/documentation_options.js?v=9521f420"></script>
       <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../../_static/translations.js?v=beaddf03"></script>
@@ -903,7 +906,7 @@ window.runMermaid = runMermaid;</script>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.2</span>
+      <span class="docs-badge-version">0.32.0-beta.3</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

@@ -62,6 +62,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Device firmware checks and upgrades</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
@@ -117,7 +118,7 @@ data-aria-dark="Switch to auto color mode">
 <h1>Device firmware checks and upgrades<a class="headerlink" href="#device-firmware-checks-and-upgrades" title="Link to this heading">#</a></h1>
 <p>Use this guide to inspect device firmware, decide whether an update is needed,
 and install firmware with the CrackNuts SDK. The same workflow applies to
-CrackerS1, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
+CrackerS1, CrackerS1Legacy, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
 physical device.</p>
 <section id="inspect-hardware-and-installed-versions">
 <h2>Inspect hardware and installed versions<a class="headerlink" href="#inspect-hardware-and-installed-versions" title="Link to this heading">#</a></h2>
@@ -142,8 +143,9 @@ component is absent. You do not need to query each component separately.</p>
 <section id="check-whether-an-upgrade-is-needed">
 <h2>Check whether an upgrade is needed<a class="headerlink" href="#check-whether-an-upgrade-is-needed" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">connect()</span></code> checks the hardware model and installed firmware before opening
-the device connection. It does not install firmware automatically. If a check
-prevents connection, inspect <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code> before trying again.</p>
+the device connection. Pass <code class="docutils literal notranslate"><span class="pre">auto_upgrade=True</span></code> to apply required updates
+or repairs using the SDK’s selected firmware for that model. By default, you
+can inspect <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code> and call <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> before reconnecting.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
@@ -313,7 +315,7 @@ of the SDK package or the correct custom file, then repeat the check.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=f581a5b4"></script>
+      <script src="_static/documentation_options.js?v=51f921ad"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -348,7 +350,7 @@ of the SDK package or the correct custom file, then repeat the check.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.2</span>
+      <span class="docs-badge-version">0.32.0-beta.3</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

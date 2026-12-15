@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CrackerS1Legacy - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="索引" href="genindex.html" /><link rel="search" title="搜索" href="search.html" /><link rel="next" title="CrackerG1 API" href="cracker_g1.html" /><link rel="prev" title="CrackerS1 API" href="cracker_s1.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="CrackerS1Legacy"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="搜索" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="切换到亮色模式"
+data-aria-light="切换到暗色模式"
+data-aria-dark="切换到自动模式">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cracker.html">Cracker API 使用指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker 网络发现与配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">设备固件检查与升级</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">采集 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">CrackerS1Legacy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC 摄像头 RTSP 浏览器预览</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>该页内容</h3><ul>
+<li><a class="reference internal" href="#create-and-connect">Create and connect</a></li>
+<li><a class="reference internal" href="#features-and-configuration">Features and configuration</a></li>
+<li><a class="reference internal" href="#power-lifecycle">Power lifecycle</a></li>
+<li><a class="reference internal" href="#upgrade-composition">Upgrade composition</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">CrackerS1Legacy</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="crackers1legacy">
+<h1>CrackerS1Legacy<a class="headerlink" href="#crackers1legacy" title="Link to this heading">#</a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">CrackerS1Legacy</span></code> for the original <code class="docutils literal notranslate"><span class="pre">cracker_s1_v1.0</span></code> hardware with
+the supported PetaLinux image. <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code> continues to serve the S1D
+models. Both are independent concrete compositions of shared features.
+Using the wrong class raises <code class="docutils literal notranslate"><span class="pre">CrackerModelMismatchError</span></code> before firmware
+upgrade or Server connection.</p>
+<section id="create-and-connect">
+<h2>Create and connect<a class="headerlink" href="#create-and-connect" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">cracknuts</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cn</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">device</span> <span class="o">=</span> <span class="n">cn</span><span class="o">.</span><span class="n">cracker_s1_legacy</span><span class="p">(</span><span class="s2">&quot;192.168.0.180&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">device</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">auto_upgrade</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="5"><span class="k">if</span> <span class="ow">not</span> <span class="n">device</span><span class="o">.</span><span class="n">get_connection_status</span><span class="p">():</span>
+</span><span data-line="6">    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Legacy S1 connection failed; inspect the SDK logs&quot;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>The equivalent constructor is <code class="docutils literal notranslate"><span class="pre">CrackerS1Legacy(address)</span></code> imported from
+<code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code>. Both entry points accept an IP string, a CNP URI or
+an <code class="docutils literal notranslate"><span class="pre">(ip,</span> <span class="pre">port)</span></code> tuple. Construction performs no device IO. Each instance
+represents one physical device throughout its lifetime.</p>
+<p>The image's RAM-backed root filesystem can lose uploaded firmware after
+reboot. <code class="docutils literal notranslate"><span class="pre">connect(auto_upgrade=True)</span></code> installs or repairs the SDK-selected
+firmware before connecting. By default, inspect <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code>, run
+<code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> and reconnect after success. Automatic downgrades are refused;
+failed checks or upgrades leave the device disconnected. See
+<a class="reference internal" href="firmware_versioning.html"><span class="doc">设备固件检查与升级</span></a>.</p>
+</section>
+<section id="features-and-configuration">
+<h2>Features and configuration<a class="headerlink" href="#features-and-configuration" title="Link to this heading">#</a></h2>
+<p>The device composes oscilloscope, NUT power/clock/reset, UART, SPI, I2C, CAN
+and S1 GPIO features. It exposes no <code class="docutils literal notranslate"><span class="pre">openocd_start()</span></code>, <code class="docutils literal notranslate"><span class="pre">openocd_stop()</span></code>
+or <code class="docutils literal notranslate"><span class="pre">openocd_flash()</span></code> methods. External ST-Link debugging is separate.</p>
+<p>CAN requires the currently mapped CAN-capable legacy bitstream; older
+bitstreams are not assumed to support it. The oscilloscope supports edge
+triggering only and uses the shared S1 sample clocks. The workbench
+explicitly registers this class with the shared S1 controls.</p>
+<p>The class reuses <code class="docutils literal notranslate"><span class="pre">ConfigS1</span></code> for its identical configuration wire schema:
+<code class="docutils literal notranslate"><span class="pre">osc</span></code>, <code class="docutils literal notranslate"><span class="pre">nut</span></code>, <code class="docutils literal notranslate"><span class="pre">uart</span></code>, <code class="docutils literal notranslate"><span class="pre">spi</span></code> and <code class="docutils literal notranslate"><span class="pre">i2c</span></code>. CAN is configured separately.
+Readback, setters and waveform operations follow <a class="reference internal" href="cracker_s1.html"><span class="doc">CrackerS1 API</span></a>.
+Unknown readback values remain <code class="docutils literal notranslate"><span class="pre">None</span></code>; editing a returned configuration
+does not write device state.</p>
+</section>
+<section id="power-lifecycle">
+<h2>Power lifecycle<a class="headerlink" href="#power-lifecycle" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nut_power_on()</span></code> enables the configured supply and retains clock and IO
+states. <code class="docutils literal notranslate"><span class="pre">nut_power_off()</span></code> disables UART, SPI, I2C and CAN IO, releases
+RESET and GPIO outputs, stops the clock and disables the supply, in that
+order. It sends no OpenOCD command. The sequence stops on the first failure
+without rolling back earlier changes. <code class="docutils literal notranslate"><span class="pre">nut_voltage_disable()</span></code> changes
+only the supply.</p>
+</section>
+<section id="upgrade-composition">
+<h2>Upgrade composition<a class="headerlink" href="#upgrade-composition" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CrackerS1Legacy</span></code> directly selects <code class="docutils literal notranslate"><span class="pre">PetaLinuxUpgradeAdapter</span></code>. The adapter
+inspects systemd's selected unit fragment and reuses equivalent image units.
+The daemon template is <code class="docutils literal notranslate"><span class="pre">daemon-s1.service</span></code>; its installed service is still
+named <code class="docutils literal notranslate"><span class="pre">daemon.service</span></code>. <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code> selects the Debian adapter and standard
+templates.</p>
+<p>The firmware catalog maps <code class="docutils literal notranslate"><span class="pre">cracker_s1_v1.0</span></code> to <code class="docutils literal notranslate"><span class="pre">CrackerS1Legacy</span></code>. This
+changes SDK class selection without rewriting the factory hardware model.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>回到顶部</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="cracker_s1.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>上一章</span><div class="title">CrackerS1 API</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="cracker_g1.html">
+      <div class="page-info">
+        <span>下一章</span>
+        <div class="title">CrackerG1 API</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=9521f420"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.3"
+     data-language="zh_CN" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="语言">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">简体中文</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">语言</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="版本">
+      
+      <span class="docs-badge-version">0.32.0-beta.3</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">版本</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">正在加载…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

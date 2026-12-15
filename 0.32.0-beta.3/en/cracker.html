@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cracker API guide - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Cracker Network Discovery and Configuration" href="cracker_manager.html" /><link rel="prev" title="CrackNuts API Documentation" href="index.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"light");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/docs-site.css?v=49c44f30" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Cracker API guide"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      
+      
+      <strong>CrackNuts</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Cracker API guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_manager.html">Cracker Network Discovery and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Device firmware checks and upgrades</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_g1.html">CrackerG1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipc_video.html">IPC Camera RTSP Browser Preview</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#connection-and-firmware">Connection and firmware</a></li>
+<li><a class="reference internal" href="#results-and-errors">Results and errors</a></li>
+<li><a class="reference internal" href="#configuration-ownership">Configuration ownership</a></li>
+<li><a class="reference internal" href="#configuration-notifications">Configuration notifications</a></li>
+<li><a class="reference internal" href="#core-types">Core types</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">CrackNuts</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Cracker API guide</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="cracker-api-guide">
+<h1>Cracker API guide<a class="headerlink" href="#cracker-api-guide" title="Link to this heading">#</a></h1>
+<p>Use the concrete class matching the physical device: <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CrackerS1Legacy</span></code>, <code class="docutils literal notranslate"><span class="pre">CrackerG1</span></code>, <code class="docutils literal notranslate"><span class="pre">CrackerO1</span></code> or <code class="docutils literal notranslate"><span class="pre">CrackerF1</span></code> from <code class="docutils literal notranslate"><span class="pre">cracknuts.cracker</span></code>.
+Use the methods documented for that class to configure the device, control
+target power and capture waveforms.</p>
+<p>Start with the appropriate model page for method signatures, units, accepted
+values, return types and error conditions. APIs sharing a name can have
+model-specific constraints. Hardware wiring and electrical limits must also
+match the connected device and target.</p>
+<section id="connection-and-firmware">
+<h2>Connection and firmware<a class="headerlink" href="#connection-and-firmware" title="Link to this heading">#</a></h2>
+<p>An address is required when constructing a device. Construction performs no
+connection. <code class="docutils literal notranslate"><span class="pre">connect()</span></code> verifies the hardware model and firmware; firmware
+installation is an explicit <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code> operation. Check
+<code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code> because an unsuccessful firmware check or Server
+connection can leave the instance disconnected without raising. See
+<a class="reference internal" href="firmware_versioning.html"><span class="doc">Device firmware checks and upgrades</span></a> for check results, repair and custom artifacts.</p>
+<p>An instance represents one physical device throughout its lifetime. A local
+<code class="docutils literal notranslate"><span class="pre">set_address()</span></code> is appropriate when that device’s IP changes. Use a new
+instance to control a different physical device. Changing the physical network
+configuration is a separate MAC-addressed operation; see <a class="reference internal" href="cracker_manager.html"><span class="doc">Cracker Network Discovery and Configuration</span></a>.</p>
+</section>
+<section id="results-and-errors">
+<h2>Results and errors<a class="headerlink" href="#results-and-errors" title="Link to this heading">#</a></h2>
+<p>Public command methods return a payload directly or <code class="docutils literal notranslate"><span class="pre">None</span></code> after an
+acknowledged write. For example, <code class="docutils literal notranslate"><span class="pre">uart_receive()</span></code> returns bytes or <code class="docutils literal notranslate"><span class="pre">None</span></code>
+as documented; do not unpack a protocol status from it. CAN operations have
+method-specific return types; consult their individual entries.</p>
+<p>Guarded calls without a Server connection raise <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>.
+Transport failures and device/protocol failures derive from <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code>.
+<code class="docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code> retains <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code> and <code class="docutils literal notranslate"><span class="pre">payload</span></code> when
+available. Known device errors include busy, unsupported command, target
+execution timeout and missing waveform data. Both protocol timeout codes
+<code class="docutils literal notranslate"><span class="pre">0x0002</span></code> and <code class="docutils literal notranslate"><span class="pre">0x8002</span></code> map to <code class="docutils literal notranslate"><span class="pre">CrackerNutTimeoutError</span></code> while preserving
+the original status. Validation can also raise Python exceptions such as
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Readback and firmware inspection can instead report failure
+through <code class="docutils literal notranslate"><span class="pre">None</span></code> or a result object; follow the method contract.</p>
+</section>
+<section id="configuration-ownership">
+<h2>Configuration ownership<a class="headerlink" href="#configuration-ownership" title="Link to this heading">#</a></h2>
+<p>Configurations are nested dataclasses grouped by function. For S1, for example,
+<code class="docutils literal notranslate"><span class="pre">request.osc.sample_length</span></code> selects the oscilloscope record length.
+<code class="docutils literal notranslate"><span class="pre">get_default_config()</span></code> creates an independent request; defaults are not proof
+of device state. <code class="docutils literal notranslate"><span class="pre">get_current_config()</span></code> reads hardware and builds a detached
+snapshot. Unknown settings remain <code class="docutils literal notranslate"><span class="pre">None</span></code>. Editing either object is local
+until <code class="docutils literal notranslate"><span class="pre">write_config_to_cracker()</span></code> is called.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># cracker is already connected.</span>
+</span><span data-line="2"><span class="n">request</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_default_config</span><span class="p">()</span>
+</span><span data-line="3"><span class="n">request</span><span class="o">.</span><span class="n">osc</span><span class="o">.</span><span class="n">sample_length</span> <span class="o">=</span> <span class="mi">4096</span>
+</span><span data-line="4"><span class="c1"># This applies every non-None field in the request, including other defaults.</span>
+</span><span data-line="5"><span class="n">cracker</span><span class="o">.</span><span class="n">write_config_to_cracker</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>For a single-field change, prefer the dedicated command, such as
+<code class="docutils literal notranslate"><span class="pre">cracker.osc_sample_length(4096)</span></code>. A bulk write follows the model’s operation
+order; if it fails, earlier successful writes remain applied. Re-read hardware
+before deciding how to recover. JSON loading also applies a request, rather
+than updating an authoritative local device cache. All four device models accept only nested
+JSON configuration; flat fields and host channel flags are rejected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">capture_config</span></code> is a separate host preference. Its <code class="docutils literal notranslate"><span class="pre">channels</span></code> tuple selects
+analog channels to fetch and defaults to channel 1. The channel enable and disable methods modify that selection. It is not serialized as device
+configuration. Hardware record length, host read window and channel selection
+are three separate choices; see <a class="reference internal" href="acquisition.html"><span class="doc">Acquisition API</span></a>.</p>
+</section>
+<section id="configuration-notifications">
+<h2>Configuration notifications<a class="headerlink" href="#configuration-notifications" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">on_config_changed(listener)</span></code> subscribes to typed configuration events.
+<code class="docutils literal notranslate"><span class="pre">changed</span></code> contains acknowledged patches, <code class="docutils literal notranslate"><span class="pre">refreshed</span></code> represents readback,
+and <code class="docutils literal notranslate"><span class="pre">invalidated</span></code> signals that previously presented state is no longer
+valid. Patches may omit both groups and individual fields; merge only the
+fields present. Each listener receives an independent copy. Callbacks run
+synchronously and must return promptly. The returned function unsubscribes
+idempotently and should be called when the consumer is disposed.</p>
+<p>Host channel selection uses <code class="docutils literal notranslate"><span class="pre">capture_config.subscribe()</span></code> independently;
+changing that preference does not publish device configuration changes.</p>
+</section>
+<section id="core-types">
+<h2>Core types<a class="headerlink" href="#core-types" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.cracker_basic.</span></span><span class="sig-name descname"><span class="pre">CrackerBasic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
+<p>Provide device control, configuration, and firmware maintenance.</p>
+<p>Each instance represents one physical Cracker device throughout its lifetime,
+including after disconnecting and reconnecting. Create a new instance to
+operate another device, even when it is the same model.</p>
+<p>Address changes on an existing instance must refer to the same physical
+device, for example after updating that device’s network settings.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DISCONNECTED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-2</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">NON_PROTOCOL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Create a basic cracker device object.</p>
+<p>This only creates the Python object and records how to find the
+device. It does not connect to the cracker. Call <code class="docutils literal notranslate"><span class="pre">connect()</span></code> after
+creating the object.</p>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Configure the device address when creating the object.</span>
+</span><span data-line="4"><span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.10&#39;</span><span class="p">)</span>
+</span><span data-line="5"><span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><strong>Parameters and returns:</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>address</strong> (<em>str</em><em> | </em><em>tuple</em>) – Cracker device address (ip, port) or “[cnp://]&lt;ip&gt;[:port]”.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_upgrade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">artifacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.check_upgrade"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check whether the target device needs a firmware upgrade.</p>
+<p>Compare the versions of firmware components installed on the target
+device with the corresponding versions bundled in the SDK for that
+device model. For any component specified in <code class="docutils literal notranslate"><span class="pre">artifacts</span></code>, compare
+against the supplied artifact’s version.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">check_upgrade</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">error</span><span class="p">)</span>
+</span><span data-line="7"><span class="k">elif</span> <span class="n">result</span><span class="o">.</span><span class="n">update_required</span><span class="p">:</span>
+</span><span data-line="8">    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>The following example shows an <code class="docutils literal notranslate"><span class="pre">UpgradeCheckResult</span></code> with only the
+server finding included. Its <code class="docutils literal notranslate"><span class="pre">update_required</span></code> property is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">UpgradeCheckResult</span><span class="p">(</span>
+</span><span data-line="2">    <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="3">    <span class="n">hardware_model</span><span class="o">=</span><span class="s2">&quot;cracker_s1d_v1.2&quot;</span><span class="p">,</span>
+</span><span data-line="4">    <span class="n">components</span><span class="o">=</span><span class="p">(</span>
+</span><span data-line="5">        <span class="n">ComponentUpgradeCheck</span><span class="p">(</span>
+</span><span data-line="6">            <span class="n">component</span><span class="o">=</span><span class="s2">&quot;server&quot;</span><span class="p">,</span>
+</span><span data-line="7">            <span class="n">installed_version</span><span class="o">=</span><span class="s2">&quot;0.8.0&quot;</span><span class="p">,</span>
+</span><span data-line="8">            <span class="n">target_version</span><span class="o">=</span><span class="s2">&quot;0.9.0&quot;</span><span class="p">,</span>
+</span><span data-line="9">            <span class="n">status</span><span class="o">=</span><span class="s2">&quot;upgrade_available&quot;</span><span class="p">,</span>
+</span><span data-line="10">            <span class="n">reason</span><span class="o">=</span><span class="s2">&quot;installed version is older than the target&quot;</span><span class="p">,</span>
+</span><span data-line="11">            <span class="n">artifact_needs_install</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span data-line="12">        <span class="p">),</span>
+</span><span data-line="13">    <span class="p">),</span>
+</span><span data-line="14">    <span class="n">error</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span data-line="15"><span class="p">)</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>artifacts</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em> | </em><em>FirmwareArtifact</em><em> | </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>] </em><em>| </em><em>None</em>) – Optional overrides keyed by component name. Each
+value is a versioned file path, a <code class="xref py py-class docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code>,
+or a dictionary with <code class="docutils literal notranslate"><span class="pre">path</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code>. Components
+without overrides use the firmware bundled for the device model.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The per-component findings and any check error. <code class="docutils literal notranslate"><span class="pre">success</span></code>
+indicates whether the check completed. Use <code class="docutils literal notranslate"><span class="pre">update_required</span></code>
+to identify needed updates or repairs and <code class="docutils literal notranslate"><span class="pre">host_outdated</span></code>
+to identify installed components newer than their targets.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UpgradeCheckResult</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_upgrade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Connect to the target cracker device after checking its model and firmware.</p>
+<p>The target device must be powered on and reachable at the address
+supplied when creating this object. An existing connection is reused.</p>
+<p>Before establishing a new connection, verify that the reported hardware
+model belongs to this device class. After verification, compare the
+device’s installed firmware components with those bundled in the SDK
+for its model.
+Missing, older or unreadable components, a bitstream filename or hash
+mismatch, or missing or changed managed files require repair. In these
+cases, pass <code class="docutils literal notranslate"><span class="pre">auto_upgrade=True</span></code> to install the SDK’s selected
+components before connecting. With the default setting, call
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code> and reconnect after it succeeds.</p>
+<p>If any installed component is newer than its SDK counterpart, update
+the SDK before retrying. If the firmware check fails, resolve the
+reported error before retrying the connection.</p>
+<p>Once the firmware check passes, connect to the device’s Server,
+attempting to restore the Server service if necessary. A successful
+connection makes the device available for configuration and acquisition.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="5"><span class="n">connected</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">get_connection_status</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p>If connection reports that the device requires an update or repair,
+perform it explicitly and reconnect after it succeeds.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="2"><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="3">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>auto_upgrade</strong> (<em>bool</em>) – Install or repair the firmware during connection
+when the verified model requires it. Defaults to
+False. An upgrade failure leaves the device disconnected.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None. Use <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> to check whether the
+connection was established.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerModelMismatchError</strong> – The hardware model is unlisted or
+belongs to another device class.</p></li>
+<li><p><strong>CrackerInfrastructureError</strong> – The hardware model cannot be read.</p></li>
+<li><p><strong>OSError</strong> – The firmware manifest cannot be read.</p></li>
+<li><p><strong>ValueError</strong> – The firmware manifest is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.disconnect"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Disconnect from cracker device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">discover_devices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">broadcast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'255.255.255.255'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scan_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offline_grace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.discover_devices"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Discover devices on the local network once.</p>
+<p>This class method sends a UDP broadcast and returns every cracker
+device that responds. It performs a single discovery scan without
+starting continuous background monitoring.</p>
+<p><strong>Prerequisites:</strong></p>
+<blockquote>
+<div><p>The host computer and the target devices must be on the same local
+network segment so that the UDP broadcast can reach them.</p>
+</div></blockquote>
+<p><strong>Return value keys:</strong></p>
+<p>Each dictionary in the returned list contains the following keys:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Numeric status code from the device</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msg</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Human-readable message</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Device IP address</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mac</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Device MAC address</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Device hostname</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Source IP of the response</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Discover all devices on the local network.</span>
+</span><span data-line="4"><span class="n">devices</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="o">.</span><span class="n">discover_devices</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">devices</span><span class="p">:</span>
+</span><span data-line="6">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found cracker at </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.10&#39;</span><span class="p">)</span>
+</span><span data-line="9"><span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<p><strong>Parameters and returns:</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>broadcast</strong> (<em>str</em>) – Broadcast address for discovery.</p></li>
+<li><p><strong>scan_interval</strong> (<em>float</em>) – Cached scan interval for the shared manager.</p></li>
+<li><p><strong>offline_grace</strong> (<em>float</em>) – Cached offline grace period for the shared manager.</p></li>
+<li><p><strong>device_timeout</strong> (<em>float</em>) – Cached device timeout for the shared manager.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of discovered device information dictionaries.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[dict]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.dump_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Dump the current config to a JSON file if a path is specified, or to a JSON string if no path is specified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> | </em><em>None</em>) – the path to the JSON file</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON string when no path is specified; None after writing a file
+or if the configuration cannot be read.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_address</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the device address in tuple format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>address in tuple format: (ip, port).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[str, int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_bitstream_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_bitstream_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Query the raw FPGA bitstream version from the device Server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Raw version payload, or None after an empty successful reply.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bytes | None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CrackerError</strong> – If the Server exchange fails.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_connection_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_connection_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get connection status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True for connected and False for disconnected.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_current_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_current_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read current device values and build the model configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A model configuration, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when disconnected or when
+reading or decoding fails. Default request values are not substituted.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ConfigT | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_default_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_default_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the default configuration. This method needs to be implemented by the specific device class,
+as different devices have different default configurations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The default config object(The specific subclass of CommonConfig).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>ConfigBasic</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_firmware_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_firmware_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Query the Server version and the raw FPGA bitstream version.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Text containing both version values.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CrackerError</strong> – If the bitstream query fails or SSH access fails.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_firmware_versions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_firmware_versions"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return the installed firmware version of each device component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_hardware_model</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_hardware_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the device hardware model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_sn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_sn"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the device serial number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The device serial number.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_uri</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.get_uri"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the device address in URI format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>URI. if cracker address is not specified, None is returned.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.load_config_from_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load config from a JSON file and immediately write it to the device.</p>
+<p>Workspace files may include connection and acquisition settings; only
+their <code class="docutils literal notranslate"><span class="pre">cracker</span></code> section is applied to the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – the path to the JSON file</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_config_from_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.load_config_from_str"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load config from a JSON string and immediately write it to the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) – the JSON string</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_config_changed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.on_config_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to patches; return an idempotent unsubscribe function.</p>
+<p>Callbacks run synchronously after successful operations. Each receives
+its own copy. Listener failures are logged without changing command
+results. Widgets must unsubscribe when closed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>ConfigChange</em><em>[</em><em>ChangesT</em><em>]</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Callback receiving a typed configuration event. Event
+values use this device’s <code class="docutils literal notranslate"><span class="pre">ChangesT</span></code> schema.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A function that removes this subscription; repeated calls
+have no further effect.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">reconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.reconnect"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Reconnect to cracker device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">register_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.register_read"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read the raw contents of a device register.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_address</strong> (<em>int</em>) – Register bank address.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Offset within the bank.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response bytes, or None for an empty successful reply.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> – The exchange fails or the device rejects the read.</p></li>
+<li><p><strong>struct.error</strong> – The address or offset cannot be encoded.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">register_write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.register_write"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Write a device register and wait for acknowledgement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_address</strong> (<em>int</em>) – Register bank address.</p></li>
+<li><p><strong>offset</strong> (<em>int</em>) – Offset within the bank.</p></li>
+<li><p><strong>data</strong> (<em>bytes</em><em> | </em><em>int</em><em> | </em><em>str</em>) – Raw bytes, an unsigned 32-bit value, or hexadecimal text.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None after acknowledgement.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> – The exchange fails or the device rejects the write.</p></li>
+<li><p><strong>ValueError</strong> – Hexadecimal text is invalid.</p></li>
+<li><p><strong>struct.error</strong> – A numeric field cannot be encoded.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_and_receive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.send_and_receive"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Send an encoded CNP request and return its successful response.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>bytes</em>) – The byte message to send.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response payload, or None for an empty successful response.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>CrackerError</strong> – A transport, framing or device error occurs.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_with_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rfu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.send_with_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Encode and send a CNP command, raising on a failed exchange.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<em>int</em>) – Unsigned 16-bit protocol command.</p></li>
+<li><p><strong>rfu</strong> (<em>int</em>) – Unsigned 16-bit reserved field.</p></li>
+<li><p><strong>payload</strong> (<em>str</em><em> | </em><em>bytes</em><em> | </em><em>None</em>) – Request bytes, hexadecimal text, or None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response payload, or None for an empty successful response.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes | None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>CrackerError</strong> – A transport, framing or device error occurs.</p></li>
+<li><p><strong>ValueError</strong> – Hexadecimal text is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">address</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_address"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Change this object’s target endpoint while disconnected, without connecting.</p>
+<p>The device object retains its identity so experiment callbacks and UI
+controllers continue referencing it. This changes only the host-side
+destination; it does not configure the physical device’s network address.
+Existing confirmed settings are invalidated when the endpoint changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>address</strong> (<em>str</em><em> | </em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em>) – Target host and optional CNP port, or a host/port tuple.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – If the device is still connected; disconnect first.</p></li>
+<li><p><strong>TypeError</strong> – If the endpoint has an unsupported representation.</p></li>
+<li><p><strong>ValueError</strong> – If the host is empty or the port is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_device_ip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target_mac</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_ip</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateway</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_ms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">broadcast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'255.255.255.255'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_device_ip"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Change the network address of a device identified by its MAC address.</p>
+<p>This is a <strong>class method</strong> that sends an IP change request directly to
+the target device. It does <strong>not</strong> modify any <code class="docutils literal notranslate"><span class="pre">CrackerS1</span></code> instance’s
+local target address. After a successful call, create a device object
+with the new address.</p>
+<p><strong>Prerequisites:</strong></p>
+<blockquote>
+<div><p>The target device must be reachable over the network and the host
+computer must be on the same local network segment so the broadcast
+can reach the device.</p>
+</div></blockquote>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1"># Change the selected device to a new IP.</span>
+</span><span data-line="4"><span class="n">ack</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="o">.</span><span class="n">set_device_ip</span><span class="p">(</span>
+</span><span data-line="5">    <span class="n">target_mac</span><span class="o">=</span><span class="s1">&#39;AA:BB:CC:DD:EE:FF&#39;</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">new_ip</span><span class="o">=</span><span class="s1">&#39;192.168.0.20&#39;</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">mask</span><span class="o">=</span><span class="s1">&#39;255.255.255.0&#39;</span><span class="p">,</span>
+</span><span data-line="8"><span class="p">)</span>
+</span><span data-line="9"><span class="k">if</span> <span class="n">ack</span> <span class="ow">and</span> <span class="n">ack</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;status&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="10">    <span class="c1"># Update the instance&#39;s local address to match.</span>
+</span><span data-line="11">    <span class="n">s1</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s1">&#39;192.168.0.20&#39;</span><span class="p">)</span>
+</span><span data-line="12">    <span class="n">s1</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="c1"># Switch the device to DHCP.</span>
+</span><span data-line="15"><span class="n">CrackerS1</span><span class="o">.</span><span class="n">set_device_ip</span><span class="p">(</span><span class="n">target_mac</span><span class="o">=</span><span class="s1">&#39;AA:BB:CC:DD:EE:FF&#39;</span><span class="p">,</span> <span class="n">new_ip</span><span class="o">=</span><span class="s1">&#39;dhcp&#39;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p><strong>Parameters and returns:</strong></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target_mac</strong> (<em>str</em>) – MAC address of the target device.</p></li>
+<li><p><strong>new_ip</strong> (<em>str</em>) – New device IP address, or <code class="docutils literal notranslate"><span class="pre">&quot;dhcp&quot;</span></code> to enable DHCP.</p></li>
+<li><p><strong>mask</strong> (<em>str</em>) – Subnet mask. If omitted, the device-side manager handles it.</p></li>
+<li><p><strong>gateway</strong> (<em>str</em>) – Default gateway. If omitted, the device-side manager handles it.</p></li>
+<li><p><strong>delay_ms</strong> (<em>int</em>) – Delay before the device applies the change.</p></li>
+<li><p><strong>broadcast</strong> (<em>str</em>) – Broadcast address cached on the shared manager.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>ACK information from the device, or <code class="docutils literal notranslate"><span class="pre">None</span></code> on timeout.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logger_debug_payload_max_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logger_debug_payload_max_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logger_info_payload_max_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logger_info_payload_max_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_logging_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.set_logging_level"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Set the logging level of the Server application installed on the Cracker device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>level</strong> (<em>str</em>) – The logging level: <code class="docutils literal notranslate"><span class="pre">debug</span></code>, <code class="docutils literal notranslate"><span class="pre">info</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, or <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">upgrade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">artifacts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_downgrade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.upgrade"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Upgrade the software and firmware installed on the cracker device.</p>
+<p>This operation uses SSH and can be called before <code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code>.
+Components use the firmware bundled for the device model unless an
+override is supplied.</p>
+<p><strong>Examples</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrackerS1</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">cracker</span> <span class="o">=</span> <span class="n">CrackerS1</span><span class="p">(</span><span class="s2">&quot;192.168.0.10&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">()</span>
+</span><span data-line="5"><span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
+</span><span data-line="6">    <span class="n">cracker</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+</span><span data-line="7">
+</span><span data-line="8"><span class="c1"># Reinstall even if the installed versions match.</span>
+</span><span data-line="9"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="c1"># Select a bundled raw bitstream explicitly.</span>
+</span><span data-line="12"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span>
+</span><span data-line="13">    <span class="n">artifacts</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="s2">&quot;s1d_20261025_1112.bit.bin&quot;</span><span class="p">}</span>
+</span><span data-line="14"><span class="p">)</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="c1"># Allow replacement of newer installed versions with the targets.</span>
+</span><span data-line="17"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">allow_downgrade</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<p>A custom filename can carry an explicit version through
+<code class="xref py py-class docutils literal notranslate"><span class="pre">FirmwareArtifact</span></code>. The version describes the supplied file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">cracknuts.cracker.upgrade</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirmwareArtifact</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">bitstream</span> <span class="o">=</span> <span class="n">FirmwareArtifact</span><span class="p">(</span>
+</span><span data-line="6">    <span class="n">component</span><span class="o">=</span><span class="s2">&quot;bitstream&quot;</span><span class="p">,</span>
+</span><span data-line="7">    <span class="n">path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;custom.bit.bin&quot;</span><span class="p">),</span>
+</span><span data-line="8">    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.1.0a18&quot;</span><span class="p">,</span>
+</span><span data-line="9"><span class="p">)</span>
+</span><span data-line="10"><span class="n">result</span> <span class="o">=</span> <span class="n">cracker</span><span class="o">.</span><span class="n">upgrade</span><span class="p">(</span><span class="n">artifacts</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;bitstream&quot;</span><span class="p">:</span> <span class="n">bitstream</span><span class="p">})</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>force</strong> (<em>bool</em>) – Upgrade even when the device appears to be current.</p></li>
+<li><p><strong>artifacts</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em> | </em><em>FirmwareArtifact</em><em> | </em><em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>] </em><em>| </em><em>None</em>) – Optional component artifact overrides. A standard
+versioned filename may be supplied as a path. A
+non-standard filename must include both <code class="docutils literal notranslate"><span class="pre">path</span></code> and
+<code class="docutils literal notranslate"><span class="pre">version</span></code>, for example <code class="docutils literal notranslate"><span class="pre">{&quot;bitstream&quot;:</span> <span class="pre">{&quot;path&quot;:</span>
+<span class="pre">&quot;/tmp/test.bit.bin&quot;,</span> <span class="pre">&quot;version&quot;:</span> <span class="pre">&quot;0.1.0a7&quot;}}</span></code>.</p></li>
+<li><p><strong>allow_downgrade</strong> (<em>bool</em>) – Explicitly allow components newer than the host
+manifest to be replaced by the host target
+versions. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Upgrade status, whether any artifact or service changed, and
+per-component <code class="docutils literal notranslate"><span class="pre">before</span></code> and <code class="docutils literal notranslate"><span class="pre">after</span></code> assessments. The final
+assessment is read from the device after the upgrade attempt;
+unreadable components have status <code class="docutils literal notranslate"><span class="pre">unknown</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UpgradeResult</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">upgrade_adapter_factory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Select an adapter from the device’s os-release metadata without executing it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ssh</strong> (<em>CrackerSSH</em>) – Connection used to read the device operating system.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adapter for Debian, PetaLinux, or another systemd distribution.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>SystemdUpgradeAdapter</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>DeviceInspectionError</strong> – Operating system metadata cannot be read or parsed.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">upgrade_service_files</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code><span class="pre">[</span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code><span class="pre">,</span> <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code><span class="pre">]</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">write_config_to_cracker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/cracker_basic.html#CrackerBasic.write_config_to_cracker"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Apply device configuration using the model’s operation order.</p>
+<p>Implementations delegate function-specific fields to their components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<em>ConfigT</em>) – Configuration request for this device model.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None. Write results are not accumulated by this interface.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_basic.</span></span><span class="sig-name descname"><span class="pre">ConfigBasic</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Common serialization for explicitly composed model configurations.</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">dump_to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.dump_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Dump the configuration to a JSON string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>JSON string representation of the configuration.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load_from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json_str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.load_from_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Load configuration from a JSON string. If a value in the JSON string is null, it will be skipped
+and the default configuration will be used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>json_str</strong> (<em>str</em>) – JSON string to load configuration from.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This configuration instance with values updated from the JSON string.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Self</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_basic.html#ConfigBasic.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a detached dictionary of this configuration.</p>
+<p>Nested dataclass values become dictionaries. Enum values are preserved
+so callers can serialize them with their own mapping.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A new dictionary containing the declared configuration fields.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping[str, object]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.features.oscilloscope.config_capture.</span></span><span class="sig-name descname"><span class="pre">ConfigCapture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A shared host preference for the channels to fetch.</p>
+<p>Independent of transport generations and device configuration notifications.
+PowerAcquisition and scope objects may share this object with a panel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Selected analog channel indexes, independent of device state.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Create host-side channel selection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>channels</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Unique indexes from <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code>; an empty tuple
+selects no channels. The default selects channel 1.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If an index is invalid or duplicated.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">channels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em></dt>
+<dd><p>Return the selected channels without querying the device.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selected channel indexes in their stored order.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[int, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.set_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Change host selection for one analog channel without device IO.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>channel</strong> (<em>int</em><em> | </em><em>str</em>) – Channel index <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>, or name <code class="docutils literal notranslate"><span class="pre">&quot;A&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>.
+Names are case insensitive.</p></li>
+<li><p><strong>enabled</strong> (<em>bool</em>) – Whether the channel should be selected for fetching.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the channel is not recognized.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">subscribe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">listener</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/features/oscilloscope/config_capture.html#ConfigCapture.subscribe"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Subscribe to future host channel-selection changes.</p>
+<p>Registration does not immediately invoke the listener.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>listener</strong> (<em>Callable</em><em>[</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em><em>]</em><em>, </em><em>None</em><em>]</em>) – Callback receiving the selected channel tuple.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An idempotent function that cancels this subscription.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[], None]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p>Device configuration notifications, independent of notebook widgets.</p>
+<dl class="py class">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.config_events.</span></span><span class="sig-name descname"><span class="pre">ConfigChange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/config_events.html#ConfigChange"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
+<p>A detached patch using the model’s configuration structure.</p>
+<p>All device models group fields by function, matching their configuration
+dataclasses. Host capture preferences have separate notifications.
+<code class="docutils literal notranslate"><span class="pre">changed</span></code> contains acknowledged settings;
+it does not imply hardware readback. <code class="docutils literal notranslate"><span class="pre">refreshed</span></code> carries a model readback,
+including unknown fields. <code class="docutils literal notranslate"><span class="pre">invalidated</span></code> has no values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<em>ChangesT</em>) – Model-specific changes. Each listener receives a separate
+deep copy; invalidation events carry an empty dictionary.</p></li>
+<li><p><strong>kind</strong> (<em>ConfigChangeKind</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;changed&quot;</span></code> for acknowledged changes, <code class="docutils literal notranslate"><span class="pre">&quot;refreshed&quot;</span></code> for
+readback, or <code class="docutils literal notranslate"><span class="pre">&quot;invalidated&quot;</span></code> when the device state becomes invalid.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'changed'</span></span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">kind</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeAliasType</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'changed'</span></em></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">values</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeVar</span></code><span class="pre">(</span><code class="docutils literal notranslate"><span class="pre">ChangesT</span></code><span class="pre">)</span></em></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerAnalogChannelNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerAnalogChannelNoDataError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerNoDataError</span></code></p>
+<p>Raised when an analog acquisition channel has no data.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerBusinessError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerBusinessError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>A device operation does not satisfy the business rules.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerCommandUnsupportedError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerCommandUnsupportedError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>Raised when the device does not support the requested command.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerCommunicationError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerCommunicationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerConnectionError</span></code></p>
+<p>Raised when data cannot be sent to or received from the device.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerConnectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerConnectionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>Base class for connection and transport failures.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDeviceBusyError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDeviceBusyError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>Raised when the device reports that it is busy.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDeviceError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDeviceError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code></p>
+<p>Base class for non-success status codes returned by the device.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerDigitalChannelNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerDigitalChannelNoDataError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerNoDataError</span></code></p>
+<p>Raised when a digital acquisition channel has no data.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Base class for all exceptions raised by the cracker.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerInfrastructureError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerInfrastructureError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>A device operation failed because of an infrastructure problem.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerInvalidResponseError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerInvalidResponseError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerProtocolError</span></code></p>
+<p>Raised when a device response is incomplete, malformed, or invalid.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerModelMismatchError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerModelMismatchError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerBusinessError</span></code></p>
+<p>Raised when the cracker model does not match the expected model.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNoDataError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNoDataError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>Base class for acquisition commands that produced no data.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNotConnectedError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNotConnectedError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerConnectionError</span></code></p>
+<p>Raised when an operation requires a connected cracker device.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerNutTimeoutError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerNutTimeoutError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerDeviceError</span></code></p>
+<p>Raised when execution on the connected NUT times out.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerProtocolError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerProtocolError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerError</span></code></p>
+<p>Raised when a response violates the protocol or reports an error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Human-readable description of the failure.</p></li>
+<li><p><strong>status</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Raw device status code, if a response was received.</p></li>
+<li><p><strong>command</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Command that caused the failure, if known.</p></li>
+<li><p><strong>payload</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span>) – Raw response payload, if one was received.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerProtocolError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerSSHConnectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerSSHConnectionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerSSHError</span></code></p>
+<p>The SSH session could not be established.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">CrackerSSHError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#CrackerSSHError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>An expected failure while accessing a Cracker device over SSH.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DatasetFormatError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DatasetFormatError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>A trace store uses an unsupported schema or invalid dataset structure.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DeviceIdentityError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DeviceIdentityError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>Required device identification data could not be read.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">DeviceInspectionError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#DeviceInspectionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CrackerInfrastructureError</span></code></p>
+<p>Device installation state could not be inspected reliably.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">IncompleteDatasetError</span></span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#IncompleteDatasetError"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">DatasetFormatError</span></code></p>
+<p>A trace group is unfinished or disagrees with its committed record count.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">cracknuts.cracker.core.exception.</span></span><span class="sig-name descname"><span class="pre">exception_from_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cracknuts/cracker/core/exception.html#exception_from_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Map a non-OK CNP status to an exception, preserving unknown codes.</p>
+<p>Both operation timeout (0x0002) and NUT execution timeout (0x8002)
+map to CrackerNutTimeoutError without changing the raw response status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>status</strong> (<em>int</em>) – Non-success status received from the device.</p></li>
+<li><p><strong>command</strong> (<em>int</em><em> | </em><em>None</em>) – Command associated with the response, if known.</p></li>
+<li><p><strong>payload</strong> (<em>bytes</em><em> | </em><em>None</em>) – Response payload, including partial data when supplied.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The matching device exception with its original response context.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>CrackerDeviceError</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If status indicates success.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="index.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Home</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="cracker_manager.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Cracker Network Discovery and Configuration</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2024–2026, CrackNuts</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
+  </div>
+</footer>
+
+      <script src="_static/documentation_options.js?v=51f921ad"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script>
+      <script src="_static/docs-site.js?v=a94e1392"></script>
+
+
+
+<div class="docs-switcher" data-version="0.32.0-beta.3"
+     data-language="en" data-root="./">
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-language-popover"
+            aria-label="Language">
+      
+      <svg class="docs-globe" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <span class="docs-badge-language">English</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-language-popover" id="docs-language-popover" hidden>
+      <div class="docs-options-heading" id="docs-language-heading">Language</div>
+      <nav aria-labelledby="docs-language-heading">
+        <ul class="docs-options" id="docs-languages"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+  
+  <div class="docs-picker">
+    <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
+            aria-label="Version">
+      
+      <span class="docs-badge-version">0.32.0-beta.3</span>
+      
+      <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div class="docs-popover docs-version-popover" id="docs-version-popover" hidden>
+      <div class="docs-options-heading" id="docs-version-heading">Version</div>
+      <nav aria-labelledby="docs-version-heading">
+        <ul class="docs-options" id="docs-versions"></ul>
+      </nav>
+      <p class="docs-switcher-status" role="status">Loading…</p>
+    </div>
+  </div>
+  
+</div>
+
+</body>
+</html>

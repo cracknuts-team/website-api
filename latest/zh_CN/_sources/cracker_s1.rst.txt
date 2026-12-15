@@ -21,13 +21,13 @@ One instance represents one physical device for its whole lifetime; use a
 new instance for another device. ``set_address()`` changes only the local
 endpoint for that same device, for example after a network address change.
 
-``connect()`` verifies the hardware model and installed firmware. It does
-not automatically install or upgrade firmware. A failed check, required repair,
-or firmware newer than the SDK can leave the object disconnected without a
-raised exception. Check ``get_connection_status()`` before device operations.
-Inspect ``check_upgrade()`` and explicitly call ``upgrade()`` when appropriate;
-inspect its result before reconnecting. The normal connection retains device
-settings rather than applying the default configuration.
+``connect()`` verifies the hardware model and installed firmware. By default,
+call ``upgrade()`` before reconnecting if the device needs an update or repair.
+``CrackerS1`` serves the S1D models using the Debian upgrade adapter. For
+``cracker_s1_v1.0``, use :doc:`cracker_s1_legacy` and
+``cn.cracker_s1_legacy()`` instead. A failed check, failed upgrade or firmware
+newer than the SDK can leave the object disconnected. Check
+``get_connection_status()`` before device operations.
 
 Public device commands return their documented payload directly, or ``None``
 for acknowledged writes. Do not unpack them as ``(status, data)``.

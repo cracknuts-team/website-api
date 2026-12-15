@@ -2,7 +2,7 @@ Cracker API guide
 =================
 
 Use the concrete class matching the physical device: ``CrackerS1``,
-``CrackerG1``, ``CrackerO1`` or ``CrackerF1`` from ``cracknuts.cracker``.
+``CrackerS1Legacy``, ``CrackerG1``, ``CrackerO1`` or ``CrackerF1`` from ``cracknuts.cracker``.
 Use the methods documented for that class to configure the device, control
 target power and capture waveforms.
 

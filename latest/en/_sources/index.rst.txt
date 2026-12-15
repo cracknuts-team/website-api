@@ -18,6 +18,7 @@ model reference lists supported methods, parameters, return values and errors.
    firmware_versioning
    acquisition
    cracker_s1
+   cracker_s1_legacy
    cracker_g1
    cracker_o1
    cracker_f1

@@ -3,7 +3,7 @@ Device firmware checks and upgrades
 
 Use this guide to inspect device firmware, decide whether an update is needed,
 and install firmware with the CrackNuts SDK. The same workflow applies to
-CrackerS1, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
+CrackerS1, CrackerS1Legacy, CrackerG1, CrackerO1 and CrackerF1; choose the class matching your
 physical device.
 
 Inspect hardware and installed versions
@@ -33,8 +33,9 @@ Check whether an upgrade is needed
 -----------------------------------
 
 ``connect()`` checks the hardware model and installed firmware before opening
-the device connection. It does not install firmware automatically. If a check
-prevents connection, inspect ``check_upgrade()`` before trying again.
+the device connection. Pass ``auto_upgrade=True`` to apply required updates
+or repairs using the SDK's selected firmware for that model. By default, you
+can inspect ``check_upgrade()`` and call ``upgrade()`` before reconnecting.
 
 .. code-block:: python
 

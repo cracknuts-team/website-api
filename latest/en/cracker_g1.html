@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="violet" data-content_root="./">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CrackerG1 API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="CrackerO1 API" href="cracker_o1.html" /><link rel="prev" title="CrackerS1 API" href="cracker_s1.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CrackerG1 API - CrackNuts API Documentation</title><link rel="shortcut icon" href="_static/favicon.ico"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="CrackerO1 API" href="cracker_o1.html" /><link rel="prev" title="CrackerS1Legacy" href="cracker_s1_legacy.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"light");
   </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
@@ -62,6 +62,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l1"><a class="reference internal" href="firmware_versioning.html">Device firmware checks and upgrades</a></li>
 <li class="toctree-l1"><a class="reference internal" href="acquisition.html">Acquisition API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_s1.html">CrackerS1 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cracker_s1_legacy.html">CrackerS1Legacy</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">CrackerG1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_o1.html">CrackerO1 API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cracker_f1.html">CrackerF1 API</a></li>
@@ -977,7 +978,7 @@ Existing confirmed settings are invalidated when the endpoint changes.</p>
 <span id="cracker-g1-func-connect"></span><h3>connect<a class="headerlink" href="#connect" title="Link to this heading">#</a></h3>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<span class="sig-prename descclassname"><span class="pre">CrackerG1.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_upgrade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>Connect to the target cracker device after checking its model and firmware.</p>
 <p>The target device must be powered on and reachable at the address
 supplied when creating this object. An existing connection is reused.</p>
@@ -987,8 +988,9 @@ device’s installed firmware components with those bundled in the SDK
 for its model.
 Missing, older or unreadable components, a bitstream filename or hash
 mismatch, or missing or changed managed files require repair. In these
-cases, connection stops so that you can run <code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code> and then
-call <code class="xref py py-meth docutils literal notranslate"><span class="pre">connect()</span></code> again after the upgrade succeeds.</p>
+cases, pass <code class="docutils literal notranslate"><span class="pre">auto_upgrade=True</span></code> to install the SDK’s selected
+components before connecting. With the default setting, call
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">upgrade()</span></code> and reconnect after it succeeds.</p>
 <p>If any installed component is newer than its SDK counterpart, update
 the SDK before retrying. If the firmware check fails, resolve the
 reported error before retrying the connection.</p>
@@ -1010,15 +1012,20 @@ perform it explicitly and reconnect after it succeeds.</p>
 </span></pre></div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None. Use <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> to check whether the
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>auto_upgrade</strong> (<em>bool</em>) – Install or repair the firmware during connection
+when the verified model requires it. Defaults to
+False. An upgrade failure leaves the device disconnected.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None. Use <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_connection_status()</span></code> to check whether the
 connection was established.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
 </dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>CrackerModelMismatchError</strong> – The hardware model is unlisted or
 belongs to another device class.</p></li>
 <li><p><strong>CrackerInfrastructureError</strong> – The hardware model cannot be read.</p></li>
@@ -3890,7 +3897,7 @@ do not update this waveform.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<em>str</em>) – Supported target configuration name.</p></li>
 <li><p><strong>firmware</strong> (<em>bytes</em><em> | </em><em>str</em>) – Firmware bytes or a local file path to read in binary mode.</p></li>
-<li><p><strong>addr</strong> (<em>int</em>) – Target programming address.</p></li>
+<li><p><strong>addr</strong> (<em>int</em>) – Target programming address, encoded as an unsigned 32-bit big-endian value for the server.</p></li>
 <li><p><strong>transport</strong> (<em>str</em>) – SWD or JTAG, case-insensitive.</p></li>
 </ul>
 </dd>
@@ -4623,10 +4630,10 @@ are invalid, or a required default voltage cannot be read.</p></li>
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="cracker_s1.html">
+    <a href="cracker_s1_legacy.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">CrackerS1 API</div></div>
+        <span>Previous</span><div class="title">CrackerS1Legacy</div></div>
     </a>
   </div><div class="navigation-next">
     <a href="cracker_o1.html">
@@ -4658,7 +4665,7 @@ are invalid, or a required default voltage cannot be read.</p></li>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=f581a5b4"></script>
+      <script src="_static/documentation_options.js?v=51f921ad"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -4693,7 +4700,7 @@ are invalid, or a required default voltage cannot be read.</p></li>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.2</span>
+      <span class="docs-badge-version">0.32.0-beta.3</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>
