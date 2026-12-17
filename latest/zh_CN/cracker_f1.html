@@ -210,7 +210,7 @@ clock and phase unknown; missing UART or NutF values remain unknown too.</p>
 <h2>API 契约与连接生命周期<a class="headerlink" href="#api-contract-and-connection-lifecycle" title="Link to this heading">#</a></h2>
 <p>构造时必须指定地址，但不会连接设备。每个实例终身对应一台物理设备；操作另一设备应新建实例。<code class="docutils literal notranslate"><span class="pre">set_address()</span></code> 仅修改同一设备的本地目标端点，例如设备网络地址变化之后。</p>
 <p><code class="docutils literal notranslate"><span class="pre">connect()</span></code> 检查硬件型号和已安装固件，不自动安装或升级。检查失败、需要修复或固件新于 SDK 时，可能不抛异常而保持未连接。操作设备前应检查 <code class="docutils literal notranslate"><span class="pre">get_connection_status()</span></code>。先查看 <code class="docutils literal notranslate"><span class="pre">check_upgrade()</span></code>，必要时显式调用 <code class="docutils literal notranslate"><span class="pre">upgrade()</span></code>，并检查结果后重连。普通连接保留设备设置，不应用默认配置。</p>
-<p>公共设备命令直接返回文档规定的载荷，已确认的写入返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。不要按 <code class="docutils literal notranslate"><span class="pre">(status,</span> <span class="pre">data)</span></code> 解包。受保护的操作在断开状态抛出 <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>；传输及协议错误抛出 <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code> 子类。部分读回 API 失败时返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。CAN 命令同样直接返回载荷并通过异常报告失败，应遵循各方法契约。</p>
+<p>公共设备命令直接返回文档规定的载荷，已确认的写入返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。不要按 <code class="docutils literal notranslate"><span class="pre">(status,</span> <span class="pre">data)</span></code> 解包。受保护的操作在断开状态抛出 <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>；传输及协议错误抛出 <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code> 子类。部分读回 API 失败时返回 <code class="docutils literal notranslate"><span class="pre">None</span></code>。</p>
 </section>
 <section id="configuration-and-host-capture-selection">
 <h2>设备配置与主机通道选择<a class="headerlink" href="#configuration-and-host-capture-selection" title="Link to this heading">#</a></h2>
@@ -2313,14 +2313,14 @@ or the corresponding case-insensitive alias <code class="docutils literal notran
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">CrackerF1.</span></span><span class="sig-name descname"><span class="pre">nutf_power_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bitstream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bit_encrypted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_for_done</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span></dt>
 <dd><p>按之前配置的电源轨时序启动 NutF。</p>
-<p>调用方必须先配置电源时序；此方法无法通过可靠电源状态源确认此前置条件。JTAG 模式释放 PROG_B，供外部编程使用，不等待 DONE。QSPI 模式在任何硬件操作前解析文件，再提交并检查配置完成状态。失败时早期操作可能已生效，不进行回滚。</p>
+<p>调用方必须先配置电源时序；此方法无法通过可靠电源状态源确认此前置条件。JTAG 模式释放 PROG_B，供外部编程使用，不等待 DONE。QSPI 模式在任何硬件操作前解析文件，再提交，仅在 wait_for_done 为 True 时检查配置完成状态。失败时早期操作可能已生效，不进行回滚。</p>
 <dl class="field-list simple">
 <dt class="field-odd">参数<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>mode</strong> (<em>str</em>) -- 不区分大小写的 qspi 或 jtag 配置模式。</p></li>
 <li><p><strong>bitstream</strong> (<em>bytes</em><em> | </em><em>str</em><em> | </em><em>None</em>) -- QSPI 位流文件路径；可省略，JTAG 模式忽略此值。</p></li>
 <li><p><strong>bit_encrypted</strong> (<em>bool</em>) -- 是否按加密 QSPI 格式解析；JTAG 模式忽略此值。</p></li>
-<li><p><strong>wait_for_done</strong> (<em>bool</em>) -- 是否轮询现有上电状态源。</p></li>
+<li><p><strong>wait_for_done</strong> (<em>bool</em>) -- 是否等待 QSPI 位流加载完成并检查 DONE。False 跳过这两项检查；JTAG 模式忽略此参数。无论此参数取何值，两种模式都会轮询上电状态寄存器。</p></li>
 </ul>
 </dd>
 <dt class="field-even">返回<span class="colon">:</span></dt>
@@ -2587,7 +2587,7 @@ or the corresponding case-insensitive alias <code class="docutils literal notran
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=9521f420"></script>
+      <script src="_static/documentation_options.js?v=e9734066"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/translations.js?v=beaddf03"></script>
@@ -2623,7 +2623,7 @@ or the corresponding case-insensitive alias <code class="docutils literal notran
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="版本">
       
-      <span class="docs-badge-version">0.32.0-beta.3</span>
+      <span class="docs-badge-version">0.32.0-beta.4</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>

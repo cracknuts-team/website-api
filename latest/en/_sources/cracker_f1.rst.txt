@@ -30,8 +30,7 @@ Public device commands return their documented payload directly, or ``None``
 for acknowledged writes. Do not unpack them as ``(status, data)``.
 Disconnected guarded operations raise ``CrackerNotConnectedError``;
 transport and protocol errors raise subclasses of ``CrackerError``.
-Some readback APIs return ``None`` on failure. CAN commands also raise
-exceptions and return payloads directly; follow each method contract.
+Some readback APIs return ``None`` on failure.
 
 Configuration and host capture selection
 ----------------------------------------

@@ -1,0 +1,481 @@
+Cracker Network Discovery and Configuration
+===========================================
+
+The host-side ``cracknuts.cracker.core.cracker_manager`` module discovers
+Cracker devices and changes their IPv4 configuration. It communicates with
+the ``daemon`` service running on each device.
+
+The module provides three ways to use the feature:
+
+* the ``cracknuts`` command-line interface;
+* one-shot Python APIs for scripts and notebooks; and
+* ``CrackerManager`` for continuous
+  discovery, device state tracking, and event callbacks.
+
+Network requirements
+--------------------
+
+Before using discovery or network configuration:
+
+* ``daemon`` must be running on the Cracker device;
+* the host and device must be in the same layer-2 broadcast domain;
+* UDP broadcasts and UDP port ``9769`` must not be blocked by the host
+  firewall or network; and
+* network configuration should target a device by MAC address, not by its
+  current IP address.
+
+The host and device may have addresses in different IPv4 subnets as long as
+they remain in the same layer-2 broadcast domain. Discovery does not cross
+routers or VLAN boundaries.
+
+The default limited broadcast address is ``255.255.255.255``. On networks
+that restrict limited broadcasts, use the subnet's directed broadcast
+address, such as ``192.168.1.255``.
+
+Command-line usage
+------------------
+
+After installing CrackNuts, run ``cracknuts`` in your terminal. The following
+examples discover devices and configure their network addresses.
+
+Discover devices
+~~~~~~~~~~~~~~~~
+
+Run a one-shot discovery scan:
+
+.. code-block:: console
+
+   $ cracknuts discover
+
+Request the complete response as JSON:
+
+.. code-block:: console
+
+   $ cracknuts discover --json-output
+
+Specify a directed broadcast address when necessary:
+
+.. code-block:: console
+
+   $ cracknuts discover --broadcast 192.168.1.255
+
+The ``--scan-interval``, ``--offline-grace``, and ``--timeout`` options are
+accepted for consistency with manager configuration. The current
+``discover`` command performs one scan, so these values do not turn it into
+a continuous monitor.
+
+Set a static IPv4 address
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Select the device by MAC address:
+
+.. code-block:: console
+
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 \
+       --mask 255.255.255.0 \
+       --gateway 192.168.1.1
+
+The subnet mask may also be a prefix length:
+
+.. code-block:: console
+
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF 192.168.1.20 --mask 24
+
+If ``--mask`` is omitted, the host uses ``/24``. If ``--gateway`` is
+omitted, no default gateway is configured.
+
+Useful options are:
+
+``--delay MILLISECONDS``
+   Wait before the device applies the change. The default is 200 ms, which
+   allows the device to acknowledge the request before changing its address.
+
+``--broadcast ADDRESS``
+   Send the request to a specific broadcast address.
+
+``--json-output``
+   Print the complete response dictionary as JSON.
+
+Enable DHCP
+~~~~~~~~~~~
+
+Use ``dhcp`` in place of the new IP address:
+
+.. code-block:: console
+
+   $ cracknuts set-ip AA:BB:CC:DD:EE:FF dhcp
+
+If no DHCP server is available, the device may eventually use a
+``169.254.0.0/16`` link-local address.
+
+One-shot Python APIs
+--------------------
+
+Top-level discovery
+~~~~~~~~~~~~~~~~~~~
+
+The simplest Python entry point is ``cracknuts.discover_devices``:
+
+.. code-block:: python
+
+   import cracknuts
+
+   devices = cracknuts.discover_devices()
+   for device in devices:
+       print(
+           device["mac"],
+           device["ip"],
+           device["mode"],
+           device["mask"],
+           device["gateway"],
+           device["hostname"],
+       )
+
+Pass a directed broadcast address if required:
+
+.. code-block:: python
+
+   devices = cracknuts.discover_devices(broadcast="192.168.1.255")
+
+Device-class convenience APIs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All Cracker classes derived from ``CrackerBasic`` provide the same class
+methods. For example:
+
+.. code-block:: python
+
+   from cracknuts.cracker import CrackerS1
+
+   devices = CrackerS1.discover_devices()
+
+Set a static configuration:
+
+.. code-block:: python
+
+   ack = CrackerS1.set_device_ip(
+       target_mac="AA:BB:CC:DD:EE:FF",
+       new_ip="192.168.1.20",
+       mask="255.255.255.0",
+       gateway="192.168.1.1",
+       delay_ms=200,
+   )
+
+An integer prefix is also accepted:
+
+.. code-block:: python
+
+   ack = CrackerS1.set_device_ip(
+       target_mac="AA:BB:CC:DD:EE:FF",
+       new_ip="192.168.1.20",
+       mask=24,
+   )
+
+Enable DHCP:
+
+.. code-block:: python
+
+   ack = CrackerS1.set_device_ip(
+       target_mac="AA:BB:CC:DD:EE:FF",
+       new_ip="dhcp",
+   )
+
+``set_device_ip`` changes the physical device configuration. It does not
+update the target address stored by an existing ``CrackerS1``,
+``CrackerG1``, ``CrackerO1``, or ``CrackerF1`` instance. After a successful
+static IP change, update or recreate the instance before reconnecting:
+
+.. code-block:: python
+
+   if ack is not None and ack["status"] == 0:
+       cracker = CrackerS1("192.168.1.20")
+       cracker.connect()
+
+Continuous discovery
+--------------------
+
+Use ``CrackerManager`` in a GUI,
+service, or other program that needs a maintained device list:
+
+.. code-block:: python
+
+   import time
+
+   from cracknuts.cracker.core.cracker_manager import CrackerManager
+
+
+   def discovered(device):
+       print("discovered:", device)
+
+
+   def updated(device):
+       print("updated:", device)
+
+
+   def lost(device):
+       print("removed:", device)
+
+
+   with CrackerManager(
+       broadcast="255.255.255.255",
+       scan_interval=3.0,
+       offline_grace=15.0,
+       device_timeout=60.0,
+   ) as manager:
+       manager.on_discovered(discovered)
+       manager.on_updated(updated)
+       manager.on_lost(lost)
+
+       time.sleep(10)
+       print("all:", manager.devices)
+       print("online:", manager.online_devices)
+
+By default, construction starts a background discovery thread. The context
+manager stops it on exit.
+
+The timing parameters have the following meanings:
+
+``scan_interval``
+   Number of seconds between background scans. The default is 3 seconds.
+
+``offline_grace``
+   Time without a response before an online device is marked offline. The
+   default is 15 seconds.
+
+``device_timeout``
+   Time without a response before an offline device is removed. The default
+   is 60 seconds.
+
+Manual lifecycle control
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Disable automatic startup when only a one-shot scan is needed:
+
+.. code-block:: python
+
+   manager = CrackerManager(continuous=False)
+   devices = manager.discover_once()
+
+For a manually controlled background scanner:
+
+.. code-block:: python
+
+   manager = CrackerManager(continuous=False)
+   manager.start_discovery()
+   try:
+       # Use manager.devices while the scanner is running.
+       ...
+   finally:
+       manager.stop_discovery()
+
+Device lookup and snapshots
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``devices`` returns snapshots of both online and offline devices.
+``online_devices`` returns only devices currently considered online:
+
+.. code-block:: python
+
+   all_devices = manager.devices
+   online_devices = manager.online_devices
+
+Look up a tracked device by MAC or IP:
+
+.. code-block:: python
+
+   by_mac = manager.get_device(mac="AA:BB:CC:DD:EE:FF")
+   by_ip = manager.get_device(ip="192.168.1.20")
+
+These lookups search the manager's tracked list. Run continuous discovery
+first if the list needs to be populated.
+
+Network configuration through the manager
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Set a static address:
+
+.. code-block:: python
+
+   ack = manager.set_ip(
+       target_mac="AA:BB:CC:DD:EE:FF",
+       new_ip="192.168.1.30",
+       mask=24,
+       gateway="192.168.1.1",
+   )
+
+Enable DHCP with either supported form:
+
+.. code-block:: python
+
+   ack = manager.set_dhcp("AA:BB:CC:DD:EE:FF")
+   ack = manager.set_ip("AA:BB:CC:DD:EE:FF", "dhcp")
+
+After receiving the initial acceptance response, ``set_ip`` performs
+additional discovery scans to verify that the requested configuration is
+observable.
+
+Callbacks
+~~~~~~~~~
+
+``on_discovered(callback)``
+   Called when a MAC address is added to the tracked device list.
+
+``on_updated(callback)``
+   Called when a tracked device is refreshed or its tracked state changes,
+   including address and online/offline changes.
+
+``on_lost(callback)``
+   Called when a device is removed after ``device_timeout``.
+
+Each callback accepts one device dictionary. Keep callback work short so it
+does not delay discovery. Queue long-running work onto another worker.
+
+Response fields
+---------------
+
+One-shot discovery and network configuration responses can contain:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 15 67
+
+   * - Field
+     - Type
+     - Meaning
+   * - ``status``
+     - ``int``
+     - Device or host-side result code.
+   * - ``msg``
+     - ``str``
+     - Result message, such as ``accepted`` or ``applied``.
+   * - ``mac``
+     - ``str``
+     - Uppercase, colon-separated device MAC address.
+   * - ``mode``
+     - ``str``
+     - ``static``, ``dhcp``, ``link-local``, or ``unknown``.
+   * - ``ip``
+     - ``str``
+     - Current device IPv4 address.
+   * - ``prefix``
+     - ``int``
+     - IPv4 prefix length.
+   * - ``mask``
+     - ``str``
+     - Dotted-decimal subnet mask.
+   * - ``gateway``
+     - ``str``
+     - Default gateway, or an empty string when none is configured.
+   * - ``hostname``
+     - ``str``
+     - Device hostname.
+   * - ``from``
+     - ``str``
+     - Source address from which the response was received.
+
+Tracked manager entries additionally contain:
+
+``status``
+   The string ``online`` or ``offline`` rather than the numeric ACK status.
+
+``last_seen``
+   Unix timestamp of the most recent successful discovery.
+
+``last_ip_change``
+   Unix timestamp of the most recently observed IP change.
+
+Configuration results
+---------------------
+
+Check both a missing response and the returned status:
+
+.. code-block:: python
+
+   ack = manager.set_ip(
+       target_mac="AA:BB:CC:DD:EE:FF",
+       new_ip="192.168.1.20",
+       mask=24,
+   )
+
+   if ack is None:
+       print("No response from the device")
+   elif ack["status"] == 0:
+       print("Configuration applied:", ack)
+   else:
+       print("Configuration failed:", ack["msg"])
+
+The relevant status values are:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 85
+
+   * - Status
+     - Meaning
+   * - ``0``
+     - The request succeeded. ``CrackerManager.set_ip`` has also observed the
+       requested configuration.
+   * - ``1``
+     - The device rejected invalid parameters or could not validate the
+       requested static configuration.
+   * - ``2``
+     - The device is busy applying another network request.
+   * - ``3``
+     - The request was accepted, but the host did not subsequently observe
+       the requested configuration.
+   * - ``None``
+     - No matching acknowledgement was received before timeout.
+
+Input validation
+----------------
+
+The host validates requests before sending them:
+
+* MAC addresses may use colons or hyphens and must contain six octets.
+* Static addresses and gateways must be valid IPv4 addresses.
+* Prefix lengths must be between 0 and 32.
+* A non-zero gateway must belong to the requested static subnet.
+* Apply delay must be between 0 and 60,000 ms.
+* Omitting a static subnet mask selects ``/24``.
+
+Troubleshooting
+---------------
+
+No devices are found
+~~~~~~~~~~~~~~~~~~~~
+
+* Confirm that ``daemon`` is running on the device.
+* Confirm that the host and device are in the same layer-2 broadcast domain.
+* Allow UDP broadcasts and UDP port 9769 through the host firewall.
+* Try the subnet's directed broadcast address.
+* Check every active host interface when the computer has Ethernet, Wi-Fi,
+  VPN, or virtual adapters.
+
+The request is accepted but status 3 is returned
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The device acknowledged the request, but follow-up discovery did not see the
+requested configuration. Check:
+
+* whether the new static IP, prefix, and gateway are correct;
+* whether DHCP is available when switching to DHCP;
+* whether broadcasts still reach the device after its address changes; and
+* whether ``daemon`` can write and apply its network configuration.
+
+The gateway is rejected
+~~~~~~~~~~~~~~~~~~~~~~~
+
+For a static configuration, the gateway must be either omitted or inside the
+subnet defined by the new IP and mask. For example, ``192.168.55.1`` is not
+valid for ``192.168.5.20/24``.
+
+Security and operational notes
+------------------------------
+
+Network changes are addressed by MAC and sent by local UDP broadcast. The
+protocol does not provide authentication or encryption. Use it only on a
+trusted and appropriately isolated device-management network.
+
+Changing an address can interrupt active Cracker connections. Stop active
+acquisition or control operations, apply the network change, update the
+host-side target address, and then reconnect.

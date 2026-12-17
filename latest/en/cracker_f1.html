@@ -226,8 +226,7 @@ settings rather than applying the default configuration.</p>
 for acknowledged writes. Do not unpack them as <code class="docutils literal notranslate"><span class="pre">(status,</span> <span class="pre">data)</span></code>.
 Disconnected guarded operations raise <code class="docutils literal notranslate"><span class="pre">CrackerNotConnectedError</span></code>;
 transport and protocol errors raise subclasses of <code class="docutils literal notranslate"><span class="pre">CrackerError</span></code>.
-Some readback APIs return <code class="docutils literal notranslate"><span class="pre">None</span></code> on failure. CAN commands also raise
-exceptions and return payloads directly; follow each method contract.</p>
+Some readback APIs return <code class="docutils literal notranslate"><span class="pre">None</span></code> on failure.</p>
 </section>
 <section id="configuration-and-host-capture-selection">
 <h2>Configuration and host capture selection<a class="headerlink" href="#configuration-and-host-capture-selection" title="Link to this heading">#</a></h2>
@@ -2477,15 +2476,17 @@ preset and full-sequence settings at their defaults.</p></li>
 not establish that precondition from a reliable power-state source.
 JTAG releases PROG_B for external programming without waiting for DONE.
 QSPI parses its file before any hardware operation, then submits it
-and checks configuration completion. Earlier operations may remain
-applied on failure; no rollback is attempted.</p>
+and checks configuration completion only when wait_for_done is True.
+Earlier operations may remain applied on failure; no rollback is attempted.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>mode</strong> (<em>str</em>) – Case-insensitive qspi or jtag configuration mode.</p></li>
 <li><p><strong>bitstream</strong> (<em>bytes</em><em> | </em><em>str</em><em> | </em><em>None</em>) – QSPI bitstream file path; optional and ignored for JTAG.</p></li>
 <li><p><strong>bit_encrypted</strong> (<em>bool</em>) – Whether to parse encrypted QSPI formatting; ignored for JTAG.</p></li>
-<li><p><strong>wait_for_done</strong> (<em>bool</em>) – Whether to poll the existing power-on status source.</p></li>
+<li><p><strong>wait_for_done</strong> (<em>bool</em>) – Whether to wait for QSPI bitstream loading and check DONE.
+False skips both checks. Ignored for JTAG. The power-on status register
+is always polled in both modes, regardless of this value.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -2774,7 +2775,7 @@ rollback is performed.</p>
   </div>
 </footer>
 
-      <script src="_static/documentation_options.js?v=51f921ad"></script>
+      <script src="_static/documentation_options.js?v=9a70b160"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/shibuya.js?v=50760d75"></script>
@@ -2809,7 +2810,7 @@ rollback is performed.</p>
     <button class="docs-badge" type="button" aria-expanded="false" aria-controls="docs-version-popover"
             aria-label="Version">
       
-      <span class="docs-badge-version">0.32.0-beta.3</span>
+      <span class="docs-badge-version">0.32.0-beta.4</span>
       
       <svg class="docs-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>
